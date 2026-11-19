@@ -1,0 +1,1292 @@
+﻿case_id,field,kind,truth,predicted,correct,raw_exact
+TC-001,memo_no,text,MEMO-WH-2026-09-001,MEMO-WH-2026-09-001,True,True
+TC-001,memo_date,date,01/09/2026,2026-09-01,True,True
+TC-001,memo_warehouse,text,คลังอยุธยา (โรจนะ),คลงั อยธุ ยำ (โรจนะ),True,False
+TC-001,memo_vendor,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รำ้นรับซอื้ ของเกำ่ เจรญิ ทรัพย์,True,False
+TC-001,memo_vendor_tax,text,3149999999045,3149999999045,True,True
+TC-001,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-001,memo_approver,text,นางสาววิไล รักงาน,นำงสำววไิ ล รักงำน,True,False
+TC-001,memo_approve_date,date,03/09/2026,2026-09-03,True,True
+TC-001,memo_subtotal,num,23040,23040.0,True,True
+TC-001,memo_vat,num,1612.8,1612.8,True,True
+TC-001,memo_total,num,24652.8,24652.8,True,True
+TC-001,slip_datetime,datetime,04/09/2026 10:16,2026-09-04T10:16,True,True
+TC-001,slip_payer,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้ นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-001,slip_amount,num,24652.8,24652.8,True,True
+TC-001,slip_ref,text,2026090410161037,2026090410161037,True,True
+TC-001,gp_no,text,GP-2026-09-001,GP-2026-09-001,True,True
+TC-001,gp_date,date,07/09/2026,2026-09-07,True,True
+TC-001,gp_memo_ref,text,MEMO-WH-2026-09-001,MEMO-WH-2026-09-001,True,True
+TC-001,gp_warehouse,text,คลังอยุธยา (โรจนะ),คลังอยธุ ยำ (โรจนะ),True,False
+TC-001,gp_total_qty,num,56,56.0,True,True
+TC-001,inv_req_no,text,INVREQ-2026-09-001,INVREQ-2026-09-001,True,True
+TC-001,inv_req_date,date,08/09/2026,2026-09-08,True,True
+TC-001,inv_memo_ref,text,MEMO-WH-2026-09-001,MEMO-WH-2026-09-001,True,True
+TC-001,inv_customer,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รำ้นรับซอื้ ของเกำ่ เจรญิ ทรัพย์,True,False
+TC-001,inv_tax,text,3149999999045,3149999999045,True,True
+TC-001,inv_total,num,24652.8,24652.8,True,True
+TC-002,memo_no,text,MEMO-WH-2026-09-002,MEMO-WH-2026-09-002,True,True
+TC-002,memo_date,date,02/09/2026,2026-09-02,True,True
+TC-002,memo_warehouse,text,คลังอยุธยา (โรจนะ),คลงั อยธุ ยา (โรจนะ),True,False
+TC-002,memo_vendor,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ากัด,True,False
+TC-002,memo_vendor_tax,text,0105599999012,0105599999012,True,True
+TC-002,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-002,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-002,memo_approve_date,date,03/09/2026,2026-09-03,True,True
+TC-002,memo_subtotal,num,44680,44680.0,True,True
+TC-002,memo_vat,num,3127.6,3127.6,True,True
+TC-002,memo_total,num,47807.6,47807.6,True,True
+TC-002,slip_datetime,datetime,05/09/2026 12:14,2026-09-05T12:14,True,True
+TC-002,slip_payer,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ำกดั,True,False
+TC-002,slip_amount,num,47807.6,47807.6,True,True
+TC-002,slip_ref,text,2026090512145339,2026090512145339,True,True
+TC-002,gp_no,text,GP-2026-09-002,GP-2026-09-002,True,True
+TC-002,gp_date,date,06/09/2026,2026-09-06,True,True
+TC-002,gp_memo_ref,text,MEMO-WH-2026-09-002,MEMO-WH-2026-09-002,True,True
+TC-002,gp_warehouse,text,คลังอยุธยา (โรจนะ),คลังอยธุ ยา (โรจนะ),True,False
+TC-002,gp_total_qty,num,64,64.0,True,True
+TC-002,inv_req_no,text,INVREQ-2026-09-002,INVREQ-2026-09-002,True,True
+TC-002,inv_req_date,date,06/09/2026,2026-09-06,True,True
+TC-002,inv_memo_ref,text,MEMO-WH-2026-09-002,MEMO-WH-2026-09-002,True,True
+TC-002,inv_customer,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ากัด,True,False
+TC-002,inv_tax,text,0105599999012,0105599999012,True,True
+TC-002,inv_total,num,47807.6,47807.6,True,True
+TC-003,memo_no,text,MEMO-WH-2026-09-003,MEMO-WH-2026-09-003,True,True
+TC-003,memo_date,date,04/09/2026,2026-09-04,True,True
+TC-003,memo_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลงั สำ นักงำนใหญ ่(บำงนำ),True,False
+TC-003,memo_vendor,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หำ้งหนุ้ สว่ นจ ำกัด กรนี เมทัล,True,False
+TC-003,memo_vendor_tax,text,0103599999023,0103599999023,True,True
+TC-003,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-003,memo_approver,text,นางสาววิไล รักงาน,นำงสำววไิ ล รักงำน,True,False
+TC-003,memo_approve_date,date,05/09/2026,2026-09-05,True,True
+TC-003,memo_subtotal,num,8600,8600.0,True,True
+TC-003,memo_vat,num,602,602.0,True,True
+TC-003,memo_total,num,9202,9202.0,True,True
+TC-003,slip_datetime,datetime,06/09/2026 09:36,2026-09-06T09:36,True,True
+TC-003,slip_payer,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้ งหนุ้ สว่ นจ ากดั กรนี เมทัล,True,False
+TC-003,slip_amount,num,9202,9202.0,True,True
+TC-003,slip_ref,text,2026090609368715,2026090609368715,True,True
+TC-003,gp_no,text,GP-2026-09-003,GP-2026-09-003,True,True
+TC-003,gp_date,date,07/09/2026,2026-09-07,True,True
+TC-003,gp_memo_ref,text,MEMO-WH-2026-09-003,MEMO-WH-2026-09-003,True,True
+TC-003,gp_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลังสำ นักงำนใหญ ่(บำงนำ),True,False
+TC-003,gp_total_qty,num,94,94.0,True,True
+TC-003,inv_req_no,text,INVREQ-2026-09-003,INVREQ-2026-09-003,True,True
+TC-003,inv_req_date,date,08/09/2026,2026-09-08,True,True
+TC-003,inv_memo_ref,text,MEMO-WH-2026-09-003,MEMO-WH-2026-09-003,True,True
+TC-003,inv_customer,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ำกัด,True,False
+TC-003,inv_tax,text,0205599999034,0205599999034,True,True
+TC-003,inv_total,num,9202,9202.0,True,True
+TC-004,memo_no,text,MEMO-WH-2026-09-004,MEMO-WH-2026-09-004,True,True
+TC-004,memo_date,date,05/09/2026,2026-09-05,True,True
+TC-004,memo_warehouse,text,คลังอยุธยา (โรจนะ),คลงั อยธุ ยา (โรจนะ),True,False
+TC-004,memo_vendor,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ากัด,True,False
+TC-004,memo_vendor_tax,text,0105599999012,0105599999012,True,True
+TC-004,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-004,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-004,memo_approve_date,date,08/09/2026,2026-09-08,True,True
+TC-004,memo_subtotal,num,81090,81090.0,True,True
+TC-004,memo_vat,num,5676.3,5676.3,True,True
+TC-004,memo_total,num,86766.3,86766.3,True,True
+TC-004,slip_datetime,datetime,10/09/2026 16:42,2026-09-10T16:42,True,True
+TC-004,slip_payer,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ำกดั,True,False
+TC-004,slip_amount,num,86766.3,86766.3,True,True
+TC-004,slip_ref,text,2026091016423287,2026091016423287,True,True
+TC-004,gp_no,text,GP-2026-09-004,GP-2026-09-004,True,True
+TC-004,gp_date,date,11/09/2026,2026-09-11,True,True
+TC-004,gp_memo_ref,text,MEMO-WH-2026-09-004,MEMO-WH-2026-09-004,True,True
+TC-004,gp_warehouse,text,คลังอยุธยา (โรจนะ),คลังอยธุ ยา (โรจนะ),True,False
+TC-004,gp_total_qty,num,432,432.0,True,True
+TC-004,inv_req_no,text,INVREQ-2026-09-004,INVREQ-2026-09-004,True,True
+TC-004,inv_req_date,date,13/09/2026,2026-09-13,True,True
+TC-004,inv_memo_ref,text,MEMO-WH-2026-09-004,MEMO-WH-2026-09-004,True,True
+TC-004,inv_customer,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ากัด,True,False
+TC-004,inv_tax,text,0105599999012,0105599999012,True,True
+TC-004,inv_total,num,86766.3,86766.3,True,True
+TC-005,memo_no,text,MEMO-WH-2026-09-005,MEMO-WH-2026-09-005,True,True
+TC-005,memo_date,date,07/09/2026,2026-09-07,True,True
+TC-005,memo_warehouse,text,คลังชลบุรี (อมตะนคร),คลงั ชลบรุ ี(อมตะนคร),True,False
+TC-005,memo_vendor,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้งหนุ้ สว่ นจ ากัด กรนี เมทัล,True,False
+TC-005,memo_vendor_tax,text,0103599999023,0103599999023,True,True
+TC-005,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-005,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-005,memo_approve_date,date,10/09/2026,2026-09-10,True,True
+TC-005,memo_subtotal,num,54810,54810.0,True,True
+TC-005,memo_vat,num,3836.7,3836.7,True,True
+TC-005,memo_total,num,58646.7,58646.7,True,True
+TC-005,slip_datetime,datetime,13/09/2026 09:53,2026-09-13T09:53,True,True
+TC-005,slip_payer,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้ งหนุ้ สว่ นจ ากดั กรนี เมทัล,True,False
+TC-005,slip_amount,num,58646.7,58646.7,True,True
+TC-005,slip_ref,text,2026091309535908,2026091309535908,True,True
+TC-005,inv_req_no,text,INVREQ-2026-09-005,INVREQ-2026-09-005,True,True
+TC-005,inv_req_date,date,18/09/2026,2026-09-18,True,True
+TC-005,inv_memo_ref,text,MEMO-WH-2026-09-005,MEMO-WH-2026-09-005,True,True
+TC-005,inv_customer,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้งหนุ้ สว่ นจ ากัด กรนี เมทัล,True,False
+TC-005,inv_tax,text,0103599999023,0103599999023,True,True
+TC-005,inv_total,num,58646.7,58646.7,True,True
+TC-006,memo_no,text,MEMO-WH-2026-09-006,MEMO-WH-2026-09-006,True,True
+TC-006,memo_date,date,08/09/2026,2026-09-08,True,True
+TC-006,memo_warehouse,text,คลังชลบุรี (อมตะนคร),คลงั ชลบรุ ี(อมตะนคร),True,False
+TC-006,memo_vendor,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-006,memo_vendor_tax,text,3149999999045,3149999999045,True,True
+TC-006,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-006,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-006,memo_approve_date,date,10/09/2026,2026-09-10,True,True
+TC-006,memo_subtotal,num,12460,12460.0,True,True
+TC-006,memo_vat,num,872.2,872.2,True,True
+TC-006,memo_total,num,13332.2,13332.2,True,True
+TC-006,slip_datetime,datetime,11/09/2026 13:52,2026-09-11T13:52,True,True
+TC-006,slip_payer,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้ นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-006,slip_amount,num,13332.2,13332.2,True,True
+TC-006,slip_ref,text,2026091113524382,2026091113524382,True,True
+TC-006,gp_no,text,GP-2026-09-006,GP-2026-09-006,True,True
+TC-006,gp_date,date,13/09/2026,2026-09-13,True,True
+TC-006,gp_memo_ref,text,MEMO-WH-2026-09-006,MEMO-WH-2026-09-006,True,True
+TC-006,gp_warehouse,text,คลังชลบุรี (อมตะนคร),คลังชลบรุ ี(อมตะนคร),True,False
+TC-006,gp_total_qty,num,372,372.0,True,True
+TC-006,inv_req_no,text,INVREQ-2026-09-006,INVREQ-2026-09-006,True,True
+TC-006,inv_req_date,date,14/09/2026,2026-09-14,True,True
+TC-006,inv_memo_ref,text,MEMO-WH-2026-09-006,MEMO-WH-2026-09-006,True,True
+TC-006,inv_customer,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-006,inv_tax,text,3149999999045,3149999999045,True,True
+TC-006,inv_total,num,13332.2,13332.2,True,True
+TC-007,memo_no,text,MEMO-WH-2026-09-007,MEMO-WH-2026-09-007,True,True
+TC-007,memo_date,date,10/09/2026,2026-09-10,True,True
+TC-007,memo_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลงั สา นักงานใหญ ่(บางนา),True,False
+TC-007,memo_vendor,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้งหนุ้ สว่ นจ ากัด กรนี เมทัล,True,False
+TC-007,memo_vendor_tax,text,0103599999023,0103599999023,True,True
+TC-007,memo_status,text,รอพิจารณา,รอพจิ ารณา,True,False
+TC-007,memo_approver,text,,,True,True
+TC-007,memo_approve_date,date,,,True,True
+TC-007,memo_subtotal,num,73850,73850.0,True,True
+TC-007,memo_vat,num,5169.5,5169.5,True,True
+TC-007,memo_total,num,79019.5,79019.5,True,True
+TC-007,slip_datetime,datetime,15/09/2026 16:42,2026-09-15T16:42,True,True
+TC-007,slip_payer,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้ งหนุ้ สว่ นจ ากดั กรนี เมทัล,True,False
+TC-007,slip_amount,num,79019.5,79019.5,True,True
+TC-007,slip_ref,text,2026091516422093,2026091516422093,True,True
+TC-007,gp_no,text,GP-2026-09-007,GP-2026-09-007,True,True
+TC-007,gp_date,date,16/09/2026,2026-09-16,True,True
+TC-007,gp_memo_ref,text,MEMO-WH-2026-09-007,MEMO-WH-2026-09-007,True,True
+TC-007,gp_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลังสา นักงานใหญ ่(บางนา),True,False
+TC-007,gp_total_qty,num,587,587.0,True,True
+TC-007,inv_req_no,text,INVREQ-2026-09-007,INVREQ-2026-09-007,True,True
+TC-007,inv_req_date,date,17/09/2026,2026-09-17,True,True
+TC-007,inv_memo_ref,text,MEMO-WH-2026-09-007,MEMO-WH-2026-09-007,True,True
+TC-007,inv_customer,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้งหนุ้ สว่ นจ ากัด กรนี เมทัล,True,False
+TC-007,inv_tax,text,0103599999023,0103599999023,True,True
+TC-007,inv_total,num,79019.5,79019.5,True,True
+TC-008,memo_no,text,MEMO-WH-2026-09-008,MEMO-WH-2026-09-008,True,True
+TC-008,memo_date,date,11/09/2026,2026-09-11,True,True
+TC-008,memo_warehouse,text,คลังอยุธยา (โรจนะ),คลงั อยธุ ยา (โรจนะ),True,False
+TC-008,memo_vendor,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-008,memo_vendor_tax,text,3149999999045,3149999999045,True,True
+TC-008,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-008,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-008,memo_approve_date,date,13/09/2026,2026-09-13,True,True
+TC-008,memo_subtotal,num,17950,17950.0,True,True
+TC-008,memo_vat,num,1256.5,1256.5,True,True
+TC-008,memo_total,num,19206.5,19206.5,True,True
+TC-008,slip_datetime,datetime,16/09/2026 15:49,2026-09-16T15:49,True,True
+TC-008,slip_payer,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้ นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-008,slip_amount,num,19206.5,19206.5,True,True
+TC-008,slip_ref,text,2026091615496217,2026091615496217,True,True
+TC-008,gp_no,text,GP-2026-09-008,GP-2026-09-008,True,True
+TC-008,gp_date,date,19/09/2026,2026-09-19,True,True
+TC-008,gp_memo_ref,text,MEMO-WH-2026-09-008,MEMO-WH-2026-09-008,True,True
+TC-008,gp_warehouse,text,คลังอยุธยา (โรจนะ),คลังอยธุ ยา (โรจนะ),True,False
+TC-008,gp_total_qty,num,524,524.0,True,True
+TC-008,inv_req_no,text,INVREQ-2026-09-008,INVREQ-2026-09-008,True,True
+TC-008,inv_req_date,date,21/09/2026,2026-09-21,True,True
+TC-008,inv_memo_ref,text,MEMO-WH-2026-09-008,MEMO-WH-2026-09-008,True,True
+TC-008,inv_customer,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-008,inv_tax,text,3149999999045,3149999999045,True,True
+TC-008,inv_total,num,19206.5,19206.5,True,True
+TC-009,memo_no,text,MEMO-WH-2026-09-009,MEMO-WH-2026-09-009,True,True
+TC-009,memo_date,date,13/09/2026,2026-09-13,True,True
+TC-009,memo_warehouse,text,คลังชลบุรี (อมตะนคร),คลงั ชลบรุ ี(อมตะนคร),True,False
+TC-009,memo_vendor,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ากัด,True,False
+TC-009,memo_vendor_tax,text,0205599999034,0205599999034,True,True
+TC-009,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-009,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-009,memo_approve_date,date,14/09/2026,2026-09-14,True,True
+TC-009,memo_subtotal,num,9060,9060.0,True,True
+TC-009,memo_vat,num,634.2,634.2,True,True
+TC-009,memo_total,num,9694.2,9694.2,True,True
+TC-009,slip_datetime,datetime,15/09/2026 13:04,2026-09-15T13:04,True,True
+TC-009,slip_payer,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ำกดั,True,False
+TC-009,slip_amount,num,9694.2,9694.2,True,True
+TC-009,slip_ref,text,2026091513042724,2026091513042724,True,True
+TC-009,gp_no,text,GP-2026-09-009,GP-2026-09-009,True,True
+TC-009,gp_date,date,18/09/2026,2026-09-18,True,True
+TC-009,gp_memo_ref,text,MEMO-WH-2026-09-009,MEMO-WH-2026-09-009,True,True
+TC-009,gp_warehouse,text,คลังชลบุรี (อมตะนคร),คลังชลบรุ ี(อมตะนคร),True,False
+TC-009,gp_total_qty,num,73,73.0,True,True
+TC-009,inv_req_no,text,INVREQ-2026-09-009,INVREQ-2026-09-009,True,True
+TC-009,inv_req_date,date,20/09/2026,2026-09-20,True,True
+TC-009,inv_memo_ref,text,MEMO-WH-2026-09-009,MEMO-WH-2026-09-009,True,True
+TC-009,inv_customer,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ากัด,True,False
+TC-009,inv_tax,text,0205599999034,0205599999034,True,True
+TC-009,inv_total,num,9694.2,9694.2,True,True
+TC-010,memo_no,text,MEMO-WH-2026-09-010,MEMO-WH-2026-09-010,True,True
+TC-010,memo_date,date,14/09/2026,2026-09-14,True,True
+TC-010,memo_warehouse,text,คลังชลบุรี (อมตะนคร),คลงั ชลบรุ ี(อมตะนคร),True,False
+TC-010,memo_vendor,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-010,memo_vendor_tax,text,3149999999045,3149999999045,True,True
+TC-010,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-010,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-010,memo_approve_date,date,17/09/2026,2026-09-17,True,True
+TC-010,memo_subtotal,num,53300,53300.0,True,True
+TC-010,memo_vat,num,3731,3731.0,True,True
+TC-010,memo_total,num,57031,57031.0,True,True
+TC-010,slip_datetime,datetime,20/09/2026 10:31,2026-09-20T10:31,True,True
+TC-010,slip_payer,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้ นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-010,slip_amount,num,53300,53300.0,True,True
+TC-010,slip_ref,text,2026092010315379,2026092010315379,True,True
+TC-010,gp_no,text,GP-2026-09-010,GP-2026-09-010,True,True
+TC-010,gp_date,date,21/09/2026,2026-09-21,True,True
+TC-010,gp_memo_ref,text,MEMO-WH-2026-09-010,MEMO-WH-2026-09-010,True,True
+TC-010,gp_warehouse,text,คลังชลบุรี (อมตะนคร),คลังชลบรุ ี(อมตะนคร),True,False
+TC-010,gp_total_qty,num,372,372.0,True,True
+TC-010,inv_req_no,text,INVREQ-2026-09-010,INVREQ-2026-09-010,True,True
+TC-010,inv_req_date,date,21/09/2026,2026-09-21,True,True
+TC-010,inv_memo_ref,text,MEMO-WH-2026-09-010,MEMO-WH-2026-09-010,True,True
+TC-010,inv_customer,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-010,inv_tax,text,3149999999045,3149999999045,True,True
+TC-010,inv_total,num,57031,57031.0,True,True
+TC-011,memo_no,text,MEMO-WH-2026-09-011,MEMO-WH-2026-09-011,True,True
+TC-011,memo_date,date,16/09/2026,2026-09-16,True,True
+TC-011,memo_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลงั สำ นักงำนใหญ ่(บำงนำ),True,False
+TC-011,memo_vendor,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ำกัด,True,False
+TC-011,memo_vendor_tax,text,0105599999012,0105599999012,True,True
+TC-011,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-011,memo_approver,text,นางสาววิไล รักงาน,นำงสำววไิ ล รักงำน,True,False
+TC-011,memo_approve_date,date,19/09/2026,2026-09-19,True,True
+TC-011,memo_subtotal,num,10920,10920.0,True,True
+TC-011,memo_vat,num,764.4,764.4,True,True
+TC-011,memo_total,num,11684.4,11684.4,True,True
+TC-011,slip_datetime,datetime,22/09/2026 10:15,2026-09-22T10:15,True,True
+TC-011,slip_payer,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ำกดั,True,False
+TC-011,slip_amount,num,11684.4,11684.4,True,True
+TC-011,slip_ref,text,2026092210157699,2026092210157699,True,True
+TC-011,gp_no,text,GP-2026-09-011,GP-2026-09-011,True,True
+TC-011,gp_date,date,25/09/2026,2026-09-25,True,True
+TC-011,gp_memo_ref,text,MEMO-WH-2026-09-011,MEMO-WH-2026-09-011,True,True
+TC-011,gp_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลังสำ นักงำนใหญ ่(บำงนำ),True,False
+TC-011,gp_total_qty,num,30,30.0,True,True
+TC-011,inv_req_no,text,INVREQ-2026-09-011,INVREQ-2026-09-011,True,True
+TC-011,inv_req_date,date,25/09/2026,2026-09-25,True,True
+TC-011,inv_memo_ref,text,MEMO-WH-2026-09-011,MEMO-WH-2026-09-011,True,True
+TC-011,inv_customer,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รำ้นรับซอื้ ของเกำ่ เจรญิ ทรัพย์,True,False
+TC-011,inv_tax,text,3149999999045,3149999999045,True,True
+TC-011,inv_total,num,11684.4,11684.4,True,True
+TC-012,memo_no,text,MEMO-WH-2026-09-012,MEMO-WH-2026-09-012,True,True
+TC-012,memo_date,date,17/09/2026,2026-09-17,True,True
+TC-012,memo_warehouse,text,คลังชลบุรี (อมตะนคร),คลงั ชลบรุ ี(อมตะนคร),True,False
+TC-012,memo_vendor,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ากัด,True,False
+TC-012,memo_vendor_tax,text,0105599999012,0105599999012,True,True
+TC-012,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-012,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-012,memo_approve_date,date,19/09/2026,2026-09-19,True,True
+TC-012,memo_subtotal,num,21930,21930.0,True,True
+TC-012,memo_vat,num,1535.1,1535.1,True,True
+TC-012,memo_total,num,23465.1,23465.1,True,True
+TC-012,slip_datetime,datetime,20/09/2026 13:34,2026-09-20T13:34,True,True
+TC-012,slip_payer,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ำกดั,True,False
+TC-012,slip_amount,num,23465.1,23465.1,True,True
+TC-012,slip_ref,text,2026092013348532,2026092013348532,True,True
+TC-012,gp_no,text,GP-2026-09-012,GP-2026-09-012,True,True
+TC-012,gp_date,date,22/09/2026,2026-09-22,True,True
+TC-012,gp_memo_ref,text,MEMO-WH-2026-09-012,MEMO-WH-2026-09-012,True,True
+TC-012,gp_warehouse,text,คลังชลบุรี (อมตะนคร),คลังชลบรุ ี(อมตะนคร),True,False
+TC-012,gp_total_qty,num,290,290.0,True,True
+TC-012,inv_req_no,text,INVREQ-2026-09-012,INVREQ-2026-09-012,True,True
+TC-012,inv_req_date,date,23/09/2026,2026-09-23,True,True
+TC-012,inv_memo_ref,text,MEMO-WH-2026-09-012,MEMO-WH-2026-09-012,True,True
+TC-012,inv_customer,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ากัด,True,False
+TC-012,inv_tax,text,0105599999012,0105599999012,True,True
+TC-012,inv_total,num,26568.1,26568.1,True,True
+TC-013,memo_no,text,MEMO-WH-2026-09-013,MEMO-WH-2026-09-013,True,True
+TC-013,memo_date,date,19/09/2026,2026-09-19,True,True
+TC-013,memo_warehouse,text,คลังอยุธยา (โรจนะ),คลงั อยธุ ยา (โรจนะ),True,False
+TC-013,memo_vendor,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ากัด,True,False
+TC-013,memo_vendor_tax,text,0105599999012,0105599999012,True,True
+TC-013,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-013,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-013,memo_approve_date,date,21/09/2026,2026-09-21,True,True
+TC-013,memo_subtotal,num,62830,62830.0,True,True
+TC-013,memo_vat,num,4398.1,4398.1,True,True
+TC-013,memo_total,num,67228.1,67228.1,True,True
+TC-013,slip_datetime,datetime,22/09/2026 10:04,2026-09-22T10:04,True,True
+TC-013,slip_payer,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ำกดั,True,False
+TC-013,slip_amount,num,67228.1,67228.1,True,True
+TC-013,slip_ref,text,2026092210041983,2026092210041983,True,True
+TC-013,gp_no,text,GP-2026-09-013,GP-2026-09-013,True,True
+TC-013,gp_date,date,23/09/2026,2026-09-23,True,True
+TC-013,gp_memo_ref,text,MEMO-WH-2026-09-013,MEMO-WH-2026-09-013,True,True
+TC-013,gp_warehouse,text,คลังอยุธยา (โรจนะ),คลังอยธุ ยา (โรจนะ),True,False
+TC-013,gp_total_qty,num,409,409.0,True,True
+TC-013,inv_req_no,text,INVREQ-2026-09-013,INVREQ-2026-09-013,True,True
+TC-013,inv_req_date,date,23/09/2026,2026-09-23,True,True
+TC-013,inv_memo_ref,text,MEMO-WH-2026-09-013,MEMO-WH-2026-09-013,True,True
+TC-013,inv_customer,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ากัด,True,False
+TC-013,inv_tax,text,0105599999012,0105599999012,True,True
+TC-013,inv_total,num,67228.1,67228.1,True,True
+TC-014,memo_no,text,MEMO-WH-2026-09-014,MEMO-WH-2026-09-014,True,True
+TC-014,memo_date,date,20/09/2026,2026-09-20,True,True
+TC-014,memo_warehouse,text,คลังชลบุรี (อมตะนคร),คลงั ชลบรุ ี(อมตะนคร),True,False
+TC-014,memo_vendor,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ากัด,True,False
+TC-014,memo_vendor_tax,text,0105599999012,0105599999012,True,True
+TC-014,memo_status,text,ไม่อนุมัติ,ไมอ่ นุมัติ,True,False
+TC-014,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-014,memo_approve_date,date,23/09/2026,2026-09-23,True,True
+TC-014,memo_subtotal,num,12090,12090.0,True,True
+TC-014,memo_vat,num,846.3,846.3,True,True
+TC-014,memo_total,num,12936.3,12936.3,True,True
+TC-014,slip_datetime,datetime,24/09/2026 10:31,2026-09-24T10:31,True,True
+TC-014,slip_payer,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ำกดั,True,False
+TC-014,slip_amount,num,12936.3,12936.3,True,True
+TC-014,slip_ref,text,2026092410313965,2026092410313965,True,True
+TC-014,gp_no,text,GP-2026-09-014,GP-2026-09-014,True,True
+TC-014,gp_date,date,25/09/2026,2026-09-25,True,True
+TC-014,gp_memo_ref,text,MEMO-WH-2026-09-014,MEMO-WH-2026-09-014,True,True
+TC-014,gp_warehouse,text,คลังชลบุรี (อมตะนคร),คลังชลบรุ ี(อมตะนคร),True,False
+TC-014,gp_total_qty,num,252,252.0,True,True
+TC-014,inv_req_no,text,INVREQ-2026-09-014,INVREQ-2026-09-014,True,True
+TC-014,inv_req_date,date,26/09/2026,2026-09-26,True,True
+TC-014,inv_memo_ref,text,MEMO-WH-2026-09-014,MEMO-WH-2026-09-014,True,True
+TC-014,inv_customer,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ากัด,True,False
+TC-014,inv_tax,text,0105599999012,0105599999012,True,True
+TC-014,inv_total,num,12936.3,12936.3,True,True
+TC-015,memo_no,text,MEMO-WH-2026-09-015,MEMO-WH-2026-09-015,True,True
+TC-015,memo_date,date,22/09/2026,2026-09-22,True,True
+TC-015,memo_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลงั สา นักงานใหญ ่(บางนา),True,False
+TC-015,memo_vendor,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้งหนุ้ สว่ นจ ากัด กรนี เมทัล,True,False
+TC-015,memo_vendor_tax,text,0103599999023,0103599999023,True,True
+TC-015,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-015,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-015,memo_approve_date,date,23/09/2026,2026-09-23,True,True
+TC-015,memo_subtotal,num,98060,98060.0,True,True
+TC-015,memo_vat,num,6864.2,6864.2,True,True
+TC-015,memo_total,num,104924.2,104924.2,True,True
+TC-015,slip_datetime,datetime,26/09/2026 12:15,2026-09-26T12:15,True,True
+TC-015,slip_payer,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้ งหนุ้ สว่ นจ ากดั กรนี เมทัล,True,False
+TC-015,slip_amount,num,104924.2,104924.2,True,True
+TC-015,slip_ref,text,2026092612157164,2026092612157164,True,True
+TC-015,gp_no,text,GP-2026-09-015,GP-2026-09-015,True,True
+TC-015,gp_date,date,27/09/2026,2026-09-27,True,True
+TC-015,gp_memo_ref,text,MEMO-WH-2026-09-015,MEMO-WH-2026-09-015,True,True
+TC-015,gp_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลังสา นักงานใหญ ่(บางนา),True,False
+TC-015,gp_total_qty,num,331,331.0,True,True
+TC-015,inv_req_no,text,INVREQ-2026-09-015,INVREQ-2026-09-015,True,True
+TC-015,inv_req_date,date,29/09/2026,2026-09-29,True,True
+TC-015,inv_memo_ref,text,MEMO-WH-2026-09-015,MEMO-WH-2026-09-015,True,True
+TC-015,inv_customer,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้งหนุ้ สว่ นจ ากัด กรนี เมทัล,True,False
+TC-015,inv_tax,text,0103599999023,0103599999023,True,True
+TC-015,inv_total,num,104924.2,104924.2,True,True
+TC-016,memo_no,text,MEMO-WH-2026-09-016,MEMO-WH-2026-09-016,True,True
+TC-016,memo_date,date,23/09/2026,2026-09-23,True,True
+TC-016,memo_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลงั สำ นักงำนใหญ ่(บำงนำ),True,False
+TC-016,memo_vendor,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หำ้งหนุ้ สว่ นจ ำกัด กรนี เมทัล,True,False
+TC-016,memo_vendor_tax,text,0103599999023,0103599999023,True,True
+TC-016,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-016,memo_approver,text,นางสาววิไล รักงาน,นำงสำววไิ ล รักงำน,True,False
+TC-016,memo_approve_date,date,25/09/2026,2026-09-25,True,True
+TC-016,memo_subtotal,num,17490,17490.0,True,True
+TC-016,memo_vat,num,1224.3,1224.3,True,True
+TC-016,memo_total,num,18714.3,18714.3,True,True
+TC-016,slip_datetime,datetime,27/09/2026 13:59,2026-09-27T13:59,True,True
+TC-016,slip_payer,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้ งหนุ้ สว่ นจ ากดั กรนี เมทัล,True,False
+TC-016,slip_amount,num,18714.3,18714.3,True,True
+TC-016,slip_ref,text,2026092713598461,2026092713598461,True,True
+TC-016,gp_no,text,GP-2026-09-016,GP-2026-09-016,True,True
+TC-016,gp_date,date,30/09/2026,2026-09-30,True,True
+TC-016,gp_memo_ref,text,MEMO-WH-2026-09-016,MEMO-WH-2026-09-016,True,True
+TC-016,gp_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลังสำ นักงำนใหญ ่(บำงนำ),True,False
+TC-016,gp_total_qty,num,640,640.0,True,True
+TC-016,inv_req_no,text,INVREQ-2026-09-016,INVREQ-2026-09-016,True,True
+TC-016,inv_req_date,date,30/09/2026,2026-09-30,True,True
+TC-016,inv_memo_ref,text,MEMO-WH-2026-09-016,MEMO-WH-2026-09-016,True,True
+TC-016,inv_customer,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หำ้งหนุ้ สว่ นจ ำกัด กรนี เมทัล,True,False
+TC-016,inv_tax,text,0103599999023,0103599999023,True,True
+TC-016,inv_total,num,18714.3,18714.3,True,True
+TC-017,memo_no,text,MEMO-WH-2026-09-017,MEMO-WH-2026-09-017,True,True
+TC-017,memo_date,date,25/09/2026,2026-09-25,True,True
+TC-017,memo_warehouse,text,คลังชลบุรี (อมตะนคร),คลงั ชลบรุ ี(อมตะนคร),True,False
+TC-017,memo_vendor,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ากัด,True,False
+TC-017,memo_vendor_tax,text,0205599999034,0205599999034,True,True
+TC-017,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-017,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-017,memo_approve_date,date,27/09/2026,2026-09-27,True,True
+TC-017,memo_subtotal,num,20770,20770.0,True,True
+TC-017,memo_vat,num,1453.9,1453.9,True,True
+TC-017,memo_total,num,22223.9,22223.9,True,True
+TC-017,slip_datetime,datetime,30/09/2026 14:14,2026-09-30T14:14,True,True
+TC-017,slip_payer,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ำกดั,True,False
+TC-017,slip_amount,num,22223.9,22223.9,True,True
+TC-017,slip_ref,text,2026093014144865,2026093014144865,True,True
+TC-017,gp_no,text,GP-2026-09-017,GP-2026-09-017,True,True
+TC-017,gp_date,date,28/09/2026,2026-09-28,True,True
+TC-017,gp_memo_ref,text,MEMO-WH-2026-09-017,MEMO-WH-2026-09-017,True,True
+TC-017,gp_warehouse,text,คลังชลบุรี (อมตะนคร),คลังชลบรุ ี(อมตะนคร),True,False
+TC-017,gp_total_qty,num,27,27.0,True,True
+TC-017,inv_req_no,text,INVREQ-2026-09-017,INVREQ-2026-09-017,True,True
+TC-017,inv_req_date,date,01/10/2026,2026-10-01,True,True
+TC-017,inv_memo_ref,text,MEMO-WH-2026-09-017,MEMO-WH-2026-09-017,True,True
+TC-017,inv_customer,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ากัด,True,False
+TC-017,inv_tax,text,0205599999034,0205599999034,True,True
+TC-017,inv_total,num,22223.9,22223.9,True,True
+TC-018,memo_no,text,MEMO-WH-2026-09-018,MEMO-WH-2026-09-018,True,True
+TC-018,memo_date,date,26/09/2026,2026-09-26,True,True
+TC-018,memo_warehouse,text,คลังชลบุรี (อมตะนคร),คลงั ชลบรุ ี(อมตะนคร),True,False
+TC-018,memo_vendor,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-018,memo_vendor_tax,text,3149999999045,3149999999045,True,True
+TC-018,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-018,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-018,memo_approve_date,date,27/09/2026,2026-09-27,True,True
+TC-018,memo_subtotal,num,13780,13780.0,True,True
+TC-018,memo_vat,num,964.6,964.6,True,True
+TC-018,memo_total,num,14744.6,14744.6,True,True
+TC-018,slip_datetime,datetime,28/09/2026 13:07,2026-09-28T13:07,True,True
+TC-018,slip_payer,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้ นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-018,slip_amount,num,14744.6,14744.6,True,True
+TC-018,slip_ref,text,2026092813078379,2026092813078379,True,True
+TC-018,gp_no,text,GP-2026-09-018,GP-2026-09-018,True,True
+TC-018,gp_date,date,30/09/2026,2026-09-30,True,True
+TC-018,gp_memo_ref,text,MEMO-WH-2026-09-018,MEMO-WH-2026-09-018,True,True
+TC-018,gp_warehouse,text,คลังชลบุรี (อมตะนคร),คลังชลบรุ ี(อมตะนคร),True,False
+TC-018,gp_total_qty,num,195,195.0,True,True
+TC-018,inv_req_no,text,INVREQ-2026-09-018,INVREQ-2026-09-018,True,True
+TC-018,inv_req_date,date,30/09/2026,2026-09-30,True,True
+TC-018,inv_memo_ref,text,MEMO-WH-2026-09-018,MEMO-WH-2026-09-018,True,True
+TC-018,inv_customer,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-018,inv_tax,text,3149299999045,3149299999045,True,True
+TC-018,inv_total,num,14744.6,14744.6,True,True
+TC-019,memo_no,text,MEMO-WH-2026-09-019,MEMO-WH-2026-09-019,True,True
+TC-019,memo_date,date,28/09/2026,2026-09-28,True,True
+TC-019,memo_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลงั สำ นักงำนใหญ ่(บำงนำ),True,False
+TC-019,memo_vendor,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ำกัด,True,False
+TC-019,memo_vendor_tax,text,0205599999034,0205599999034,True,True
+TC-019,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-019,memo_approver,text,นางสาววิไล รักงาน,นำงสำววไิ ล รักงำน,True,False
+TC-019,memo_approve_date,date,30/09/2026,2026-09-30,True,True
+TC-019,memo_subtotal,num,36650,36650.0,True,True
+TC-019,memo_vat,num,2565.5,2565.5,True,True
+TC-019,memo_total,num,39215.5,39215.5,True,True
+TC-019,slip_datetime,datetime,02/10/2026 15:31,2026-10-02T15:31,True,True
+TC-019,slip_payer,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ำกดั,True,False
+TC-019,slip_amount,num,39215.5,39215.5,True,True
+TC-019,slip_ref,text,2026100215312401,2026100215312401,True,True
+TC-019,gp_no,text,GP-2026-09-019,GP-2026-09-019,True,True
+TC-019,gp_date,date,05/10/2026,2026-10-05,True,True
+TC-019,gp_memo_ref,text,MEMO-WH-2026-09-019,MEMO-WH-2026-09-019,True,True
+TC-019,gp_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลังสำ นักงำนใหญ ่(บำงนำ),True,False
+TC-019,gp_total_qty,num,336,336.0,True,True
+TC-019,inv_req_no,text,INVREQ-2026-09-019,INVREQ-2026-09-019,True,True
+TC-019,inv_req_date,date,05/10/2026,2026-10-05,True,True
+TC-019,inv_memo_ref,text,MEMO-WH-2026-09-019,MEMO-WH-2026-09-019,True,True
+TC-019,inv_customer,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ำกัด,True,False
+TC-019,inv_tax,text,0205599999034,0205599999034,True,True
+TC-019,inv_total,num,39215.5,39215.5,True,True
+TC-020,memo_no,text,MEMO-WH-2026-09-020,MEMO-WH-2026-09-020,True,True
+TC-020,memo_date,date,29/09/2026,2026-09-29,True,True
+TC-020,memo_warehouse,text,คลังอยุธยา (โรจนะ),คลงั อยธุ ยำ (โรจนะ),True,False
+TC-020,memo_vendor,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ำกัด,True,False
+TC-020,memo_vendor_tax,text,0105599999012,0105599999012,True,True
+TC-020,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-020,memo_approver,text,นางสาววิไล รักงาน,นำงสำววไิ ล รักงำน,True,False
+TC-020,memo_approve_date,date,02/10/2026,2026-10-02,True,True
+TC-020,memo_subtotal,num,26540,26540.0,True,True
+TC-020,memo_vat,num,1857.8,1857.8,True,True
+TC-020,memo_total,num,28397.8,28397.8,True,True
+TC-020,slip_datetime,datetime,04/10/2026 13:42,2026-10-04T13:42,True,True
+TC-020,slip_payer,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ำกดั,True,False
+TC-020,slip_amount,num,26497.8,26497.8,True,True
+TC-020,slip_ref,text,2026100413421944,2026100413421944,True,True
+TC-020,gp_no,text,GP-2026-09-020,GP-2026-09-020,True,True
+TC-020,gp_date,date,06/10/2026,2026-10-06,True,True
+TC-020,gp_memo_ref,text,MEMO-WH-2026-09-020,MEMO-WH-2026-09-020,True,True
+TC-020,gp_warehouse,text,คลังอยุธยา (โรจนะ),คลังอยธุ ยำ (โรจนะ),True,False
+TC-020,gp_total_qty,num,501,501.0,True,True
+TC-020,inv_req_no,text,INVREQ-2026-09-020,INVREQ-2026-09-020,True,True
+TC-020,inv_req_date,date,06/10/2026,2026-10-06,True,True
+TC-020,inv_memo_ref,text,MEMO-WH-2026-09-020,MEMO-WH-2026-09-020,True,True
+TC-020,inv_customer,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ำกัด,True,False
+TC-020,inv_tax,text,0105599999012,0105599999012,True,True
+TC-020,inv_total,num,28397.8,28397.8,True,True
+TC-021,memo_no,text,MEMO-WH-2026-10-001,MEMO-WH-2026-10-001,True,True
+TC-021,memo_date,date,01/10/2026,2026-10-01,True,True
+TC-021,memo_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลงั สำ นักงำนใหญ ่(บำงนำ),True,False
+TC-021,memo_vendor,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รำ้นรับซอื้ ของเกำ่ เจรญิ ทรัพย์,True,False
+TC-021,memo_vendor_tax,text,3149999999045,3149999999045,True,True
+TC-021,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-021,memo_approver,text,นางสาววิไล รักงาน,นำงสำววไิ ล รักงำน,True,False
+TC-021,memo_approve_date,date,03/10/2026,2026-10-03,True,True
+TC-021,memo_subtotal,num,12430,12430.0,True,True
+TC-021,memo_vat,num,870.1,870.1,True,True
+TC-021,memo_total,num,13300.1,13300.1,True,True
+TC-021,slip_datetime,datetime,05/10/2026 15:00,2026-10-05T15:00,True,True
+TC-021,slip_payer,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้ นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-021,slip_amount,num,13300.1,13300.1,True,True
+TC-021,slip_ref,text,2026100515005893,2026100515005893,True,True
+TC-021,gp_no,text,GP-2026-10-001,GP-2026-10-001,True,True
+TC-021,gp_date,date,06/10/2026,2026-10-06,True,True
+TC-021,gp_memo_ref,text,MEMO-WH-2026-10-001,MEMO-WH-2026-10-001,True,True
+TC-021,gp_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลังสำ นักงำนใหญ ่(บำงนำ),True,False
+TC-021,gp_total_qty,num,32,32.0,True,True
+TC-021,inv_req_no,text,INVREQ-2026-10-001,INVREQ-2026-10-001,True,True
+TC-021,inv_req_date,date,07/10/2026,2026-10-07,True,True
+TC-021,inv_memo_ref,text,MEMO-WH-2026-10-001,MEMO-WH-2026-10-001,True,True
+TC-021,inv_customer,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รำ้นรับซอื้ ของเกำ่ เจรญิ ทรัพย์,True,False
+TC-021,inv_tax,text,3149999999045,3149999999045,True,True
+TC-021,inv_total,num,13300.1,13300.1,True,True
+TC-022,memo_no,text,MEMO-WH-2026-10-002,MEMO-WH-2026-10-002,True,True
+TC-022,memo_date,date,02/10/2026,2026-10-02,True,True
+TC-022,memo_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลงั สา นักงานใหญ ่(บางนา),True,False
+TC-022,memo_vendor,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้งหนุ้ สว่ นจ ากัด กรนี เมทัล,True,False
+TC-022,memo_vendor_tax,text,0103599999023,0103599999023,True,True
+TC-022,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-022,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-022,memo_approve_date,date,03/10/2026,2026-10-03,True,True
+TC-022,memo_subtotal,num,32510,32510.0,True,True
+TC-022,memo_vat,num,2275.7,2275.7,True,True
+TC-022,memo_total,num,34785.7,34785.7,True,True
+TC-022,slip_datetime,datetime,05/10/2026 16:51,2026-10-05T16:51,True,True
+TC-022,slip_payer,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้ งหนุ้ สว่ นจ ากดั กรนี เมทัล,True,False
+TC-022,slip_amount,num,34785.7,34785.7,True,True
+TC-022,slip_ref,text,2026100516518591,2026100516518591,True,True
+TC-022,gp_no,text,GP-2026-10-002,GP-2026-10-002,True,True
+TC-022,gp_date,date,07/10/2026,2026-10-07,True,True
+TC-022,gp_memo_ref,text,MEMO-WH-2026-10-002,MEMO-WH-2026-10-002,True,True
+TC-022,gp_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลังสา นักงานใหญ ่(บางนา),True,False
+TC-022,gp_total_qty,num,232,232.0,True,True
+TC-022,inv_req_no,text,INVREQ-2026-10-002,INVREQ-2026-10-002,True,True
+TC-022,inv_req_date,date,07/10/2026,2026-10-07,True,True
+TC-022,inv_memo_ref,text,MEMO-WH-2026-10-002,MEMO-WH-2026-10-002,True,True
+TC-022,inv_customer,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้งหนุ้ สว่ นจ ากัด กรนี เมทัล,True,False
+TC-022,inv_tax,text,0103599999023,0103599999023,True,True
+TC-022,inv_total,num,34785.7,34785.7,True,True
+TC-023,memo_no,text,MEMO-WH-2026-10-003,MEMO-WH-2026-10-003,True,True
+TC-023,memo_date,date,04/10/2026,2026-10-04,True,True
+TC-023,memo_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลงั สา นักงานใหญ ่(บางนา),True,False
+TC-023,memo_vendor,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้งหนุ้ สว่ นจ ากัด กรนี เมทัล,True,False
+TC-023,memo_vendor_tax,text,0103599999023,0103599999023,True,True
+TC-023,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-023,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-023,memo_approve_date,date,07/10/2026,2026-10-07,True,True
+TC-023,memo_subtotal,num,27060,27060.0,True,True
+TC-023,memo_vat,num,1894.2,1894.2,True,True
+TC-023,memo_total,num,28954.2,28954.2,True,True
+TC-023,slip_datetime,datetime,10/10/2026 14:44,2026-10-10T14:44,True,True
+TC-023,slip_payer,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้ งหนุ้ สว่ นจ ากดั กรนี เมทัล,True,False
+TC-023,slip_amount,num,28954.2,28954.2,True,True
+TC-023,slip_ref,text,2026101014443364,2026101014443364,True,True
+TC-023,gp_no,text,GP-2026-10-003,GP-2026-10-003,True,True
+TC-023,gp_date,date,08/10/2026,2026-10-08,True,True
+TC-023,gp_memo_ref,text,MEMO-WH-2026-10-003,MEMO-WH-2026-10-003,True,True
+TC-023,gp_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลังสา นักงานใหญ ่(บางนา),True,False
+TC-023,gp_total_qty,num,414,414.0,True,True
+TC-023,inv_req_no,text,INVREQ-2026-10-003,INVREQ-2026-10-003,True,True
+TC-023,inv_req_date,date,11/10/2026,2026-10-11,True,True
+TC-023,inv_memo_ref,text,MEMO-WH-2026-10-003,MEMO-WH-2026-10-003,True,True
+TC-023,inv_customer,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้งหนุ้ สว่ นจ ากัด กรนี เมทัล,True,False
+TC-023,inv_tax,text,0103599999023,0103599999023,True,True
+TC-023,inv_total,num,28954.2,28954.2,True,True
+TC-024,memo_no,text,MEMO-WH-2026-10-004,MEMO-WH-2026-10-004,True,True
+TC-024,memo_date,date,05/10/2026,2026-10-05,True,True
+TC-024,memo_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลงั สา นักงานใหญ ่(บางนา),True,False
+TC-024,memo_vendor,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ากัด,True,False
+TC-024,memo_vendor_tax,text,0205599999034,0205599999034,True,True
+TC-024,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-024,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-024,memo_approve_date,date,07/10/2026,2026-10-07,True,True
+TC-024,memo_subtotal,num,55550,55550.0,True,True
+TC-024,memo_vat,num,3888.5,3888.5,True,True
+TC-024,memo_total,num,59438.5,59438.5,True,True
+TC-024,slip_datetime,datetime,09/10/2026 15:56,2026-10-09T15:56,True,True
+TC-024,slip_payer,text,บจก. อีเวสต์ โซลูชั่น,บจก. อเีวสต ์โซลชู นั่,True,False
+TC-024,slip_amount,num,59438.5,59438.5,True,True
+TC-024,slip_ref,text,2026100915562566,2026100915562566,True,True
+TC-024,gp_no,text,GP-2026-10-004,GP-2026-10-004,True,True
+TC-024,gp_date,date,12/10/2026,2026-10-12,True,True
+TC-024,gp_memo_ref,text,MEMO-WH-2026-10-004,MEMO-WH-2026-10-004,True,True
+TC-024,gp_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลังสา นักงานใหญ ่(บางนา),True,False
+TC-024,gp_total_qty,num,373,373.0,True,True
+TC-024,inv_req_no,text,INVREQ-2026-10-004,INVREQ-2026-10-004,True,True
+TC-024,inv_req_date,date,14/10/2026,2026-10-14,True,True
+TC-024,inv_memo_ref,text,MEMO-WH-2026-10-004,MEMO-WH-2026-10-004,True,True
+TC-024,inv_customer,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ากัด,True,False
+TC-024,inv_tax,text,0205599999034,0205599999034,True,True
+TC-024,inv_total,num,59438.5,59438.5,True,True
+TC-025,memo_no,text,MEMO-WH-2026-10-005,MEMO-WH-2026-10-005,True,True
+TC-025,memo_date,date,07/10/2026,2026-10-07,True,True
+TC-025,memo_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลงั สา นักงานใหญ ่(บางนา),True,False
+TC-025,memo_vendor,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ากัด,True,False
+TC-025,memo_vendor_tax,text,0205599999034,0205599999034,True,True
+TC-025,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-025,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-025,memo_approve_date,date,10/10/2026,2026-10-10,True,True
+TC-025,memo_subtotal,num,11910,11910.0,True,True
+TC-025,memo_vat,num,833.7,833.7,True,True
+TC-025,memo_total,num,12743.7,12743.7,True,True
+TC-025,slip_datetime,datetime,13/10/2026 16:23,2026-10-13T16:23,True,True
+TC-025,slip_payer,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ำกดั,True,False
+TC-025,slip_amount,num,12743.7,12743.7,True,True
+TC-025,slip_ref,text,2026101316234265,2026101316234265,True,True
+TC-025,gp_no,text,GP-2026-10-005,GP-2026-10-005,True,True
+TC-025,gp_date,date,14/10/2026,2026-10-14,True,True
+TC-025,gp_memo_ref,text,MEMO-WH-2026-10-005,MEMO-WH-2026-10-005,True,True
+TC-025,gp_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลังสา นักงานใหญ ่(บางนา),True,False
+TC-025,gp_total_qty,num,74,74.0,True,True
+TC-025,inv_req_no,text,INVREQ-2026-10-005,INVREQ-2026-10-005,True,True
+TC-025,inv_req_date,date,14/10/2026,2026-10-14,True,True
+TC-025,inv_memo_ref,text,MEMO-WH-2026-10-005,MEMO-WH-2026-10-005,True,True
+TC-025,inv_customer,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ากัด,True,False
+TC-025,inv_tax,text,0205599999034,0205599999034,True,True
+TC-025,inv_total,num,12743.7,12743.7,True,True
+TC-026,memo_no,text,MEMO-WH-2026-10-006,MEMO-WH-2026-10-006,True,True
+TC-026,memo_date,date,09/10/2026,2026-10-09,True,True
+TC-026,memo_warehouse,text,คลังชลบุรี (อมตะนคร),คลงั ชลบรุ ี(อมตะนคร),True,False
+TC-026,memo_vendor,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หำ้งหนุ้ สว่ นจ ำกัด กรนี เมทัล,True,False
+TC-026,memo_vendor_tax,text,0103599999023,0103599999023,True,True
+TC-026,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-026,memo_approver,text,นางสาววิไล รักงาน,นำงสำววไิ ล รักงำน,True,False
+TC-026,memo_approve_date,date,12/10/2026,2026-10-12,True,True
+TC-026,memo_subtotal,num,15080,15080.0,True,True
+TC-026,memo_vat,num,1055.6,1055.6,True,True
+TC-026,memo_total,num,16135.6,16135.6,True,True
+TC-026,slip_datetime,datetime,15/10/2026 11:10,2026-10-15T11:10,True,True
+TC-026,slip_payer,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้ งหนุ้ สว่ นจ ากดั กรนี เมทัล,True,False
+TC-026,slip_amount,num,16135.6,16135.6,True,True
+TC-026,slip_ref,text,2026101511108387,2026101511108387,True,True
+TC-026,gp_no,text,GP-2026-10-006,GP-2026-10-006,True,True
+TC-026,gp_date,date,17/10/2026,2026-10-17,True,True
+TC-026,gp_memo_ref,text,MEMO-WH-2026-10-006,MEMO-WH-2026-10-006,True,True
+TC-026,gp_warehouse,text,คลังชลบุรี (อมตะนคร),คลังชลบรุ ี(อมตะนคร),True,False
+TC-026,gp_total_qty,num,26,26.0,True,True
+TC-026,inv_req_no,text,INVREQ-2026-10-006,INVREQ-2026-10-006,True,True
+TC-026,inv_req_date,date,19/10/2026,2026-10-19,True,True
+TC-026,inv_memo_ref,text,MEMO-WH-2026-10-006,MEMO-WH-2026-10-006,True,True
+TC-026,inv_customer,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หำ้งหนุ้ สว่ นจ ำกัด กรนี เมทัล,True,False
+TC-026,inv_tax,text,0103599999023,0103599999023,True,True
+TC-026,inv_total,num,16135.6,16135.6,True,True
+TC-027,memo_no,text,MEMO-WH-2026-10-007,MEMO-WH-2026-10-007,True,True
+TC-027,memo_date,date,10/10/2026,2026-10-10,True,True
+TC-027,memo_warehouse,text,คลังอยุธยา (โรจนะ),คลงั อยธุ ยา (โรจนะ),True,False
+TC-027,memo_vendor,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-027,memo_vendor_tax,text,3149999999045,3149999999045,True,True
+TC-027,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-027,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-027,memo_approve_date,date,13/10/2026,2026-10-13,True,True
+TC-027,memo_subtotal,num,60930,60930.0,True,True
+TC-027,memo_vat,num,4265.1,4265.1,True,True
+TC-027,memo_total,num,65195.1,65195.1,True,True
+TC-027,slip_datetime,datetime,15/10/2026 15:47,2026-10-15T15:47,True,True
+TC-027,slip_payer,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้ นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-027,slip_amount,num,65195.1,65195.1,True,True
+TC-027,slip_ref,text,2026101515477528,2026101515477528,True,True
+TC-027,gp_no,text,GP-2026-10-007,GP-2026-10-007,True,True
+TC-027,gp_date,date,17/10/2026,2026-10-17,True,True
+TC-027,gp_memo_ref,text,MEMO-WH-2026-10-007,MEMO-WH-2026-10-007,True,True
+TC-027,gp_warehouse,text,คลังอยุธยา (โรจนะ),คลังอยธุ ยา (โรจนะ),True,False
+TC-027,gp_total_qty,num,110,110.0,True,True
+TC-027,inv_req_no,text,INVREQ-2026-10-007,INVREQ-2026-10-007,True,True
+TC-027,inv_req_date,date,18/10/2026,2026-10-18,True,True
+TC-027,inv_memo_ref,text,MEMO-WH-2026-10-007,MEMO-WH-2026-10-007,True,True
+TC-027,inv_customer,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-027,inv_tax,text,3149999999045,3149999999045,True,True
+TC-027,inv_total,num,65195.1,65195.1,True,True
+TC-028,memo_no,text,MEMO-WH-2026-10-008,MEMO-WH-2026-10-008,True,True
+TC-028,memo_date,date,12/10/2026,2026-10-12,True,True
+TC-028,memo_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลงั สา นักงานใหญ ่(บางนา),True,False
+TC-028,memo_vendor,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-028,memo_vendor_tax,text,3149999999045,3149999999045,True,True
+TC-028,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-028,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-028,memo_approve_date,date,15/10/2026,2026-10-15,True,True
+TC-028,memo_subtotal,num,60880,60880.0,True,True
+TC-028,memo_vat,num,4261.6,4261.6,True,True
+TC-028,memo_total,num,65141.6,65141.6,True,True
+TC-028,gp_no,text,GP-2026-10-008,GP-2026-10-008,True,True
+TC-028,gp_date,date,17/10/2026,2026-10-17,True,True
+TC-028,gp_memo_ref,text,MEMO-WH-2026-10-008,MEMO-WH-2026-10-008,True,True
+TC-028,gp_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลังสา นักงานใหญ ่(บางนา),True,False
+TC-028,gp_total_qty,num,178,178.0,True,True
+TC-028,inv_req_no,text,INVREQ-2026-10-008,INVREQ-2026-10-008,True,True
+TC-028,inv_req_date,date,18/10/2026,2026-10-18,True,True
+TC-028,inv_memo_ref,text,MEMO-WH-2026-10-008,MEMO-WH-2026-10-008,True,True
+TC-028,inv_customer,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-028,inv_tax,text,3149999999045,3149999999045,True,True
+TC-028,inv_total,num,65141.6,65141.6,True,True
+TC-029,memo_no,text,MEMO-WH-2026-10-009,MEMO-WH-2026-10-009,True,True
+TC-029,memo_date,date,13/10/2026,2026-10-13,True,True
+TC-029,memo_warehouse,text,คลังอยุธยา (โรจนะ),คลงั อยธุ ยา (โรจนะ),True,False
+TC-029,memo_vendor,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-029,memo_vendor_tax,text,3149999999045,3149999999045,True,True
+TC-029,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-029,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-029,memo_approve_date,date,14/10/2026,2026-10-14,True,True
+TC-029,memo_subtotal,num,24120,24120.0,True,True
+TC-029,memo_vat,num,1688.4,1688.4,True,True
+TC-029,memo_total,num,25808.4,25808.4,True,True
+TC-029,slip_datetime,datetime,16/10/2026 13:27,2026-10-16T13:27,True,True
+TC-029,slip_payer,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้ นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-029,slip_amount,num,25808.4,25808.4,True,True
+TC-029,slip_ref,text,2026101613278408,2026101613278408,True,True
+TC-029,gp_no,text,GP-2026-10-009,GP-2026-10-009,True,True
+TC-029,gp_date,date,17/10/2026,2026-10-17,True,True
+TC-029,gp_memo_ref,text,MEMO-WH-2026-10-009,MEMO-WH-2026-10-009,True,True
+TC-029,gp_warehouse,text,คลังอยุธยา (โรจนะ),คลังอยธุ ยา (โรจนะ),True,False
+TC-029,gp_total_qty,num,506,506.0,True,True
+TC-029,inv_req_no,text,INVREQ-2026-10-009,INVREQ-2026-10-009,True,True
+TC-029,inv_req_date,date,17/10/2026,2026-10-17,True,True
+TC-029,inv_memo_ref,text,MEMO-WH-2026-10-009,MEMO-WH-2026-10-009,True,True
+TC-029,inv_customer,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-029,inv_tax,text,3149999999045,3149999999045,True,True
+TC-029,inv_total,num,25808.4,25808.4,True,True
+TC-030,memo_no,text,MEMO-WH-2026-10-010,MEMO-WH-2026-10-010,True,True
+TC-030,memo_date,date,15/10/2026,2026-10-15,True,True
+TC-030,memo_warehouse,text,คลังอยุธยา (โรจนะ),คลงั อยธุ ยา (โรจนะ),True,False
+TC-030,memo_vendor,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้งหนุ้ สว่ นจ ากัด กรนี เมทัล,True,False
+TC-030,memo_vendor_tax,text,0103599999023,0103599999023,True,True
+TC-030,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-030,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-030,memo_approve_date,date,16/10/2026,2026-10-16,True,True
+TC-030,memo_subtotal,num,47620,47620.0,True,True
+TC-030,memo_vat,num,3333.4,3333.4,True,True
+TC-030,memo_total,num,50953.4,50953.4,True,True
+TC-030,slip_datetime,datetime,18/10/2026 12:25,2026-10-18T12:25,True,True
+TC-030,slip_payer,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้ งหนุ้ สว่ นจ ากดั กรนี เมทัล,True,False
+TC-030,slip_amount,num,50953.4,50953.4,True,True
+TC-030,slip_ref,text,2026101812255845,2026101812255845,True,True
+TC-030,gp_no,text,GP-2026-10-010,GP-2026-10-010,True,True
+TC-030,gp_date,date,20/10/2026,2026-10-20,True,True
+TC-030,gp_memo_ref,text,MEMO-WH-2026-10-010,MEMO-WH-2026-10-010,True,True
+TC-030,gp_warehouse,text,คลังอยุธยา (โรจนะ),คลังอยธุ ยา (โรจนะ),True,False
+TC-030,gp_total_qty,num,522,522.0,True,True
+TC-030,inv_req_no,text,INVREQ-2026-10-010,INVREQ-2026-10-010,True,True
+TC-030,inv_req_date,date,20/10/2026,2026-10-20,True,True
+TC-030,inv_memo_ref,text,MEMO-WH-2026-10-010,MEMO-WH-2026-10-010,True,True
+TC-030,inv_customer,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้งหนุ้ สว่ นจ ากัด กรนี เมทัล,True,False
+TC-030,inv_tax,text,0103599999023,0103599999023,True,True
+TC-030,inv_total,num,50953.4,50953.4,True,True
+TC-031,memo_no,text,MEMO-WH-2026-10-011,MEMO-WH-2026-10-011,True,True
+TC-031,memo_date,date,16/10/2026,2026-10-16,True,True
+TC-031,memo_warehouse,text,คลังชลบุรี (อมตะนคร),คลงั ชลบรุ ี(อมตะนคร),True,False
+TC-031,memo_vendor,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ากัด,True,False
+TC-031,memo_vendor_tax,text,0205599999034,0205599999034,True,True
+TC-031,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-031,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-031,memo_approve_date,date,17/10/2026,2026-10-17,True,True
+TC-031,memo_subtotal,num,90700,90700.0,True,True
+TC-031,memo_vat,num,6349,6349.0,True,True
+TC-031,memo_total,num,97049,97049.0,True,True
+TC-031,slip_datetime,datetime,18/10/2026 13:23,2026-10-18T13:23,True,True
+TC-031,slip_payer,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ำกดั,True,False
+TC-031,slip_amount,num,97049,97049.0,True,True
+TC-031,slip_ref,text,2026101813236262,2026101813236262,True,True
+TC-031,gp_no,text,GP-2026-10-011,GP-2026-10-011,True,True
+TC-031,gp_date,date,19/10/2026,2026-10-19,True,True
+TC-031,gp_memo_ref,text,MEMO-WH-2026-10-021,MEMO-WH-2026-10-021,True,True
+TC-031,gp_warehouse,text,คลังชลบุรี (อมตะนคร),คลังชลบรุ ี(อมตะนคร),True,False
+TC-031,gp_total_qty,num,133,133.0,True,True
+TC-031,inv_req_no,text,INVREQ-2026-10-011,INVREQ-2026-10-011,True,True
+TC-031,inv_req_date,date,20/10/2026,2026-10-20,True,True
+TC-031,inv_memo_ref,text,MEMO-WH-2026-10-011,MEMO-WH-2026-10-011,True,True
+TC-031,inv_customer,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ากัด,True,False
+TC-031,inv_tax,text,0205599999034,0205599999034,True,True
+TC-031,inv_total,num,97049,97049.0,True,True
+TC-032,memo_no,text,MEMO-WH-2026-10-012,MEMO-WH-2026-10-012,True,True
+TC-032,memo_date,date,18/10/2026,2026-10-18,True,True
+TC-032,memo_warehouse,text,คลังอยุธยา (โรจนะ),คลงั อยธุ ยา (โรจนะ),True,False
+TC-032,memo_vendor,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ากัด,True,False
+TC-032,memo_vendor_tax,text,0105599999012,0105599999012,True,True
+TC-032,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-032,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-032,memo_approve_date,date,21/10/2026,2026-10-21,True,True
+TC-032,memo_subtotal,num,18240,18240.0,True,True
+TC-032,memo_vat,num,1276.8,1276.8,True,True
+TC-032,memo_total,num,19516.8,19516.8,True,True
+TC-032,slip_datetime,datetime,23/10/2026 16:18,2026-10-23T16:18,True,True
+TC-032,slip_payer,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ำกดั,True,False
+TC-032,slip_amount,num,19516.8,19516.8,True,True
+TC-032,slip_ref,text,2026102316185056,2026102316185056,True,True
+TC-032,gp_no,text,GP-2026-10-012,GP-2026-10-012,True,True
+TC-032,gp_date,date,25/10/2026,2026-10-25,True,True
+TC-032,gp_memo_ref,text,MEMO-WH-2026-10-012,MEMO-WH-2026-10-012,True,True
+TC-032,gp_warehouse,text,คลังอยุธยา (โรจนะ),คลังอยธุ ยา (โรจนะ),True,False
+TC-032,gp_total_qty,num,60,60.0,True,True
+TC-032,inv_req_no,text,INVREQ-2026-10-012,INVREQ-2026-10-012,True,True
+TC-032,inv_req_date,date,25/10/2026,2026-10-25,True,True
+TC-032,inv_memo_ref,text,MEMO-WH-2026-10-012,MEMO-WH-2026-10-012,True,True
+TC-032,inv_customer,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ากัด,True,False
+TC-032,inv_tax,text,0105599999012,0105599999012,True,True
+TC-032,inv_total,num,19516.8,19516.8,True,True
+TC-033,memo_no,text,MEMO-WH-2026-10-013,MEMO-WH-2026-10-013,True,True
+TC-033,memo_date,date,19/10/2026,2026-10-19,True,True
+TC-033,memo_warehouse,text,คลังชลบุรี (อมตะนคร),คลงั ชลบรุ ี(อมตะนคร),True,False
+TC-033,memo_vendor,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ำกัด,True,False
+TC-033,memo_vendor_tax,text,0205599999034,0205599999034,True,True
+TC-033,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-033,memo_approver,text,นางสาววิไล รักงาน,นำงสำววไิ ล รักงำน,True,False
+TC-033,memo_approve_date,date,20/10/2026,2026-10-20,True,True
+TC-033,memo_subtotal,num,43760,43760.0,True,True
+TC-033,memo_vat,num,3063.2,3063.2,True,True
+TC-033,memo_total,num,46823.2,46823.2,True,True
+TC-033,slip_datetime,datetime,23/10/2026 12:38,2026-10-23T12:38,True,True
+TC-033,slip_payer,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ำกดั,True,False
+TC-033,slip_amount,num,46823.2,46823.2,True,True
+TC-033,slip_ref,text,2026102312386499,2026102312386499,True,True
+TC-033,gp_no,text,GP-2026-10-013,GP-2026-10-013,True,True
+TC-033,gp_date,date,24/10/2026,2026-10-24,True,True
+TC-033,gp_memo_ref,text,MEMO-WH-2026-10-013,MEMO-WH-2026-10-013,True,True
+TC-033,gp_warehouse,text,คลังชลบุรี (อมตะนคร),คลังชลบรุ ี(อมตะนคร),True,False
+TC-033,gp_total_qty,num,535,535.0,True,True
+TC-033,inv_req_no,text,INVREQ-2026-10-013,INVREQ-2026-10-013,True,True
+TC-033,inv_req_date,date,26/10/2026,2026-10-26,True,True
+TC-033,inv_memo_ref,text,MEMO-WH-2026-10-013,MEMO-WH-2026-10-013,True,True
+TC-033,inv_customer,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ำกัด,True,False
+TC-033,inv_tax,text,0205599999034,0205599999034,True,True
+TC-033,inv_total,num,46823.2,46823.2,True,True
+TC-034,memo_no,text,MEMO-WH-2026-10-014,MEMO-WH-2026-10-014,True,True
+TC-034,memo_date,date,21/10/2026,2026-10-21,True,True
+TC-034,memo_warehouse,text,คลังอยุธยา (โรจนะ),คลงั อยธุ ยา (โรจนะ),True,False
+TC-034,memo_vendor,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ากัด,True,False
+TC-034,memo_vendor_tax,text,0105599999012,0105599999012,True,True
+TC-034,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-034,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-034,memo_approve_date,date,24/10/2026,2026-10-24,True,True
+TC-034,memo_subtotal,num,52450,52450.0,True,True
+TC-034,memo_vat,num,3671.5,3671.5,True,True
+TC-034,memo_total,num,56121.5,56121.5,True,True
+TC-034,slip_datetime,datetime,26/10/2026 16:33,2026-10-26T16:33,True,True
+TC-034,slip_payer,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ำกดั,True,False
+TC-034,slip_amount,num,56121.5,56121.5,True,True
+TC-034,slip_ref,text,2026102616335792,2026102616335792,True,True
+TC-034,gp_no,text,GP-2026-10-014,GP-2026-10-014,True,True
+TC-034,gp_date,date,29/10/2026,2026-10-29,True,True
+TC-034,gp_memo_ref,text,MEMO-WH-2026-10-014,MEMO-WH-2026-10-014,True,True
+TC-034,gp_warehouse,text,คลังอยุธยา (โรจนะ),คลังอยธุ ยา (โรจนะ),True,False
+TC-034,gp_total_qty,num,101,101.0,True,True
+TC-034,inv_req_no,text,INVREQ-2026-10-014,INVREQ-2026-10-014,True,True
+TC-034,inv_req_date,date,30/10/2026,2026-10-30,True,True
+TC-034,inv_memo_ref,text,MEMO-WH-2026-10-014,MEMO-WH-2026-10-014,True,True
+TC-034,inv_customer,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ากัด,True,False
+TC-034,inv_tax,text,0105599999012,0105599999012,True,True
+TC-034,inv_total,num,56121.5,56121.5,True,True
+TC-035,memo_no,text,MEMO-WH-2026-10-015,MEMO-WH-2026-10-015,True,True
+TC-035,memo_date,date,22/10/2026,2026-10-22,True,True
+TC-035,memo_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลงั สำ นักงำนใหญ ่(บำงนำ),True,False
+TC-035,memo_vendor,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ำกัด,True,False
+TC-035,memo_vendor_tax,text,0205599999034,0205599999034,True,True
+TC-035,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-035,memo_approver,text,นางสาววิไล รักงาน,นำงสำววไิ ล รักงำน,True,False
+TC-035,memo_approve_date,date,23/10/2026,2026-10-23,True,True
+TC-035,memo_subtotal,num,37290,37290.0,True,True
+TC-035,memo_vat,num,2610.3,2610.3,True,True
+TC-035,memo_total,num,39900.3,39900.3,True,True
+TC-035,slip_datetime,datetime,26/10/2026 10:31,2026-10-26T10:31,True,True
+TC-035,slip_payer,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ำกดั,True,False
+TC-035,slip_amount,num,39900.3,39900.3,True,True
+TC-035,slip_ref,text,2026102610319211,2026102610319211,True,True
+TC-035,gp_no,text,GP-2026-10-015,GP-2026-10-015,True,True
+TC-035,gp_date,date,27/10/2026,2026-10-27,True,True
+TC-035,gp_memo_ref,text,MEMO-WH-2026-10-015,MEMO-WH-2026-10-015,True,True
+TC-035,gp_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลังสำ นักงำนใหญ ่(บำงนำ),True,False
+TC-035,gp_total_qty,num,109,109.0,True,True
+TC-035,inv_req_no,text,INVREQ-2026-10-015,INVREQ-2026-10-015,True,True
+TC-035,inv_req_date,date,27/10/2026,2026-10-27,True,True
+TC-035,inv_memo_ref,text,MEMO-WH-2026-10-015,MEMO-WH-2026-10-015,True,True
+TC-035,inv_customer,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ำกัด,True,False
+TC-035,inv_tax,text,0205599999034,0205599999034,True,True
+TC-035,inv_total,num,39900.3,39900.3,True,True
+TC-036,memo_no,text,MEMO-WH-2026-10-016,MEMO-WH-2026-10-016,True,True
+TC-036,memo_date,date,24/10/2026,2026-10-24,True,True
+TC-036,memo_warehouse,text,คลังอยุธยา (โรจนะ),คลงั อยธุ ยำ (โรจนะ),True,False
+TC-036,memo_vendor,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ำกัด,True,False
+TC-036,memo_vendor_tax,text,0105599999012,0105599999012,True,True
+TC-036,memo_status,text,รอพิจารณา,รอพจิ ำรณำ,True,False
+TC-036,memo_approver,text,,,True,True
+TC-036,memo_approve_date,date,,,True,True
+TC-036,memo_subtotal,num,15010,15010.0,True,True
+TC-036,memo_vat,num,1050.7,1050.7,True,True
+TC-036,memo_total,num,16060.7,16060.7,True,True
+TC-036,slip_datetime,datetime,29/10/2026 15:26,2026-10-29T15:26,True,True
+TC-036,slip_payer,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ำกดั,True,False
+TC-036,slip_amount,num,16060.7,16060.7,True,True
+TC-036,slip_ref,text,2026102915269289,2026102915269289,True,True
+TC-036,gp_no,text,GP-2026-10-016,GP-2026-10-016,True,True
+TC-036,gp_date,date,30/10/2026,2026-10-30,True,True
+TC-036,gp_memo_ref,text,MEMO-WH-2026-10-016,MEMO-WH-2026-10-016,True,True
+TC-036,gp_warehouse,text,คลังอยุธยา (โรจนะ),คลังอยธุ ยำ (โรจนะ),True,False
+TC-036,gp_total_qty,num,516,516.0,True,True
+TC-036,inv_req_no,text,INVREQ-2026-10-016,INVREQ-2026-10-016,True,True
+TC-036,inv_req_date,date,30/10/2026,2026-10-30,True,True
+TC-036,inv_memo_ref,text,MEMO-WH-2026-10-016,MEMO-WH-2026-10-016,True,True
+TC-036,inv_customer,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ำกัด,True,False
+TC-036,inv_tax,text,0105599999012,0105599999012,True,True
+TC-036,inv_total,num,16060.7,16060.7,True,True
+TC-037,memo_no,text,MEMO-WH-2026-10-017,MEMO-WH-2026-10-017,True,True
+TC-037,memo_date,date,25/10/2026,2026-10-25,True,True
+TC-037,memo_warehouse,text,คลังอยุธยา (โรจนะ),คลงั อยธุ ยา (โรจนะ),True,False
+TC-037,memo_vendor,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-037,memo_vendor_tax,text,3149999999045,3149999999045,True,True
+TC-037,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-037,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-037,memo_approve_date,date,28/10/2026,2026-10-28,True,True
+TC-037,memo_subtotal,num,71830,71830.0,True,True
+TC-037,memo_vat,num,5028.1,5028.1,True,True
+TC-037,memo_total,num,76858.1,76858.1,True,True
+TC-037,slip_datetime,datetime,29/10/2026 16:13,2026-10-29T16:13,True,True
+TC-037,slip_payer,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้ นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-037,slip_amount,num,75358.1,75358.1,True,True
+TC-037,slip_ref,text,2026102916132773,2026102916132773,True,True
+TC-037,gp_no,text,GP-2026-10-017,GP-2026-10-017,True,True
+TC-037,gp_date,date,01/11/2026,2026-11-01,True,True
+TC-037,gp_memo_ref,text,MEMO-WH-2026-10-017,MEMO-WH-2026-10-017,True,True
+TC-037,gp_warehouse,text,คลังอยุธยา (โรจนะ),คลังอยธุ ยา (โรจนะ),True,False
+TC-037,gp_total_qty,num,84,84.0,True,True
+TC-037,inv_req_no,text,INVREQ-2026-10-017,INVREQ-2026-10-017,True,True
+TC-037,inv_req_date,date,03/11/2026,2026-11-03,True,True
+TC-037,inv_memo_ref,text,MEMO-WH-2026-10-017,MEMO-WH-2026-10-017,True,True
+TC-037,inv_customer,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-037,inv_tax,text,3149999999045,3149999999045,True,True
+TC-037,inv_total,num,76858.1,76858.1,True,True
+TC-038,memo_no,text,MEMO-WH-2026-10-018,MEMO-WH-2026-10-018,True,True
+TC-038,memo_date,date,27/10/2026,2026-10-27,True,True
+TC-038,memo_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลงั สำ นักงำนใหญ ่(บำงนำ),True,False
+TC-038,memo_vendor,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ำกัด,True,False
+TC-038,memo_vendor_tax,text,0205599999034,0205599999034,True,True
+TC-038,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-038,memo_approver,text,นางสาววิไล รักงาน,นำงสำววไิ ล รักงำน,True,False
+TC-038,memo_approve_date,date,29/10/2026,2026-10-29,True,True
+TC-038,memo_subtotal,num,19960,19960.0,True,True
+TC-038,memo_vat,num,1397.2,1397.2,True,True
+TC-038,memo_total,num,21357.2,21357.2,True,True
+TC-038,slip_datetime,datetime,30/10/2026 09:28,2026-10-30T09:28,True,True
+TC-038,slip_payer,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ำกดั,True,False
+TC-038,slip_amount,num,21357.2,21357.2,True,True
+TC-038,slip_ref,text,2026103009287002,2026103009287002,True,True
+TC-038,gp_no,text,GP-2026-10-018,GP-2026-10-018,True,True
+TC-038,gp_date,date,02/11/2026,2026-11-02,True,True
+TC-038,gp_memo_ref,text,MEMO-WH-2026-10-018,MEMO-WH-2026-10-018,True,True
+TC-038,gp_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลังสำ นักงำนใหญ ่(บำงนำ),True,False
+TC-038,gp_total_qty,num,32,32.0,True,True
+TC-038,inv_req_no,text,INVREQ-2026-10-018,INVREQ-2026-10-018,True,True
+TC-038,inv_req_date,date,04/11/2026,2026-11-04,True,True
+TC-038,inv_memo_ref,text,MEMO-WH-2026-10-018,MEMO-WH-2026-10-018,True,True
+TC-038,inv_customer,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ำกัด,True,False
+TC-038,inv_tax,text,0205599999034,0205599999034,True,True
+TC-038,inv_total,num,21357.2,21357.2,True,True
+TC-039,memo_no,text,MEMO-WH-2026-10-019,MEMO-WH-2026-10-019,True,True
+TC-039,memo_date,date,28/10/2026,2026-10-28,True,True
+TC-039,memo_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลงั สา นักงานใหญ ่(บางนา),True,False
+TC-039,memo_vendor,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ากัด,True,False
+TC-039,memo_vendor_tax,text,0105599999012,0105599999012,True,True
+TC-039,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-039,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-039,memo_approve_date,date,30/10/2026,2026-10-30,True,True
+TC-039,memo_subtotal,num,20700,20700.0,True,True
+TC-039,memo_vat,num,1449,1449.0,True,True
+TC-039,memo_total,num,22149,22149.0,True,True
+TC-039,slip_datetime,datetime,01/11/2026 15:26,2026-11-01T15:26,True,True
+TC-039,slip_payer,text,นายมานพ ซื้อดี,นายมานพ ซอื้ ดี,True,False
+TC-039,slip_amount,num,22149,22149.0,True,True
+TC-039,slip_ref,text,2026110115262604,2026110115262604,True,True
+TC-039,gp_no,text,GP-2026-10-019,GP-2026-10-019,True,True
+TC-039,gp_date,date,03/11/2026,2026-11-03,True,True
+TC-039,gp_memo_ref,text,MEMO-WH-2026-10-019,MEMO-WH-2026-10-019,True,True
+TC-039,gp_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลังสา นักงานใหญ ่(บางนา),True,False
+TC-039,gp_total_qty,num,412,412.0,True,True
+TC-039,inv_req_no,text,INVREQ-2026-10-019,INVREQ-2026-10-019,True,True
+TC-039,inv_req_date,date,04/11/2026,2026-11-04,True,True
+TC-039,inv_memo_ref,text,MEMO-WH-2026-10-019,MEMO-WH-2026-10-019,True,True
+TC-039,inv_customer,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ากัด,True,False
+TC-039,inv_tax,text,0105599999012,0105599999012,True,True
+TC-039,inv_total,num,22149,22149.0,True,True
+TC-040,memo_no,text,MEMO-WH-2026-10-020,MEMO-WH-2026-10-020,True,True
+TC-040,memo_date,date,30/10/2026,2026-10-30,True,True
+TC-040,memo_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลงั สำ นักงำนใหญ ่(บำงนำ),True,False
+TC-040,memo_vendor,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หำ้งหนุ้ สว่ นจ ำกัด กรนี เมทัล,True,False
+TC-040,memo_vendor_tax,text,0103599999023,0103599999023,True,True
+TC-040,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-040,memo_approver,text,นางสาววิไล รักงาน,นำงสำววไิ ล รักงำน,True,False
+TC-040,memo_approve_date,date,02/11/2026,2026-11-02,True,True
+TC-040,memo_subtotal,num,3800,3800.0,True,True
+TC-040,memo_vat,num,266,266.0,True,True
+TC-040,memo_total,num,4066,4066.0,True,True
+TC-040,slip_datetime,datetime,05/11/2026 11:07,2026-11-05T11:07,True,True
+TC-040,slip_payer,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้ งหนุ้ สว่ นจ ากดั กรนี เมทัล,True,False
+TC-040,slip_amount,num,4066,4066.0,True,True
+TC-040,slip_ref,text,2026110511074648,2026110511074648,True,True
+TC-040,gp_no,text,GP-2026-10-020,GP-2026-10-020,True,True
+TC-040,gp_date,date,06/11/2026,2026-11-06,True,True
+TC-040,gp_memo_ref,text,MEMO-WH-2026-10-020,MEMO-WH-2026-10-020,True,True
+TC-040,gp_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลังสำ นักงำนใหญ ่(บำงนำ),True,False
+TC-040,gp_total_qty,num,14,14.0,True,True
+TC-040,inv_req_no,text,INVREQ-2026-10-020,INVREQ-2026-10-020,True,True
+TC-040,inv_req_date,date,08/11/2026,2026-11-08,True,True
+TC-040,inv_memo_ref,text,MEMO-WH-2026-10-020,MEMO-WH-2026-10-020,True,True
+TC-040,inv_customer,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หำ้งหนุ้ สว่ นจ ำกัด กรนี เมทัล,True,False
+TC-040,inv_tax,text,0103599999023,0103599999023,True,True
+TC-040,inv_total,num,4066,4066.0,True,True
+TC-041,memo_no,text,MEMO-WH-2026-10-021,MEMO-WH-2026-10-021,True,True
+TC-041,memo_date,date,31/10/2026,2026-10-31,True,True
+TC-041,memo_warehouse,text,คลังชลบุรี (อมตะนคร),คลงั ชลบรุ ี(อมตะนคร),True,False
+TC-041,memo_vendor,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ำกัด,True,False
+TC-041,memo_vendor_tax,text,0105599999012,0105599999012,True,True
+TC-041,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-041,memo_approver,text,นางสาววิไล รักงาน,นำงสำววไิ ล รักงำน,True,False
+TC-041,memo_approve_date,date,01/11/2026,2026-11-01,True,True
+TC-041,memo_subtotal,num,9040,9040.0,True,True
+TC-041,memo_vat,num,632.8,632.8,True,True
+TC-041,memo_total,num,9672.8,9672.8,True,True
+TC-041,slip_datetime,datetime,04/11/2026 09:19,2026-11-04T09:19,True,True
+TC-041,slip_payer,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ำกดั,True,False
+TC-041,slip_amount,num,9672.8,9672.8,True,True
+TC-041,slip_ref,text,2026110409199967,2026110409199967,True,True
+TC-041,gp_no,text,GP-2026-10-021,GP-2026-10-021,True,True
+TC-041,gp_date,date,05/11/2026,2026-11-05,True,True
+TC-041,gp_memo_ref,text,MEMO-WH-2026-10-031,MEMO-WH-2026-10-031,True,True
+TC-041,gp_warehouse,text,คลังชลบุรี (อมตะนคร),คลังชลบรุ ี(อมตะนคร),True,False
+TC-041,gp_total_qty,num,189,189.0,True,True
+TC-041,inv_req_no,text,INVREQ-2026-10-021,INVREQ-2026-10-021,True,True
+TC-041,inv_req_date,date,06/11/2026,2026-11-06,True,True
+TC-041,inv_memo_ref,text,MEMO-WH-2026-10-021,MEMO-WH-2026-10-021,True,True
+TC-041,inv_customer,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ำกัด,True,False
+TC-041,inv_tax,text,0105599999012,0105599999012,True,True
+TC-041,inv_total,num,9672.8,9672.8,True,True
+TC-042,memo_no,text,MEMO-WH-2026-11-001,MEMO-WH-2026-11-001,True,True
+TC-042,memo_date,date,02/11/2026,2026-11-02,True,True
+TC-042,memo_warehouse,text,คลังอยุธยา (โรจนะ),คลงั อยธุ ยำ (โรจนะ),True,False
+TC-042,memo_vendor,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รำ้นรับซอื้ ของเกำ่ เจรญิ ทรัพย์,True,False
+TC-042,memo_vendor_tax,text,3149999999045,3149999999045,True,True
+TC-042,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-042,memo_approver,text,นางสาววิไล รักงาน,นำงสำววไิ ล รักงำน,True,False
+TC-042,memo_approve_date,date,05/11/2026,2026-11-05,True,True
+TC-042,memo_subtotal,num,6700,6700.0,True,True
+TC-042,memo_vat,num,469,469.0,True,True
+TC-042,memo_total,num,7169,7169.0,True,True
+TC-042,slip_datetime,datetime,08/11/2026 09:28,2026-11-08T09:28,True,True
+TC-042,slip_payer,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้ นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-042,slip_amount,num,7169,7169.0,True,True
+TC-042,slip_ref,text,2026110809284489,2026110809284489,True,True
+TC-042,gp_no,text,GP-2026-11-001,GP-2026-11-001,True,True
+TC-042,gp_date,date,09/11/2026,2026-11-09,True,True
+TC-042,gp_memo_ref,text,MEMO-WH-2026-11-001,MEMO-WH-2026-11-001,True,True
+TC-042,gp_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลังสำ นักงำนใหญ ่(บำงนำ),True,False
+TC-042,gp_total_qty,num,38,38.0,True,True
+TC-042,inv_req_no,text,INVREQ-2026-11-001,INVREQ-2026-11-001,True,True
+TC-042,inv_req_date,date,09/11/2026,2026-11-09,True,True
+TC-042,inv_memo_ref,text,MEMO-WH-2026-11-001,MEMO-WH-2026-11-001,True,True
+TC-042,inv_customer,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รำ้นรับซอื้ ของเกำ่ เจรญิ ทรัพย์,True,False
+TC-042,inv_tax,text,3149999999045,3149999999045,True,True
+TC-042,inv_total,num,7169,7169.0,True,True
+TC-043,memo_no,text,MEMO-WH-2026-11-002,MEMO-WH-2026-11-002,True,True
+TC-043,memo_date,date,03/11/2026,2026-11-03,True,True
+TC-043,memo_warehouse,text,คลังชลบุรี (อมตะนคร),คลงั ชลบรุ ี(อมตะนคร),True,False
+TC-043,memo_vendor,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ากัด,True,False
+TC-043,memo_vendor_tax,text,0205599999034,0205599999034,True,True
+TC-043,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-043,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-043,memo_approve_date,date,05/11/2026,2026-11-05,True,True
+TC-043,memo_subtotal,num,59350,59350.0,True,True
+TC-043,memo_vat,num,4154.5,4154.5,True,True
+TC-043,memo_total,num,63504.5,63504.5,True,True
+TC-043,slip_datetime,datetime,06/11/2026 13:23,2026-11-06T13:23,True,True
+TC-043,slip_payer,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ำกดั,True,False
+TC-043,slip_amount,num,63504.5,63504.5,True,True
+TC-043,slip_ref,text,2026110613236165,2026110613236165,True,True
+TC-043,gp_no,text,GP-2026-11-002,GP-2026-11-002,True,True
+TC-043,gp_date,date,09/11/2026,2026-11-09,True,True
+TC-043,gp_memo_ref,text,MEMO-WH-2026-11-002,MEMO-WH-2026-11-002,True,True
+TC-043,gp_warehouse,text,คลังชลบุรี (อมตะนคร),คลังชลบรุ ี(อมตะนคร),True,False
+TC-043,gp_total_qty,num,505,505.0,True,True
+TC-043,inv_req_no,text,INVREQ-2026-11-002,INVREQ-2026-11-002,True,True
+TC-043,inv_req_date,date,09/11/2026,2026-11-09,True,True
+TC-043,inv_memo_ref,text,MEMO-WH-2026-11-002,MEMO-WH-2026-11-002,True,True
+TC-043,inv_customer,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ากัด,True,False
+TC-043,inv_tax,text,0205599999034,0205599999034,True,True
+TC-043,inv_total,num,63590.1,63590.1,True,True
+TC-044,memo_no,text,MEMO-WH-2026-11-003,MEMO-WH-2026-11-003,True,True
+TC-044,memo_date,date,05/11/2026,2026-11-05,True,True
+TC-044,memo_warehouse,text,คลังอยุธยา (โรจนะ),คลงั อยธุ ยา (โรจนะ),True,False
+TC-044,memo_vendor,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-044,memo_vendor_tax,text,3149999999045,3149999999045,True,True
+TC-044,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-044,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-044,memo_approve_date,date,06/11/2026,2026-11-06,True,True
+TC-044,memo_subtotal,num,23700,23700.0,True,True
+TC-044,memo_vat,num,1659,1659.0,True,True
+TC-044,memo_total,num,25359,25359.0,True,True
+TC-044,slip_datetime,datetime,07/11/2026 16:02,2026-11-07T16:02,True,True
+TC-044,slip_payer,text,ร้านเจริญทรัพย์,รา้ นเจรญิ ทรัพย์,True,False
+TC-044,slip_amount,num,25359,25359.0,True,True
+TC-044,slip_ref,text,2026110716026488,2026110716026488,True,True
+TC-044,gp_no,text,GP-2026-11-003,GP-2026-11-003,True,True
+TC-044,gp_date,date,08/11/2026,2026-11-08,True,True
+TC-044,gp_memo_ref,text,MEMO-WH-2026-11-003,MEMO-WH-2026-11-003,True,True
+TC-044,gp_warehouse,text,คลังอยุธยา (โรจนะ),คลังอยธุ ยา (โรจนะ),True,False
+TC-044,gp_total_qty,num,101,101.0,True,True
+TC-044,inv_req_no,text,INVREQ-2026-11-003,INVREQ-2026-11-003,True,True
+TC-044,inv_req_date,date,10/11/2026,2026-11-10,True,True
+TC-044,inv_memo_ref,text,MEMO-WH-2026-11-003,MEMO-WH-2026-11-003,True,True
+TC-044,inv_customer,text,ร้านรับซื้อของเก่า เจริญทรัพย์,รา้นรับซอื้ ของเกา่ เจรญิ ทรัพย์,True,False
+TC-044,inv_tax,text,3149999999045,3149999999045,True,True
+TC-044,inv_total,num,25359,25359.0,True,True
+TC-045,memo_no,text,MEMO-WH-2026-11-004,MEMO-WH-2026-11-004,True,True
+TC-045,memo_date,date,06/11/2026,2026-11-06,True,True
+TC-045,memo_warehouse,text,คลังอยุธยา (โรจนะ),คลงั อยธุ ยำ (โรจนะ),True,False
+TC-045,memo_vendor,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หำ้งหนุ้ สว่ นจ ำกัด กรนี เมทัล,True,False
+TC-045,memo_vendor_tax,text,0103599999023,0103599999023,True,True
+TC-045,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-045,memo_approver,text,นางสาววิไล รักงาน,นำงสำววไิ ล รักงำน,True,False
+TC-045,memo_approve_date,date,07/11/2026,2026-11-07,True,True
+TC-045,memo_subtotal,num,23400,23400.0,True,True
+TC-045,memo_vat,num,1638,1638.0,True,True
+TC-045,memo_total,num,25038,25038.0,True,True
+TC-045,slip_datetime,datetime,10/11/2026 11:51,2026-11-10T11:51,True,True
+TC-045,slip_payer,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้ งหนุ้ สว่ นจ ากดั กรนี เมทัล,True,False
+TC-045,slip_amount,num,25038,25038.0,True,True
+TC-045,slip_ref,text,2026111011513175,2026111011513175,True,True
+TC-045,gp_no,text,GP-2026-11-004,GP-2026-11-004,True,True
+TC-045,gp_date,date,12/11/2026,2026-11-12,True,True
+TC-045,gp_memo_ref,text,MEMO-WH-2026-11-004,MEMO-WH-2026-11-004,True,True
+TC-045,gp_warehouse,text,คลังอยุธยา (โรจนะ),คลังอยธุ ยำ (โรจนะ),True,False
+TC-045,gp_total_qty,num,82,82.0,True,True
+TC-045,inv_req_no,text,INVREQ-2026-11-004,INVREQ-2026-11-004,True,True
+TC-045,inv_req_date,date,14/11/2026,2026-11-14,True,True
+TC-045,inv_memo_ref,text,MEMO-WH-2026-11-004,MEMO-WH-2026-11-004,True,True
+TC-045,inv_customer,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หำ้งหนุ้ สว่ นจ ำกัด กรนี เมทัล,True,False
+TC-045,inv_tax,text,0103599999023,0103599999023,True,True
+TC-045,inv_total,num,25038,25038.0,True,True
+TC-046,memo_no,text,MEMO-WH-2026-11-005,MEMO-WH-2026-11-005,True,True
+TC-046,memo_date,date,08/11/2026,2026-11-08,True,True
+TC-046,memo_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลงั สำ นักงำนใหญ ่(บำงนำ),True,False
+TC-046,memo_vendor,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หำ้งหนุ้ สว่ นจ ำกัด กรนี เมทัล,True,False
+TC-046,memo_vendor_tax,text,0103599999023,0103599999023,True,True
+TC-046,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-046,memo_approver,text,นางสาววิไล รักงาน,นำงสำววไิ ล รักงำน,True,False
+TC-046,memo_approve_date,date,09/11/2026,2026-11-09,True,True
+TC-046,memo_subtotal,num,7880,7880.0,True,True
+TC-046,memo_vat,num,551.6,551.6,True,True
+TC-046,memo_total,num,8431.6,8431.6,True,True
+TC-046,slip_datetime,datetime,12/11/2026 15:40,2026-11-12T15:40,True,True
+TC-046,slip_payer,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้ งหนุ้ สว่ นจ ากดั กรนี เมทัล,True,False
+TC-046,slip_amount,num,8431.6,8431.6,True,True
+TC-046,slip_ref,text,2026111215408255,2026111215408255,True,True
+TC-046,gp_no,text,GP-2026-11-005,GP-2026-11-005,True,True
+TC-046,gp_date,date,14/11/2026,2026-11-14,True,True
+TC-046,gp_memo_ref,text,MEMO-WH-2026-11-005,MEMO-WH-2026-11-005,True,True
+TC-046,gp_warehouse,text,คลังสำนักงานใหญ่ (บางนา),คลังสำ นักงำนใหญ ่(บำงนำ),True,False
+TC-046,gp_total_qty,num,44,44.0,True,True
+TC-046,inv_req_no,text,INVREQ-2026-11-005,INVREQ-2026-11-005,True,True
+TC-046,inv_req_date,date,16/11/2026,2026-11-16,True,True
+TC-046,inv_memo_ref,text,MEMO-WH-2026-11-005,MEMO-WH-2026-11-005,True,True
+TC-046,inv_customer,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หำ้งหนุ้ สว่ นจ ำกัด กรนี เมทัล,True,False
+TC-046,inv_tax,text,0103599999023,0103599999023,True,True
+TC-046,inv_total,num,8431.6,8431.6,True,True
+TC-047,memo_no,text,MEMO-WH-2026-11-006,MEMO-WH-2026-11-006,True,True
+TC-047,memo_date,date,09/11/2026,2026-11-09,True,True
+TC-047,memo_warehouse,text,คลังชลบุรี (อมตะนคร),คลงั ชลบรุ ี(อมตะนคร),True,False
+TC-047,memo_vendor,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ากัด,True,False
+TC-047,memo_vendor_tax,text,0105599999012,0105599999012,True,True
+TC-047,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-047,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-047,memo_approve_date,date,12/11/2026,2026-11-12,True,True
+TC-047,memo_subtotal,num,34400,34400.0,True,True
+TC-047,memo_vat,num,2408,2408.0,True,True
+TC-047,memo_total,num,36808,36808.0,True,True
+TC-047,slip_datetime,datetime,15/11/2026 16:39,2026-11-15T16:39,True,True
+TC-047,slip_payer,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ำกดั,True,False
+TC-047,slip_amount,num,36808,36808.0,True,True
+TC-047,slip_ref,text,2026111516391859,2026111516391859,True,True
+TC-047,gp_no,text,GP-2026-11-006,GP-2026-11-006,True,True
+TC-047,gp_date,date,17/11/2026,2026-11-17,True,True
+TC-047,gp_memo_ref,text,MEMO-WH-2026-11-006,MEMO-WH-2026-11-006,True,True
+TC-047,gp_warehouse,text,คลังชลบุรี (อมตะนคร),คลังชลบรุ ี(อมตะนคร),True,False
+TC-047,gp_total_qty,num,209,209.0,True,True
+TC-047,inv_req_no,text,INVREQ-2026-11-006,INVREQ-2026-11-006,True,True
+TC-047,inv_req_date,date,17/11/2026,2026-11-17,True,True
+TC-047,inv_memo_ref,text,MEMO-WH-2026-11-006,MEMO-WH-2026-11-006,True,True
+TC-047,inv_customer,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ากัด,True,False
+TC-047,inv_tax,text,0105599999012,0105599999012,True,True
+TC-047,inv_total,num,36808,36808.0,True,True
+TC-048,memo_no,text,MEMO-WH-2026-11-007,MEMO-WH-2026-11-007,True,True
+TC-048,memo_date,date,11/11/2026,2026-11-11,True,True
+TC-048,memo_warehouse,text,คลังชลบุรี (อมตะนคร),คลงั ชลบรุ ี(อมตะนคร),True,False
+TC-048,memo_vendor,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ากัด,True,False
+TC-048,memo_vendor_tax,text,0105599999012,0105599999012,True,True
+TC-048,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-048,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-048,memo_approve_date,date,12/11/2026,2026-11-12,True,True
+TC-048,memo_subtotal,num,65530,65530.0,True,True
+TC-048,memo_vat,num,4587.1,4587.1,True,True
+TC-048,memo_total,num,70117.1,70117.1,True,True
+TC-048,slip_datetime,datetime,13/11/2026 10:42,2026-11-13T10:42,True,True
+TC-048,slip_payer,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ำกดั,True,False
+TC-048,slip_amount,num,70117.1,70117.1,True,True
+TC-048,slip_ref,text,2026111310424709,2026111310424709,True,True
+TC-048,gp_no,text,GP-2026-11-007,GP-2026-11-007,True,True
+TC-048,gp_date,date,15/11/2026,2026-11-15,True,True
+TC-048,gp_memo_ref,text,MEMO-WH-2026-11-007,MEMO-WH-2026-11-007,True,True
+TC-048,gp_warehouse,text,คลังชลบุรี (อมตะนคร),คลังชลบรุ ี(อมตะนคร),True,False
+TC-048,gp_total_qty,num,209,209.0,True,True
+TC-048,inv_req_no,text,INVREQ-2026-11-007,INVREQ-2026-11-007,True,True
+TC-048,inv_req_date,date,15/11/2026,2026-11-15,True,True
+TC-048,inv_memo_ref,text,MEMO-WH-2026-11-007,MEMO-WH-2026-11-007,True,True
+TC-048,inv_customer,text,บริษัท รีไซเคิลไทย จำกัด,บรษิ ัท รไี ซเคลิ ไทย จ ากัด,True,False
+TC-048,inv_tax,text,0105599999012,0105599999012,True,True
+TC-048,inv_total,num,70117.1,70117.1,True,True
+TC-049,memo_no,text,MEMO-WH-2026-11-008,MEMO-WH-2026-11-008,True,True
+TC-049,memo_date,date,12/11/2026,2026-11-12,True,True
+TC-049,memo_warehouse,text,คลังอยุธยา (โรจนะ),คลงั อยธุ ยา (โรจนะ),True,False
+TC-049,memo_vendor,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้งหนุ้ สว่ นจ ากัด กรนี เมทัล,True,False
+TC-049,memo_vendor_tax,text,0103599999023,0103599999023,True,True
+TC-049,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-049,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-049,memo_approve_date,date,13/11/2026,2026-11-13,True,True
+TC-049,memo_subtotal,num,16780,16780.0,True,True
+TC-049,memo_vat,num,1174.6,1174.6,True,True
+TC-049,memo_total,num,17954.6,17954.6,True,True
+TC-049,slip_datetime,datetime,16/11/2026 13:24,2026-11-16T13:24,True,True
+TC-049,slip_payer,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้ งหนุ้ สว่ นจ ากดั กรนี เมทัล,True,False
+TC-049,slip_amount,num,17954.6,17954.6,True,True
+TC-049,slip_ref,text,2026111613248418,2026111613248418,True,True
+TC-049,gp_no,text,GP-2026-11-008,GP-2026-11-008,True,True
+TC-049,gp_date,date,17/11/2026,2026-11-17,True,True
+TC-049,gp_memo_ref,text,MEMO-WH-2026-11-008,MEMO-WH-2026-11-008,True,True
+TC-049,gp_warehouse,text,คลังอยุธยา (โรจนะ),คลังอยธุ ยา (โรจนะ),True,False
+TC-049,gp_total_qty,num,221,221.0,True,True
+TC-049,inv_req_no,text,INVREQ-2026-11-008,INVREQ-2026-11-008,True,True
+TC-049,inv_req_date,date,18/11/2026,2026-11-18,True,True
+TC-049,inv_memo_ref,text,MEMO-WH-2026-11-008,MEMO-WH-2026-11-008,True,True
+TC-049,inv_customer,text,ห้างหุ้นส่วนจำกัด กรีนเมทัล,หา้งหนุ้ สว่ นจ ากัด กรนี เมทัล,True,False
+TC-049,inv_tax,text,0103599999023,0103599999023,True,True
+TC-049,inv_total,num,17954.6,17954.6,True,True
+TC-050,memo_no,text,MEMO-WH-2026-11-009,MEMO-WH-2026-11-009,True,True
+TC-050,memo_date,date,14/11/2026,2026-11-14,True,True
+TC-050,memo_warehouse,text,คลังชลบุรี (อมตะนคร),คลงั ชลบรุ ี(อมตะนคร),True,False
+TC-050,memo_vendor,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ากัด,True,False
+TC-050,memo_vendor_tax,text,0205599999034,0205599999034,True,True
+TC-050,memo_status,text,อนุมัติ,อนุมัติ,True,True
+TC-050,memo_approver,text,นางสาววิไล รักงาน,นางสาววไิ ล รักงาน,True,False
+TC-050,memo_approve_date,date,17/11/2026,2026-11-17,True,True
+TC-050,memo_subtotal,num,9330,9330.0,True,True
+TC-050,memo_vat,num,653.1,653.1,True,True
+TC-050,memo_total,num,9983.1,9983.1,True,True
+TC-050,slip_datetime,datetime,18/11/2026 14:23,2026-11-18T14:23,True,True
+TC-050,slip_payer,text,บจก. อีเวสต์ โซลูชั่น,บจก. อเีวสต ์โซลชู นั่,True,False
+TC-050,slip_amount,num,9983.1,9983.1,True,True
+TC-050,slip_ref,text,2026111814236950,2026111814236950,True,True
+TC-050,gp_no,text,GP-2026-11-009,GP-2026-11-009,True,True
+TC-050,gp_date,date,19/11/2026,2026-11-19,True,True
+TC-050,gp_memo_ref,text,MEMO-WH-2026-11-009,MEMO-WH-2026-11-009,True,True
+TC-050,gp_warehouse,text,คลังชลบุรี (อมตะนคร),คลังชลบรุ ี(อมตะนคร),True,False
+TC-050,gp_total_qty,num,471,471.0,True,True
+TC-050,inv_req_no,text,INVREQ-2026-11-009,INVREQ-2026-11-009,True,True
+TC-050,inv_req_date,date,19/11/2026,2026-11-19,True,True
+TC-050,inv_memo_ref,text,MEMO-WH-2026-11-009,MEMO-WH-2026-11-009,True,True
+TC-050,inv_customer,text,บริษัท อีเวสต์ โซลูชั่น จำกัด,บรษิ ัท อเีวสต ์โซลชู นั่ จ ากัด,True,False
+TC-050,inv_tax,text,0205599999034,0205599999034,True,True
+TC-050,inv_total,num,9983.1,9983.1,True,True

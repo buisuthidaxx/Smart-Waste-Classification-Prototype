@@ -1,0 +1,17 @@
+# เอกสารประกอบการเรียน (ลิขสิทธิ์ของผู้สอน) ไม่นำขึ้น GitHub
+study sheet/
+
+# ฐานข้อมูลของแต่ละเครื่อง
+data/
+*.db
+
+# ไฟล์ชั่วคราว
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+~$*
+
+# ตั้งค่าเฉพาะเครื่อง
+.claude/
+.vscode/
+.streamlit/secrets.toml

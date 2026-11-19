@@ -1,0 +1,10 @@
+{
+  "method": "pdfplumber + rules (free)",
+  "files": 198,
+  "classification_accuracy": 1.0,
+  "field_extraction_accuracy": 1.0,
+  "text_fields_raw_exact": 0.5987,
+  "text_fields_normalized": 1.0,
+  "values_checked": 1291,
+  "values_wrong": 0
+}

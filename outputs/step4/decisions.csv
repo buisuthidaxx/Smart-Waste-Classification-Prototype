@@ -1,0 +1,51 @@
+﻿case_id,scenario,expected,predicted,expected_checks,predicted_checks,reasons,decision_correct,checks_correct
+TC-001,OK,PASS,PASS,,,,True,True
+TC-002,OK,PASS,PASS,,,,True,True
+TC-003,E3,REJECT,REJECT,4;5,4;5,ข้อ 4 ชื่อ Vendor ตรงกันทุกเอกสาร: Memo: ห้างหุ้นส่วนจำกัด กรีนเมทัล แต่ ฟอร์มขอ Invoice: บริษัท อีเวสต์ โซลูชั่น จำกัด | ข้อ 5 เลขผู้เสียภาษี Vendor ตรงกัน: Memo: 0103599999023 / ฟอร์มขอ Invoice: 0205599999034,True,True
+TC-004,OK,PASS,PASS,,,,True,True
+TC-005,E7G,REJECT,REJECT,1,1,ข้อ 1 เอกสารครบ 4 ประเภท: ไม่มี ใบขนของ,True,True
+TC-006,E4,REJECT,REJECT,7,7,ข้อ 7 รายการและจำนวนในใบขนตรงกับ Memo: FA-IT-0025 จำนวน Memo 16 / เอกสาร 11,True,True
+TC-007,E2,REJECT,REJECT,2,2,"ข้อ 2 Memo ได้รับอนุมัติ: ผลการพิจารณา = รอพิจารณา, ผู้อนุมัติ = (ว่าง), วันที่อนุมัติ = (ว่าง)",True,True
+TC-008,E4,REJECT,REJECT,7,7,ข้อ 7 รายการและจำนวนในใบขนตรงกับ Memo: FA-IT-0006 จำนวน Memo 8 / เอกสาร 7,True,True
+TC-009,OK,PASS,PASS,,,,True,True
+TC-010,E1,REJECT,REJECT,10,10,"ข้อ 10 ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice: สลิป 53,300.00 / ยอดที่ต้องชำระ 57,031.00 (ต่าง 3,731.00 บาท)",True,True
+TC-011,E3,REJECT,REJECT,4;5,4;5,ข้อ 4 ชื่อ Vendor ตรงกันทุกเอกสาร: Memo: บริษัท รีไซเคิลไทย จำกัด แต่ ฟอร์มขอ Invoice: ร้านรับซื้อของเก่า เจริญทรัพย์ | ข้อ 5 เลขผู้เสียภาษี Vendor ตรงกัน: Memo: 0105599999012 / ฟอร์มขอ Invoice: 3149999999045,True,True
+TC-012,E9,REJECT,REJECT,8;9;10,8;9;10,"ข้อ 8 รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo: FA-IT-0164 ราคา Memo 140.0 / เอกสาร 240.0 | ข้อ 9 ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice: Memo 23,465.10 / ฟอร์มขอ Invoice 26,568.10 | ข้อ 10 ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice: สลิป 23,465.10 / ยอดที่ต้องชำระ 26,568.10 (ต่าง 3,103.00 บาท)",True,True
+TC-013,OK,PASS,PASS,,,,True,True
+TC-014,E2,REJECT,REJECT,2,2,"ข้อ 2 Memo ได้รับอนุมัติ: ผลการพิจารณา = ไม่อนุมัติ, ผู้อนุมัติ = นางสาววไิ ล รักงาน, วันที่อนุมัติ = 2026-09-23",True,True
+TC-015,E4,REJECT,REJECT,7,7,ข้อ 7 รายการและจำนวนในใบขนตรงกับ Memo: FA-IT-0914 จำนวน Memo 28 / เอกสาร 24,True,True
+TC-016,OK,PASS,PASS,,,,True,True
+TC-017,E6,REJECT,REJECT,12,12,ข้อ 12 ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice: โอนเงิน 30/09/2026 ช้ากว่า ขนของออก 28/09/2026,True,True
+TC-018,E8,REJECT,REJECT,5,5,ข้อ 5 เลขผู้เสียภาษี Vendor ตรงกัน: Memo: 3149999999045 / ฟอร์มขอ Invoice: 3149299999045,True,True
+TC-019,OK,PASS,PASS,,,,True,True
+TC-020,E1,REJECT,REJECT,10,10,"ข้อ 10 ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice: สลิป 26,497.80 / ยอดที่ต้องชำระ 28,397.80 (ต่าง 1,900.00 บาท)",True,True
+TC-021,OK,PASS,PASS,,,,True,True
+TC-022,OK,PASS,PASS,,,,True,True
+TC-023,E6,REJECT,REJECT,12,12,ข้อ 12 ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice: โอนเงิน 10/10/2026 ช้ากว่า ขนของออก 08/10/2026,True,True
+TC-024,C1,CONDITIONAL,CONDITIONAL,11,11,"ข้อ 11 ชื่อผู้โอนในสลิป = ชื่อ Vendor: ผู้โอน ""บจก. อีเวสต์ โซลูชั่น"" เป็นชื่อย่อ/ชื่อใกล้เคียงของ ""บริษัท อีเวสต์ โซลูชั่น จำกัด"" ต้องให้คนยืนยัน",True,True
+TC-025,OK,PASS,PASS,,,,True,True
+TC-026,OK,PASS,PASS,,,,True,True
+TC-027,OK,PASS,PASS,,,,True,True
+TC-028,E7S,REJECT,REJECT,1,1,ข้อ 1 เอกสารครบ 4 ประเภท: ไม่มี สลิปโอนเงิน,True,True
+TC-029,OK,PASS,PASS,,,,True,True
+TC-030,OK,PASS,PASS,,,,True,True
+TC-031,E5,REJECT,REJECT,3,3,ข้อ 3 เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร: Memo คือ MEMO-WH-2026-10-011 แต่ ใบขนอ้างอิง MEMO-WH-2026-10-021,True,True
+TC-032,OK,PASS,PASS,,,,True,True
+TC-033,OK,PASS,PASS,,,,True,True
+TC-034,OK,PASS,PASS,,,,True,True
+TC-035,OK,PASS,PASS,,,,True,True
+TC-036,E2,REJECT,REJECT,2,2,"ข้อ 2 Memo ได้รับอนุมัติ: ผลการพิจารณา = รอพิจารณา, ผู้อนุมัติ = (ว่าง), วันที่อนุมัติ = (ว่าง)",True,True
+TC-037,E1,REJECT,REJECT,10,10,"ข้อ 10 ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice: สลิป 75,358.10 / ยอดที่ต้องชำระ 76,858.10 (ต่าง 1,500.00 บาท)",True,True
+TC-038,OK,PASS,PASS,,,,True,True
+TC-039,C2,CONDITIONAL,CONDITIONAL,11,11,"ข้อ 11 ชื่อผู้โอนในสลิป = ชื่อ Vendor: ผู้โอนเป็นบุคคล ""นายมานพ ซอื้ ดี"" โอนแทน ""บริษัท รีไซเคิลไทย จำกัด"" ต้องให้คนยืนยัน",True,True
+TC-040,OK,PASS,PASS,,,,True,True
+TC-041,E5,REJECT,REJECT,3,3,ข้อ 3 เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร: Memo คือ MEMO-WH-2026-10-021 แต่ ใบขนอ้างอิง MEMO-WH-2026-10-031,True,True
+TC-042,E10,REJECT,REJECT,6,6,ข้อ 6 คลังต้นทางตรงกัน: Memo: คลังอยุธยา (โรจนะ) แต่ ใบขนของ: คลังสำนักงานใหญ่ (บางนา),True,True
+TC-043,E9,REJECT,REJECT,8;9;10,8;9;10,"ข้อ 8 รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo: FA-EQ-0626 ราคา Memo 1240.0 / เอกสาร 1250.0 | ข้อ 9 ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice: Memo 63,504.50 / ฟอร์มขอ Invoice 63,590.10 | ข้อ 10 ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice: สลิป 63,504.50 / ยอดที่ต้องชำระ 63,590.10 (ต่าง 85.60 บาท)",True,True
+TC-044,C1,CONDITIONAL,CONDITIONAL,11,11,"ข้อ 11 ชื่อผู้โอนในสลิป = ชื่อ Vendor: ผู้โอน ""ร้านเจริญทรัพย์"" เป็นชื่อย่อ/ชื่อใกล้เคียงของ ""ร้านรับซื้อของเก่า เจริญทรัพย์"" ต้องให้คนยืนยัน",True,True
+TC-045,OK,PASS,PASS,,,,True,True
+TC-046,OK,PASS,PASS,,,,True,True
+TC-047,OK,PASS,PASS,,,,True,True
+TC-048,OK,PASS,PASS,,,,True,True
+TC-049,OK,PASS,PASS,,,,True,True
+TC-050,C1,CONDITIONAL,CONDITIONAL,11,11,"ข้อ 11 ชื่อผู้โอนในสลิป = ชื่อ Vendor: ผู้โอน ""บจก. อีเวสต์ โซลูชั่น"" เป็นชื่อย่อ/ชื่อใกล้เคียงของ ""บริษัท อีเวสต์ โซลูชั่น จำกัด"" ต้องให้คนยืนยัน",True,True

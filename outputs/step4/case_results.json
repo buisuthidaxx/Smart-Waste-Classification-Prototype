@@ -1,0 +1,4114 @@
+{
+  "TC-001": {
+    "decision": "PASS",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [],
+    "failed_checks": [],
+    "warn_checks": []
+  },
+  "TC-002": {
+    "decision": "PASS",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [],
+    "failed_checks": [],
+    "warn_checks": []
+  },
+  "TC-003": {
+    "decision": "REJECT",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "FAIL",
+        "detail": "Memo: ห้างหุ้นส่วนจำกัด กรีนเมทัล แต่ ฟอร์มขอ Invoice: บริษัท อีเวสต์ โซลูชั่น จำกัด"
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "FAIL",
+        "detail": "Memo: 0103599999023 / ฟอร์มขอ Invoice: 0205599999034"
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [
+      "ข้อ 4 ชื่อ Vendor ตรงกันทุกเอกสาร: Memo: ห้างหุ้นส่วนจำกัด กรีนเมทัล แต่ ฟอร์มขอ Invoice: บริษัท อีเวสต์ โซลูชั่น จำกัด",
+      "ข้อ 5 เลขผู้เสียภาษี Vendor ตรงกัน: Memo: 0103599999023 / ฟอร์มขอ Invoice: 0205599999034"
+    ],
+    "failed_checks": [
+      4,
+      5
+    ],
+    "warn_checks": []
+  },
+  "TC-004": {
+    "decision": "PASS",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [],
+    "failed_checks": [],
+    "warn_checks": []
+  },
+  "TC-005": {
+    "decision": "REJECT",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "FAIL",
+        "detail": "ไม่มี ใบขนของ"
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "SKIP",
+        "detail": "ไม่มี Memo หรือใบขน"
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [
+      "ข้อ 1 เอกสารครบ 4 ประเภท: ไม่มี ใบขนของ"
+    ],
+    "failed_checks": [
+      1
+    ],
+    "warn_checks": []
+  },
+  "TC-006": {
+    "decision": "REJECT",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "FAIL",
+        "detail": "FA-IT-0025 จำนวน Memo 16 / เอกสาร 11"
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [
+      "ข้อ 7 รายการและจำนวนในใบขนตรงกับ Memo: FA-IT-0025 จำนวน Memo 16 / เอกสาร 11"
+    ],
+    "failed_checks": [
+      7
+    ],
+    "warn_checks": []
+  },
+  "TC-007": {
+    "decision": "REJECT",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "FAIL",
+        "detail": "ผลการพิจารณา = รอพิจารณา, ผู้อนุมัติ = (ว่าง), วันที่อนุมัติ = (ว่าง)"
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [
+      "ข้อ 2 Memo ได้รับอนุมัติ: ผลการพิจารณา = รอพิจารณา, ผู้อนุมัติ = (ว่าง), วันที่อนุมัติ = (ว่าง)"
+    ],
+    "failed_checks": [
+      2
+    ],
+    "warn_checks": []
+  },
+  "TC-008": {
+    "decision": "REJECT",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "FAIL",
+        "detail": "FA-IT-0006 จำนวน Memo 8 / เอกสาร 7"
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [
+      "ข้อ 7 รายการและจำนวนในใบขนตรงกับ Memo: FA-IT-0006 จำนวน Memo 8 / เอกสาร 7"
+    ],
+    "failed_checks": [
+      7
+    ],
+    "warn_checks": []
+  },
+  "TC-009": {
+    "decision": "PASS",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [],
+    "failed_checks": [],
+    "warn_checks": []
+  },
+  "TC-010": {
+    "decision": "REJECT",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "FAIL",
+        "detail": "สลิป 53,300.00 / ยอดที่ต้องชำระ 57,031.00 (ต่าง 3,731.00 บาท)"
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [
+      "ข้อ 10 ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice: สลิป 53,300.00 / ยอดที่ต้องชำระ 57,031.00 (ต่าง 3,731.00 บาท)"
+    ],
+    "failed_checks": [
+      10
+    ],
+    "warn_checks": []
+  },
+  "TC-011": {
+    "decision": "REJECT",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "FAIL",
+        "detail": "Memo: บริษัท รีไซเคิลไทย จำกัด แต่ ฟอร์มขอ Invoice: ร้านรับซื้อของเก่า เจริญทรัพย์"
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "FAIL",
+        "detail": "Memo: 0105599999012 / ฟอร์มขอ Invoice: 3149999999045"
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [
+      "ข้อ 4 ชื่อ Vendor ตรงกันทุกเอกสาร: Memo: บริษัท รีไซเคิลไทย จำกัด แต่ ฟอร์มขอ Invoice: ร้านรับซื้อของเก่า เจริญทรัพย์",
+      "ข้อ 5 เลขผู้เสียภาษี Vendor ตรงกัน: Memo: 0105599999012 / ฟอร์มขอ Invoice: 3149999999045"
+    ],
+    "failed_checks": [
+      4,
+      5
+    ],
+    "warn_checks": []
+  },
+  "TC-012": {
+    "decision": "REJECT",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "FAIL",
+        "detail": "FA-IT-0164 ราคา Memo 140.0 / เอกสาร 240.0"
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "FAIL",
+        "detail": "Memo 23,465.10 / ฟอร์มขอ Invoice 26,568.10"
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "FAIL",
+        "detail": "สลิป 23,465.10 / ยอดที่ต้องชำระ 26,568.10 (ต่าง 3,103.00 บาท)"
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [
+      "ข้อ 8 รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo: FA-IT-0164 ราคา Memo 140.0 / เอกสาร 240.0",
+      "ข้อ 9 ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice: Memo 23,465.10 / ฟอร์มขอ Invoice 26,568.10",
+      "ข้อ 10 ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice: สลิป 23,465.10 / ยอดที่ต้องชำระ 26,568.10 (ต่าง 3,103.00 บาท)"
+    ],
+    "failed_checks": [
+      8,
+      9,
+      10
+    ],
+    "warn_checks": []
+  },
+  "TC-013": {
+    "decision": "PASS",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [],
+    "failed_checks": [],
+    "warn_checks": []
+  },
+  "TC-014": {
+    "decision": "REJECT",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "FAIL",
+        "detail": "ผลการพิจารณา = ไม่อนุมัติ, ผู้อนุมัติ = นางสาววไิ ล รักงาน, วันที่อนุมัติ = 2026-09-23"
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [
+      "ข้อ 2 Memo ได้รับอนุมัติ: ผลการพิจารณา = ไม่อนุมัติ, ผู้อนุมัติ = นางสาววไิ ล รักงาน, วันที่อนุมัติ = 2026-09-23"
+    ],
+    "failed_checks": [
+      2
+    ],
+    "warn_checks": []
+  },
+  "TC-015": {
+    "decision": "REJECT",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "FAIL",
+        "detail": "FA-IT-0914 จำนวน Memo 28 / เอกสาร 24"
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [
+      "ข้อ 7 รายการและจำนวนในใบขนตรงกับ Memo: FA-IT-0914 จำนวน Memo 28 / เอกสาร 24"
+    ],
+    "failed_checks": [
+      7
+    ],
+    "warn_checks": []
+  },
+  "TC-016": {
+    "decision": "PASS",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [],
+    "failed_checks": [],
+    "warn_checks": []
+  },
+  "TC-017": {
+    "decision": "REJECT",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "FAIL",
+        "detail": "โอนเงิน 30/09/2026 ช้ากว่า ขนของออก 28/09/2026"
+      }
+    ],
+    "reasons": [
+      "ข้อ 12 ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice: โอนเงิน 30/09/2026 ช้ากว่า ขนของออก 28/09/2026"
+    ],
+    "failed_checks": [
+      12
+    ],
+    "warn_checks": []
+  },
+  "TC-018": {
+    "decision": "REJECT",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "FAIL",
+        "detail": "Memo: 3149999999045 / ฟอร์มขอ Invoice: 3149299999045"
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [
+      "ข้อ 5 เลขผู้เสียภาษี Vendor ตรงกัน: Memo: 3149999999045 / ฟอร์มขอ Invoice: 3149299999045"
+    ],
+    "failed_checks": [
+      5
+    ],
+    "warn_checks": []
+  },
+  "TC-019": {
+    "decision": "PASS",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [],
+    "failed_checks": [],
+    "warn_checks": []
+  },
+  "TC-020": {
+    "decision": "REJECT",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "FAIL",
+        "detail": "สลิป 26,497.80 / ยอดที่ต้องชำระ 28,397.80 (ต่าง 1,900.00 บาท)"
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [
+      "ข้อ 10 ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice: สลิป 26,497.80 / ยอดที่ต้องชำระ 28,397.80 (ต่าง 1,900.00 บาท)"
+    ],
+    "failed_checks": [
+      10
+    ],
+    "warn_checks": []
+  },
+  "TC-021": {
+    "decision": "PASS",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [],
+    "failed_checks": [],
+    "warn_checks": []
+  },
+  "TC-022": {
+    "decision": "PASS",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [],
+    "failed_checks": [],
+    "warn_checks": []
+  },
+  "TC-023": {
+    "decision": "REJECT",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "FAIL",
+        "detail": "โอนเงิน 10/10/2026 ช้ากว่า ขนของออก 08/10/2026"
+      }
+    ],
+    "reasons": [
+      "ข้อ 12 ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice: โอนเงิน 10/10/2026 ช้ากว่า ขนของออก 08/10/2026"
+    ],
+    "failed_checks": [
+      12
+    ],
+    "warn_checks": []
+  },
+  "TC-024": {
+    "decision": "CONDITIONAL",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "WARN",
+        "detail": "ผู้โอน \"บจก. อีเวสต์ โซลูชั่น\" เป็นชื่อย่อ/ชื่อใกล้เคียงของ \"บริษัท อีเวสต์ โซลูชั่น จำกัด\" ต้องให้คนยืนยัน"
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [
+      "ข้อ 11 ชื่อผู้โอนในสลิป = ชื่อ Vendor: ผู้โอน \"บจก. อีเวสต์ โซลูชั่น\" เป็นชื่อย่อ/ชื่อใกล้เคียงของ \"บริษัท อีเวสต์ โซลูชั่น จำกัด\" ต้องให้คนยืนยัน"
+    ],
+    "failed_checks": [],
+    "warn_checks": [
+      11
+    ]
+  },
+  "TC-025": {
+    "decision": "PASS",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [],
+    "failed_checks": [],
+    "warn_checks": []
+  },
+  "TC-026": {
+    "decision": "PASS",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [],
+    "failed_checks": [],
+    "warn_checks": []
+  },
+  "TC-027": {
+    "decision": "PASS",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [],
+    "failed_checks": [],
+    "warn_checks": []
+  },
+  "TC-028": {
+    "decision": "REJECT",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "FAIL",
+        "detail": "ไม่มี สลิปโอนเงิน"
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "SKIP",
+        "detail": "ไม่มีสลิปหรือฟอร์มขอ Invoice"
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "SKIP",
+        "detail": "ไม่มีสลิปหรือ Memo"
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [
+      "ข้อ 1 เอกสารครบ 4 ประเภท: ไม่มี สลิปโอนเงิน"
+    ],
+    "failed_checks": [
+      1
+    ],
+    "warn_checks": []
+  },
+  "TC-029": {
+    "decision": "PASS",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [],
+    "failed_checks": [],
+    "warn_checks": []
+  },
+  "TC-030": {
+    "decision": "PASS",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [],
+    "failed_checks": [],
+    "warn_checks": []
+  },
+  "TC-031": {
+    "decision": "REJECT",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "FAIL",
+        "detail": "Memo คือ MEMO-WH-2026-10-011 แต่ ใบขนอ้างอิง MEMO-WH-2026-10-021"
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [
+      "ข้อ 3 เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร: Memo คือ MEMO-WH-2026-10-011 แต่ ใบขนอ้างอิง MEMO-WH-2026-10-021"
+    ],
+    "failed_checks": [
+      3
+    ],
+    "warn_checks": []
+  },
+  "TC-032": {
+    "decision": "PASS",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [],
+    "failed_checks": [],
+    "warn_checks": []
+  },
+  "TC-033": {
+    "decision": "PASS",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [],
+    "failed_checks": [],
+    "warn_checks": []
+  },
+  "TC-034": {
+    "decision": "PASS",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [],
+    "failed_checks": [],
+    "warn_checks": []
+  },
+  "TC-035": {
+    "decision": "PASS",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [],
+    "failed_checks": [],
+    "warn_checks": []
+  },
+  "TC-036": {
+    "decision": "REJECT",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "FAIL",
+        "detail": "ผลการพิจารณา = รอพิจารณา, ผู้อนุมัติ = (ว่าง), วันที่อนุมัติ = (ว่าง)"
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [
+      "ข้อ 2 Memo ได้รับอนุมัติ: ผลการพิจารณา = รอพิจารณา, ผู้อนุมัติ = (ว่าง), วันที่อนุมัติ = (ว่าง)"
+    ],
+    "failed_checks": [
+      2
+    ],
+    "warn_checks": []
+  },
+  "TC-037": {
+    "decision": "REJECT",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "FAIL",
+        "detail": "สลิป 75,358.10 / ยอดที่ต้องชำระ 76,858.10 (ต่าง 1,500.00 บาท)"
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [
+      "ข้อ 10 ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice: สลิป 75,358.10 / ยอดที่ต้องชำระ 76,858.10 (ต่าง 1,500.00 บาท)"
+    ],
+    "failed_checks": [
+      10
+    ],
+    "warn_checks": []
+  },
+  "TC-038": {
+    "decision": "PASS",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [],
+    "failed_checks": [],
+    "warn_checks": []
+  },
+  "TC-039": {
+    "decision": "CONDITIONAL",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "WARN",
+        "detail": "ผู้โอนเป็นบุคคล \"นายมานพ ซอื้ ดี\" โอนแทน \"บริษัท รีไซเคิลไทย จำกัด\" ต้องให้คนยืนยัน"
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [
+      "ข้อ 11 ชื่อผู้โอนในสลิป = ชื่อ Vendor: ผู้โอนเป็นบุคคล \"นายมานพ ซอื้ ดี\" โอนแทน \"บริษัท รีไซเคิลไทย จำกัด\" ต้องให้คนยืนยัน"
+    ],
+    "failed_checks": [],
+    "warn_checks": [
+      11
+    ]
+  },
+  "TC-040": {
+    "decision": "PASS",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [],
+    "failed_checks": [],
+    "warn_checks": []
+  },
+  "TC-041": {
+    "decision": "REJECT",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "FAIL",
+        "detail": "Memo คือ MEMO-WH-2026-10-021 แต่ ใบขนอ้างอิง MEMO-WH-2026-10-031"
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [
+      "ข้อ 3 เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร: Memo คือ MEMO-WH-2026-10-021 แต่ ใบขนอ้างอิง MEMO-WH-2026-10-031"
+    ],
+    "failed_checks": [
+      3
+    ],
+    "warn_checks": []
+  },
+  "TC-042": {
+    "decision": "REJECT",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "FAIL",
+        "detail": "Memo: คลังอยุธยา (โรจนะ) แต่ ใบขนของ: คลังสำนักงานใหญ่ (บางนา)"
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [
+      "ข้อ 6 คลังต้นทางตรงกัน: Memo: คลังอยุธยา (โรจนะ) แต่ ใบขนของ: คลังสำนักงานใหญ่ (บางนา)"
+    ],
+    "failed_checks": [
+      6
+    ],
+    "warn_checks": []
+  },
+  "TC-043": {
+    "decision": "REJECT",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "FAIL",
+        "detail": "FA-EQ-0626 ราคา Memo 1240.0 / เอกสาร 1250.0"
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "FAIL",
+        "detail": "Memo 63,504.50 / ฟอร์มขอ Invoice 63,590.10"
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "FAIL",
+        "detail": "สลิป 63,504.50 / ยอดที่ต้องชำระ 63,590.10 (ต่าง 85.60 บาท)"
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [
+      "ข้อ 8 รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo: FA-EQ-0626 ราคา Memo 1240.0 / เอกสาร 1250.0",
+      "ข้อ 9 ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice: Memo 63,504.50 / ฟอร์มขอ Invoice 63,590.10",
+      "ข้อ 10 ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice: สลิป 63,504.50 / ยอดที่ต้องชำระ 63,590.10 (ต่าง 85.60 บาท)"
+    ],
+    "failed_checks": [
+      8,
+      9,
+      10
+    ],
+    "warn_checks": []
+  },
+  "TC-044": {
+    "decision": "CONDITIONAL",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "WARN",
+        "detail": "ผู้โอน \"ร้านเจริญทรัพย์\" เป็นชื่อย่อ/ชื่อใกล้เคียงของ \"ร้านรับซื้อของเก่า เจริญทรัพย์\" ต้องให้คนยืนยัน"
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [
+      "ข้อ 11 ชื่อผู้โอนในสลิป = ชื่อ Vendor: ผู้โอน \"ร้านเจริญทรัพย์\" เป็นชื่อย่อ/ชื่อใกล้เคียงของ \"ร้านรับซื้อของเก่า เจริญทรัพย์\" ต้องให้คนยืนยัน"
+    ],
+    "failed_checks": [],
+    "warn_checks": [
+      11
+    ]
+  },
+  "TC-045": {
+    "decision": "PASS",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [],
+    "failed_checks": [],
+    "warn_checks": []
+  },
+  "TC-046": {
+    "decision": "PASS",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [],
+    "failed_checks": [],
+    "warn_checks": []
+  },
+  "TC-047": {
+    "decision": "PASS",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [],
+    "failed_checks": [],
+    "warn_checks": []
+  },
+  "TC-048": {
+    "decision": "PASS",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [],
+    "failed_checks": [],
+    "warn_checks": []
+  },
+  "TC-049": {
+    "decision": "PASS",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [],
+    "failed_checks": [],
+    "warn_checks": []
+  },
+  "TC-050": {
+    "decision": "CONDITIONAL",
+    "checks": [
+      {
+        "id": 1,
+        "name": "เอกสารครบ 4 ประเภท",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 2,
+        "name": "Memo ได้รับอนุมัติ",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 3,
+        "name": "เลขที่ Memo อ้างอิงตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 4,
+        "name": "ชื่อ Vendor ตรงกันทุกเอกสาร",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 5,
+        "name": "เลขผู้เสียภาษี Vendor ตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 6,
+        "name": "คลังต้นทางตรงกัน",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 7,
+        "name": "รายการและจำนวนในใบขนตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 8,
+        "name": "รายการ จำนวน และราคาในฟอร์มขอ Invoice ตรงกับ Memo",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 9,
+        "name": "ยอดรวมทั้งสิ้น Memo = ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 10,
+        "name": "ยอดเงินในสลิป = ยอดรวมใน ฟอร์มขอ Invoice",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "id": 11,
+        "name": "ชื่อผู้โอนในสลิป = ชื่อ Vendor",
+        "status": "WARN",
+        "detail": "ผู้โอน \"บจก. อีเวสต์ โซลูชั่น\" เป็นชื่อย่อ/ชื่อใกล้เคียงของ \"บริษัท อีเวสต์ โซลูชั่น จำกัด\" ต้องให้คนยืนยัน"
+      },
+      {
+        "id": 12,
+        "name": "ลำดับวันที่: อนุมัติ ≤ โอนเงิน ≤ ขนของออก ≤ ขอออก Invoice",
+        "status": "PASS",
+        "detail": ""
+      }
+    ],
+    "reasons": [
+      "ข้อ 11 ชื่อผู้โอนในสลิป = ชื่อ Vendor: ผู้โอน \"บจก. อีเวสต์ โซลูชั่น\" เป็นชื่อย่อ/ชื่อใกล้เคียงของ \"บริษัท อีเวสต์ โซลูชั่น จำกัด\" ต้องให้คนยืนยัน"
+    ],
+    "failed_checks": [],
+    "warn_checks": [
+      11
+    ]
+  }
+}
