@@ -6,9 +6,12 @@ Nothing here talks to the AI or sends mail. Every action that changes a case is 
 """
 import csv
 import hashlib
+import io
 import json
 import os
 import sqlite3
+import threading
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -16,6 +19,10 @@ ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / 'data' / 'app_v2.db'          # data/app.db belongs to the old free version
 UPLOADS = ROOT / 'data' / 'uploads'
 DEFAULT_PASSWORD = '12345'
+# Streamlit Cloud wipes the disk on restart: with CLOUD_DB_BACKUP=1 the database is restored from / copied to Drive
+CLOUD_BACKUP = os.environ.get('CLOUD_DB_BACKUP') == '1'
+_backup_lock = threading.Lock()
+_backup_due = [0.0]
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users (
@@ -52,21 +59,60 @@ def _hash(pw, salt):
     return hashlib.pbkdf2_hmac('sha256', pw.encode(), bytes.fromhex(salt), 200_000).hex()
 
 
+def _employee_rows():
+    """Employee list: mock/employees.csv on this computer, or the secret EMPLOYEES_CSV (same columns) on the cloud."""
+    f = ROOT / 'mock' / 'employees.csv'
+    text = f.read_text(encoding='utf-8-sig') if f.exists() else os.environ.get('EMPLOYEES_CSV', '').strip()
+    if not text:
+        raise RuntimeError('ไม่พบรายชื่อพนักงาน: ใส่ mock/employees.csv หรือ secret EMPLOYEES_CSV')
+    return list(csv.DictReader(io.StringIO(text)))
+
+
+_ready = [False]
+
+
 def init():
+    if _ready[0]:
+        return
+    if CLOUD_BACKUP and not DB.exists():
+        import drive_store
+        drive_store.restore_db(DB)
     with conn() as c:
         c.executescript(SCHEMA)
         if c.execute('SELECT COUNT(*) FROM users').fetchone()[0] == 0:
-            with open(ROOT / 'mock' / 'employees.csv', encoding='utf-8-sig') as fh:
-                for r in csv.DictReader(fh):
-                    salt = os.urandom(16).hex()
-                    c.execute('INSERT INTO users VALUES (?,?,?,?,?,?,?,1,1)',
-                              (r['employee_id'], r['name_th'], r['department'], r['role'], r['email'],
-                               salt, _hash(DEFAULT_PASSWORD, salt)))
+            for r in _employee_rows():
+                salt = os.urandom(16).hex()
+                c.execute('INSERT INTO users VALUES (?,?,?,?,?,?,?,1,1)',
+                          (r['employee_id'].strip(), r['name_th'], r['department'], r['role'], r['email'],
+                           salt, _hash(DEFAULT_PASSWORD, salt)))
+    _ready[0] = True
+
+
+def backup_soon():
+    """Copy the database to Drive a few seconds after the last change (cloud only, one upload at a time)."""
+    if not CLOUD_BACKUP:
+        return
+    _backup_due[0] = time.time() + 3
+
+    def job():
+        while time.time() < _backup_due[0]:
+            time.sleep(1)
+        with _backup_lock:
+            try:
+                import drive_store
+                with conn() as c:                      # consistent copy even while the app is writing
+                    c.execute('PRAGMA wal_checkpoint')
+                drive_store.backup_db(DB)
+            except Exception as e:
+                print('db backup failed:', e)
+
+    threading.Thread(target=job, daemon=True).start()
 
 
 def log(case_id, user_id, action, detail=''):
     with conn() as c:
         c.execute('INSERT INTO audit VALUES (?,?,?,?,?)', (now(), case_id, user_id, action, detail))
+    backup_soon()                     # every change in the system is followed by a log line
 
 
 # ------------------------------------------------------------------ users
@@ -85,6 +131,12 @@ def set_password(employee_id, new_pw, must_change=False):
     with conn() as c:
         c.execute('UPDATE users SET pw_salt=?, pw_hash=?, must_change=? WHERE employee_id=?',
                   (salt, _hash(new_pw, salt), int(must_change), employee_id))
+
+
+def case_files(case_id):
+    """Uploaded files of a case; empty when they are gone (cloud restart). Approved ones are kept in Drive."""
+    d = UPLOADS / case_id
+    return sorted(p for p in d.iterdir() if p.is_file()) if d.exists() else []
 
 
 def users():
@@ -125,6 +177,7 @@ def update(case_id, **fields):
     sets = ', '.join(f'{k}=?' for k in fields)
     with conn() as c:
         c.execute(f'UPDATE cases SET {sets} WHERE case_id=?', (*fields.values(), case_id))
+    backup_soon()
 
 
 def get(case_id):

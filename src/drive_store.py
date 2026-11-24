@@ -5,7 +5,6 @@ Layout:  <root folder "ระบบตรวจเอกสารขายเศ
 The root folder id is kept in data/drive.json. You may move the root folder anywhere in your Drive
 (e.g. My Drive/AI Agent/Document); the app keeps finding it by id.
 """
-import json
 import mimetypes
 import re
 import sys
@@ -13,9 +12,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
+import cloud_conf  # noqa: E402
 from google_auth import get_credentials  # noqa: E402
 
-CONF = ROOT / 'data' / 'drive.json'
+DB_NAME = 'app_v2.db (ฐานข้อมูลระบบ ห้ามลบ)'
 ROOT_NAME = 'ระบบตรวจเอกสารขายเศษซาก - เอกสารที่อนุมัติ'
 FOLDER = 'application/vnd.google-apps.folder'
 
@@ -37,17 +37,53 @@ def _folder(svc, name, parent=None):
 
 
 def _root(svc):
-    conf = json.loads(CONF.read_text(encoding='utf-8')) if CONF.exists() else {}
-    if conf.get('root_id'):
+    rid = cloud_conf.get('root_id')
+    if rid:
         try:
-            if not svc.files().get(fileId=conf['root_id'], fields='trashed').execute().get('trashed'):
-                return conf['root_id']
+            if not svc.files().get(fileId=rid, fields='trashed').execute().get('trashed'):
+                return rid
         except Exception:
             pass
     rid = _folder(svc, ROOT_NAME)
-    CONF.parent.mkdir(parents=True, exist_ok=True)
-    CONF.write_text(json.dumps({'root_id': rid}), encoding='utf-8')
+    cloud_conf.put('root_id', rid)
     return rid
+
+
+def _db_file(svc):
+    fid = cloud_conf.get('db_file_id')
+    if fid:
+        return fid
+    hit = svc.files().list(q=f"name='{DB_NAME}' and trashed=false and '{_root(svc)}' in parents",
+                           fields='files(id)', pageSize=1).execute().get('files', [])
+    if hit:
+        cloud_conf.put('db_file_id', hit[0]['id'])
+        return hit[0]['id']
+    return None
+
+
+def backup_db(db_path):
+    """Copy the SQLite file to Drive (used on Streamlit Cloud, where the local disk is wiped on restart)."""
+    from googleapiclient.http import MediaFileUpload
+    svc = _svc()
+    media = MediaFileUpload(str(db_path), mimetype='application/octet-stream')
+    fid = _db_file(svc)
+    if fid:
+        svc.files().update(fileId=fid, media_body=media).execute()
+    else:
+        fid = svc.files().create(body={'name': DB_NAME, 'parents': [_root(svc)]}, media_body=media,
+                                 fields='id').execute()['id']
+        cloud_conf.put('db_file_id', fid)
+
+
+def restore_db(db_path):
+    """Download the last backup if there is one; returns True when restored."""
+    svc = _svc()
+    fid = _db_file(svc)
+    if not fid:
+        return False
+    Path(db_path).parent.mkdir(parents=True, exist_ok=True)
+    Path(db_path).write_bytes(svc.files().get_media(fileId=fid).execute())
+    return True
 
 
 def upload_case(case_id, memo_no, files):

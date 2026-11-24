@@ -68,6 +68,14 @@ src/mock/              สร้างพนักงานจำลองแล
 ไฟล์ที่ไม่ขึ้น GitHub เพราะเป็นข้อมูลจริงหรือความลับ: `.env`, `secrets/`, `data/`, `data_raw/`, `mock/`, `outputs/cache/`,
 `outputs/eval_cases/`, `outputs/model_compare/`
 
+## ขึ้น Streamlit Community Cloud
+
+1. repo ต้องเป็น private และแอปตั้งให้ดูได้เฉพาะคนที่เชิญ (Settings → Sharing)
+2. รัน `python src/make_cloud_secrets.py` → เปิด `secrets/streamlit_secrets.toml` → คัดลอกทั้งหมดไปวางในช่อง Secrets ของแอป
+3. Create app: repo นี้, branch `main`, main file `app/app_v2.py`, Python 3.12
+4. บน cloud ฐานข้อมูลถูกสำรองไว้ใน Google Drive (`CLOUD_DB_BACKUP=1`) เพราะดิสก์ของ Streamlit ถูกล้างทุกครั้งที่รีสตาร์ต
+   ไฟล์ของเคสที่ยังไม่อนุมัติจะหายเมื่อรีสตาร์ต (เคสที่อนุมัติแล้วอยู่ใน Drive)
+
 ## เวอร์ชันแรก (ฟรี, เก็บไว้เปรียบเทียบ)
 
 `app/app.py` + `src/extractor.py`, `src/rules.py` ฯลฯ อ่านได้เฉพาะ PDF ดิจิทัลจากแบบฟอร์มจำลอง (pdfplumber + regex)

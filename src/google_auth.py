@@ -13,6 +13,7 @@ One-time setup:
      -> a browser opens, sign in with your Gmail, press Allow
      -> secrets/google_token.json is saved; the system reuses it from then on
 """
+import os
 import sys
 from pathlib import Path
 
@@ -27,6 +28,10 @@ SCOPES = ['https://www.googleapis.com/auth/drive.file']   # Sheets created by th
 
 
 def get_credentials(interactive: bool = False) -> Credentials:
+    # Streamlit Cloud has no secrets/ folder: the saved token is given as the secret GOOGLE_TOKEN_JSON
+    if not TOKEN_FILE.exists() and os.environ.get('GOOGLE_TOKEN_JSON'):
+        TOKEN_FILE.parent.mkdir(parents=True, exist_ok=True)
+        TOKEN_FILE.write_text(os.environ['GOOGLE_TOKEN_JSON'], encoding='utf-8')
     creds = Credentials.from_authorized_user_file(str(TOKEN_FILE), SCOPES) if TOKEN_FILE.exists() else None
     if creds and creds.expired and creds.refresh_token:
         creds.refresh(Request())

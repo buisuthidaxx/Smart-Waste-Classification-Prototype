@@ -5,7 +5,6 @@ Uses the same Google login as Drive (scope drive.file: the app may edit only the
 The Sheet is created once inside the Drive root folder and its id is kept in data/drive.json.
 The local database stays the source of truth; the Sheet is rewritten in full on every sync.
 """
-import json
 import sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -15,9 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 import settings  # noqa: E402
 import store2  # noqa: E402
+import cloud_conf  # noqa: E402
 from google_auth import get_credentials  # noqa: E402
 
-CONF = ROOT / 'data' / 'drive.json'
 TITLE = 'รายงานระบบตรวจเอกสารขายเศษซาก'
 TZ = ZoneInfo(settings.EMAIL_TIMEZONE)
 TABS = ['เคสทั้งหมด', 'สรุปตาม memo']
@@ -27,13 +26,8 @@ def _t(iso):
     return datetime.fromisoformat(iso).astimezone(TZ).strftime('%Y-%m-%d %H:%M') if iso else ''
 
 
-def _conf():
-    return json.loads(CONF.read_text(encoding='utf-8')) if CONF.exists() else {}
-
-
 def _sheet_id(sheets, drive):
-    conf = _conf()
-    sid = conf.get('sheet_id')
+    sid = cloud_conf.get('sheet_id')
     if sid:
         try:
             if not drive.files().get(fileId=sid, fields='trashed').execute().get('trashed'):
@@ -45,9 +39,7 @@ def _sheet_id(sheets, drive):
     sid = sheets.spreadsheets().create(body=body, fields='spreadsheetId').execute()['spreadsheetId']
     root = drive_store._root(drive)                       # keep the Sheet next to the approved documents
     drive.files().update(fileId=sid, addParents=root, removeParents='root', fields='id').execute()
-    conf = _conf()
-    conf['sheet_id'] = sid
-    CONF.write_text(json.dumps(conf), encoding='utf-8')
+    cloud_conf.put('sheet_id', sid)
     return sid
 
 

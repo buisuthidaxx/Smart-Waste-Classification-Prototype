@@ -83,6 +83,8 @@ def change_password_screen(u, forced):
 # ====================================================================== shared case view
 def page_image(case_id, file, page_no):
     p = store2.UPLOADS / case_id / file
+    if not p.exists():
+        return None
     if p.suffix.lower() == '.pdf':
         import pypdfium2 as pdfium
         return pdfium.PdfDocument(str(p))[page_no - 1].render(scale=1.5).to_pil()
@@ -116,7 +118,13 @@ def show_result(cs, show_pages=True):
         labels = [f"{p['file']} หน้า {p['page_no']} — {emailer.DOC_TH.get(p['label'], p['label'])}" for p in pages]
         i = st.selectbox('เลือกหน้าที่ต้องการดู', range(len(labels)), format_func=lambda k: labels[k],
                          key=f"pv_{cs['case_id']}")
-        st.image(page_image(cs['case_id'], pages[i]['file'], pages[i]['page_no']), width=700)
+        img = page_image(cs['case_id'], pages[i]['file'], pages[i]['page_no'])
+        if img is None:
+            st.info('ไฟล์ต้นฉบับของเคสนี้ไม่อยู่บนเซิร์ฟเวอร์แล้ว (เซิร์ฟเวอร์รีสตาร์ต) '
+                    + (f"ดูได้ที่ [Google Drive]({cs['drive_url']})" if (cs['drive_url'] or '').startswith('http')
+                       else 'ให้ผู้ขออัปโหลดใหม่ถ้าต้องดูหน้าเอกสาร'))
+        else:
+            st.image(img, width=700)
     with st.expander('ข้อมูลที่ AI อ่านได้ (ดิบ)'):
         st.json(cs['read']['docs'], expanded=False)
 
@@ -306,7 +314,10 @@ def save_to_drive(cid, memo_no, u):
     def job():
         try:
             import drive_store
-            url = drive_store.upload_case(cid, memo_no, sorted((store2.UPLOADS / cid).iterdir()))
+            files = store2.case_files(cid)
+            if not files:
+                raise RuntimeError('ไม่พบไฟล์ของเคสบนเซิร์ฟเวอร์ (อาจถูกล้างตอนรีสตาร์ต)')
+            url = drive_store.upload_case(cid, memo_no, files)
             store2.update(cid, drive_url=url)
             store2.log(cid, u['employee_id'], 'drive_upload', url)
             sync_sheet_later()
@@ -334,7 +345,7 @@ def summary_for_email(cs):
         condition_reason=cs['final_reason'] or '', approved_by=store2.user_name(cs['reviewed_by']),
         approved_at=datetime.fromisoformat(cs['reviewed_at']) if cs['reviewed_at'] else None,
         documents=process.documents_found(cs['read']) if cs['read'] else [],
-        attachments=sorted((store2.UPLOADS / cs['case_id']).iterdir()),
+        attachments=store2.case_files(cs['case_id']),
         warnings=(cs['result'] or {}).get('alerts', []))
 
 
@@ -389,9 +400,8 @@ def page_all_cases(u):
 # ====================================================================== report
 def page_report(u):
     st.header('รายงานตาม memo และสรุปรายเดือน')
-    import json
-    conf = store2.ROOT / 'data' / 'drive.json'
-    sid = json.loads(conf.read_text(encoding='utf-8')).get('sheet_id') if conf.exists() else None
+    import cloud_conf
+    sid = cloud_conf.get('sheet_id')
     a, b = st.columns([3, 1])
     if sid:
         a.markdown(f'📊 Google Sheet (ใช้ต่อกับ Looker Studio ได้): '
