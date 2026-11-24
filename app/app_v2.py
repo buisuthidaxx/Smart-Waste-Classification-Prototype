@@ -205,6 +205,24 @@ def ai_checklist(cs):
                  column_config={'อยู่ที่': st.column_config.TextColumn(width='large')})
 
 
+MAX_UPLOAD_MB = 100          # same as server.maxUploadSize in .streamlit/config.toml
+
+
+def count_pages(files):
+    """(total pages, files that cannot be opened) before anything is sent to the AI."""
+    import pypdfium2 as pdfium
+    total, bad = 0, []
+    for f in files:
+        if f.name.lower().endswith('.pdf'):
+            try:
+                total += len(pdfium.PdfDocument(f.getvalue()))
+            except Exception:
+                bad.append(f.name)
+        else:
+            total += 1
+    return total, bad
+
+
 def page_submit(u):
     st.header('ส่งเอกสารขอออกใบแจ้งหนี้')
     st.caption('อัปโหลดเอกสารทั้งชุด (PDF หรือรูปถ่าย) จะรวมหลายเอกสารในไฟล์เดียว หรือแยกไฟล์ก็ได้ ตั้งชื่อไฟล์แบบไหนก็ได้')
@@ -212,7 +230,28 @@ def page_submit(u):
     a, b = st.columns(2)
     memo_hint = a.text_input('เลขที่ memo (ถ้าทราบ)', placeholder='เช่น ABC-001/69', key=f'memo_{n}')
     note = b.text_input('หมายเหตุถึงบัญชี (ถ้ามี)', placeholder='เช่น รอบที่ 2 ของ memo นี้', key=f'note_{n}')
+    with st.expander('ℹ️ ข้อจำกัดของไฟล์ (อ่านก่อนอัปโหลด)'):
+        st.markdown(
+            f'- รับเฉพาะ **PDF, JPG, PNG** (ไม่รับ .zip, Word, Excel ให้แปลงเป็น PDF ก่อน)\n'
+            f'- ไฟล์ละไม่เกิน **{MAX_UPLOAD_MB} MB** · รวมทั้งเคสไม่เกิน **{settings.AI_MAX_PAGES_PER_CASE} หน้า** '
+            '(ชุดปกติประมาณ 40–50 หน้า)\n'
+            '- รวมทุกเอกสารเป็นไฟล์เดียวได้ แยกไฟล์ก็ได้ ตั้งชื่อไฟล์แบบไหนก็ได้ ลำดับหน้าไม่สำคัญ\n'
+            '- **1 ครั้งที่ส่ง = 1 รอบการขาย** อย่ารวมเอกสารของ memo อื่นหรือรอบอื่นมาด้วย (ระบบจะตีกลับ)\n'
+            '- ภาพสแกนหรือรูปถ่ายต้อง **ชัด ไม่เอียงมาก ตัวเลขอ่านออก** ถ้าเบลอ AI อาจอ่านยอดเงินผิดแล้วตีกลับ\n'
+            '- PDF ที่ตั้งรหัสผ่านไว้ระบบเปิดไม่ได้ ให้ปลดรหัสก่อน')
     files = st.file_uploader('ไฟล์เอกสาร', type=ALLOWED_EXT, accept_multiple_files=True, key=f'files_{n}')
+    too_many = False
+    if files:
+        pages, bad = count_pages(files)
+        too_many = pages > settings.AI_MAX_PAGES_PER_CASE
+        msg = f'{len(files)} ไฟล์ · รวม {pages} หน้า (สูงสุด {settings.AI_MAX_PAGES_PER_CASE} หน้า)'
+        if too_many:
+            st.error(msg + ' → เกินขีดจำกัด ให้ตัดหน้าที่ไม่เกี่ยวข้องออก หรือแยกส่งตามรอบการขาย')
+        else:
+            st.caption('📄 ' + msg)
+        if bad:
+            st.error('เปิดไฟล์ไม่ได้ (ไฟล์เสียหรือตั้งรหัสผ่าน): ' + ', '.join(bad))
+            too_many = True
 
     # ---- checklist: ticks itself from file names; the requester ticks what is inside a combined file
     guess = guess_from_names([f.name for f in files or []])
@@ -247,7 +286,7 @@ def page_submit(u):
         st.warning('ยังขาด: ' + ', '.join(missing) + ' → ถ้าส่งไปแล้ว AI ไม่พบ ระบบจะตีกลับ (กฎ C1)')
         force = st.checkbox('ส่งต่อได้เลย (มีครบแล้ว แค่ชื่อไฟล์ไม่ตรง หรือจะให้บัญชีพิจารณา)', key=f'force_{n}')
 
-    go = st.button('ส่งให้ระบบตรวจ', type='primary', disabled=not files or not force)
+    go = st.button('ส่งให้ระบบตรวจ', type='primary', disabled=not files or not force or too_many)
     if not go:
         return
     case_id = store2.new_case_id()
