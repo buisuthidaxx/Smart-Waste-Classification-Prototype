@@ -215,17 +215,62 @@ def page_my_cases(u):
 def page_queue(u):
     st.header('คิวตรวจของบัญชี')
     q = store2.cases("status IN ('QUEUE','APPROVED','ERROR')")          # oldest first = first come first served
-    c1, c2, c3 = st.columns(3)
-    c1.metric('รอตรวจ', sum(c['status'] == 'QUEUE' for c in q))
-    c2.metric('⚠️ มีเงื่อนไข / ผู้ขอโต้แย้ง', sum(c['status'] == 'QUEUE' and
-                                              (c['ai_decision'] != 'PASS' or bool(c['requester_appeal'])) for c in q))
-    c3.metric('อนุมัติแล้ว รอส่งเมล', sum(c['status'] == 'APPROVED' for c in q))
+    me = u['employee_id']
+    waiting = [c for c in q if c['status'] in ('QUEUE', 'ERROR')]
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric('🙋 ยังไม่มีคนรับ', sum(not c['assigned_to'] for c in waiting))
+    c2.metric('📌 งานของฉัน (รอตรวจ)', sum(c['assigned_to'] == me for c in waiting))
+    c3.metric('⚠️ มีเงื่อนไข / ผู้ขอโต้แย้ง', sum(c['ai_decision'] != 'PASS' or bool(c['requester_appeal']) for c in waiting))
+    c4.metric('อนุมัติแล้ว รอส่งเมล', sum(c['status'] == 'APPROVED' for c in q))
     if not q:
         st.success('ไม่มีเคสค้าง')
         return
-    case_table(q, extra=[('ผู้ขอโต้แย้ง', lambda c: '📝' if c['requester_appeal'] else '')])
-    cid = st.selectbox('เปิดเคส (เรียงตามเวลาที่ส่ง เก่าสุดก่อน)', [c['case_id'] for c in q])
+    if st.session_state.get('claim_msg'):
+        st.warning(st.session_state.pop('claim_msg'))
+    view = st.radio('แสดง', ['ทั้งหมด', 'ยังไม่มีคนรับ', 'งานของฉัน'], horizontal=True, label_visibility='collapsed',
+                    key='queue_view')
+    if view == 'ยังไม่มีคนรับ':
+        q = [c for c in q if not c['assigned_to'] and c['status'] != 'APPROVED']
+    elif view == 'งานของฉัน':
+        q = [c for c in q if c['assigned_to'] == me or c['reviewed_by'] == me]
+    if not q:
+        st.info('ไม่มีเคสในมุมมองนี้')
+        return
+    case_table(q, extra=[('ผู้รับงาน', lambda c: store2.user_name(c['assigned_to']) if c['assigned_to'] else '🙋 ยังไม่มีคนรับ'),
+                         ('ผู้ขอโต้แย้ง', lambda c: '📝' if c['requester_appeal'] else '')])
+    ids = [c['case_id'] for c in q]
+    if st.session_state.get('queue_case') not in ids:
+        st.session_state.queue_case = ids[0]
+    cid = st.selectbox('เปิดเคส (เรียงตามเวลาที่ส่ง เก่าสุดก่อน)', ids, key='queue_case')
     review_case(u, store2.get(cid))
+
+
+def claim_bar(u, cs):
+    """Who works on this case. Only the accountant who took it can record the decision. Returns True if that is u."""
+    cid, me, owner = cs['case_id'], u['employee_id'], cs['assigned_to']
+    if owner == me:
+        a, b = st.columns([4, 1])
+        a.success(f"📌 คุณรับงานนี้แล้ว เมื่อ {thai_time(cs['assigned_at'])}")
+        if b.button('คืนงานเข้าคิว', key=f'rel_{cid}'):
+            store2.release(cid, me)
+            st.rerun()
+        return True
+    if not owner:
+        a, b = st.columns([4, 1])
+        a.info('🙋 ยังไม่มีคนรับงานนี้ กด "รับงาน" ก่อนจึงจะบันทึกการตัดสินได้ (กันสองคนตรวจเคสเดียวกัน)')
+        def take():
+            if store2.claim(cid, me):             # show the case under "my work" right after taking it
+                st.session_state.queue_view, st.session_state.queue_case = 'งานของฉัน', cid
+            else:
+                st.session_state.claim_msg = 'มีคนรับงานนี้ไปก่อนแล้ว'
+        b.button('🙋 รับงาน', type='primary', key=f'claim_{cid}', on_click=take)
+        return False
+    a, b = st.columns([4, 1])
+    a.warning(f"🔒 {store2.user_name(owner)} รับงานนี้อยู่ (ตั้งแต่ {thai_time(cs['assigned_at'])}) ดูได้แต่บันทึกการตัดสินไม่ได้")
+    if b.button('ขอรับงานต่อ', key=f'take_{cid}', help='ใช้เมื่อเจ้าของงานลา/ไม่อยู่ ระบบบันทึกใน log'):
+        store2.claim(cid, me, take_over=True)
+        st.rerun()
+    return False
 
 
 def review_case(u, cs):
@@ -236,10 +281,16 @@ def review_case(u, cs):
                f"ค่า AI {cs['ai_cost_thb'] or 0:.2f} บาท, {cs['ai_seconds'] or 0:.0f} วินาที")
     if cs['requester_appeal']:
         st.warning(f"📝 ระบบตีกลับ แต่ผู้ขอขอให้พิจารณา: {cs['requester_appeal']}")
-    show_result(cs)
+    if cs['status'] not in ('QUEUE', 'ERROR'):
+        show_result(cs)
 
     inv = cs['invoice'] or {}
+    if cs['status'] in ('QUEUE', 'ERROR') and not claim_bar(u, cs):
+        show_result(cs)
+        show_audit(cid)
+        return
     if cs['status'] in ('QUEUE', 'ERROR'):
+        show_result(cs)
         st.markdown('### ร่างข้อมูลใบแจ้งหนี้ (แก้ได้)')
         with st.form(f'inv_{cid}'):
             a, b = st.columns(2)
@@ -265,6 +316,9 @@ def review_case(u, cs):
                                         'RETURNED': '↩️ ตีกลับให้ผู้ขอแก้ไข'}.get)
             reason = st.text_area('เหตุผล (บังคับเมื่อมีเงื่อนไขหรือตีกลับ)')
             if st.form_submit_button('บันทึกการตัดสิน', type='primary'):
+                if store2.get(cid)['assigned_to'] != u['employee_id']:
+                    st.error('มีคนอื่นรับงานนี้ต่อไปแล้ว ระบบไม่บันทึก')
+                    return
                 if dec != 'PASS' and not reason.strip():
                     st.error('ต้องใส่เหตุผล')
                     return
@@ -398,14 +452,41 @@ def page_all_cases(u):
 
 
 # ====================================================================== report
+COLORS = {'ผ่าน': '#2E7D5B', 'มีเงื่อนไข': '#D99A1E', 'ไม่ผ่าน': '#B8423A'}
+AI_SHORT = {'PASS': 'ผ่าน', 'CONDITIONAL': 'มีเงื่อนไข', 'REJECT': 'ไม่ผ่าน'}
+STATUS_SHORT = {'PROCESSING': 'กำลังตรวจ', 'QUEUE': 'รอบัญชีตรวจ', 'RETURNED': 'ตีกลับผู้ขอ',
+                'APPROVED': 'อนุมัติ รอส่งเมล', 'EMAILED': 'ส่งเมลแล้ว', 'ERROR': 'ระบบอ่านไม่สำเร็จ'}
+
+
+def _hbar(data, cat, val, title, color='#3B5B92', color_map=None, fmt=',.0f'):
+    """Horizontal bars with the number written at the end of each bar (readable without an axis)."""
+    import altair as alt
+    top = float(data[val].max() or 1) * 1.15                     # room for the number after the longest bar
+    base = alt.Chart(data).encode(
+        y=alt.Y(f'{cat}:N', sort='-x', title=None, scale=alt.Scale(paddingInner=0.35),
+                axis=alt.Axis(labelLimit=320, labelFontSize=13, ticks=False, domain=False)),
+        x=alt.X(f'{val}:Q', title=None, scale=alt.Scale(domain=[0, top]),
+                axis=alt.Axis(grid=False, labels=False, ticks=False, domain=False)))
+    if color_map:
+        bars = base.mark_bar(cornerRadiusEnd=4).encode(
+            color=alt.Color(f'{cat}:N', legend=None,
+                            scale=alt.Scale(domain=list(color_map), range=list(color_map.values()))))
+    else:
+        bars = base.mark_bar(cornerRadiusEnd=4, color=color)
+    text = base.mark_text(align='left', dx=6, fontSize=14, fontWeight='bold').encode(
+        text=alt.Text(f'{val}:Q', format=fmt))
+    return ((bars + text).properties(title=title, height=alt.Step(44))
+            .configure_view(stroke=None).configure_title(fontSize=16, anchor='start'))
+
+
 def page_report(u):
-    st.header('รายงานตาม memo และสรุปรายเดือน')
+    import altair as alt
+    st.header('📊 แดชบอร์ด')
     import cloud_conf
     sid = cloud_conf.get('sheet_id')
     a, b = st.columns([3, 1])
     if sid:
-        a.markdown(f'📊 Google Sheet (ใช้ต่อกับ Looker Studio ได้): '
-                   f'[เปิด Sheet](https://docs.google.com/spreadsheets/d/{sid})')
+        a.markdown(f'Google Sheet (ใช้ต่อกับ Looker Studio ได้): [เปิด Sheet](https://docs.google.com/spreadsheets/d/{sid})')
     if b.button('อัปเดต Google Sheet ตอนนี้'):
         try:
             import sheet_report
@@ -420,66 +501,177 @@ def page_report(u):
         return
     df = pd.DataFrame(rows)
     df['month'] = pd.to_datetime(df.created_at).dt.tz_convert(TZ).dt.strftime('%Y-%m')
-    done = df[df.status.isin(['APPROVED', 'EMAILED'])]
+    months = sorted(df.month.unique(), reverse=True)
+    pick = st.selectbox('ช่วงเวลา', ['ทุกเดือน'] + months)
+    d = df if pick == 'ทุกเดือน' else df[df.month == pick]
+    done = d[d.status.isin(['APPROVED', 'EMAILED'])]
 
-    st.subheader('ยอดขายสะสมตาม memo (เฉพาะรอบที่บัญชีอนุมัติ)')
+    # ---- KPI row
+    k = st.columns(3) + st.columns(3)                 # two rows of three: numbers never get cut off
+    k[0].metric('ชุดเอกสารทั้งหมด', len(d))
+    k[1].metric('รอบัญชีตรวจ', int((d.status == 'QUEUE').sum()))
+    k[2].metric('อนุมัติแล้ว', len(done))
+    k[3].metric('ตีกลับผู้ขอ', int((d.status == 'RETURNED').sum()))
+    k[4].metric('ยอดขายที่อนุมัติ (บาท)', f"{done.total.fillna(0).sum():,.0f}")
+    k[5].metric('ค่า AI รวม (บาท)', f"{d.ai_cost_thb.fillna(0).sum():,.2f}",
+                help=f"เฉลี่ย {d.ai_cost_thb.fillna(0).mean():.2f} บาท และ {d.ai_seconds.fillna(0).mean():.0f} วินาทีต่อชุด")
+    st.divider()
+
+    # ---- AI result and current status side by side
+    left, right = st.columns(2)
+    ai = d.ai_decision.map(AI_SHORT).dropna().value_counts().reindex(list(COLORS), fill_value=0)
+    left.altair_chart(_hbar(pd.DataFrame({'ผล': ai.index, 'จำนวน': ai.values}), 'ผล', 'จำนวน',
+                            'ผลตรวจของ AI + กฎ (ชุด)', color_map=COLORS), width='stretch')
+    stt = d.status.map(STATUS_SHORT).value_counts()
+    right.altair_chart(_hbar(pd.DataFrame({'สถานะ': stt.index, 'จำนวน': stt.values}), 'สถานะ', 'จำนวน',
+                             'สถานะงานตอนนี้ (ชุด)'), width='stretch')
+
+    # ---- per month (always all months, to show the trend)
+    m = (df.assign(ผล=df.ai_decision.map(AI_SHORT)).dropna(subset=['ผล'])
+         .groupby(['month', 'ผล']).size().reset_index(name='จำนวน'))
+    if not m.empty:
+        bars = alt.Chart(m).mark_bar(size=38).encode(
+            x=alt.X('month:N', title='เดือน', axis=alt.Axis(labelAngle=0)),
+            y=alt.Y('sum(จำนวน):Q', title='จำนวนชุด', axis=alt.Axis(tickMinStep=1)),
+            color=alt.Color('ผล:N', title='ผลตรวจ', sort=list(COLORS),
+                            scale=alt.Scale(domain=list(COLORS), range=list(COLORS.values())),
+                            legend=alt.Legend(orient='top')),
+            tooltip=['month', 'ผล', 'จำนวน'])
+        total = alt.Chart(m).mark_text(dy=-10, fontSize=14, fontWeight='bold').encode(
+            x='month:N', y='sum(จำนวน):Q', text='sum(จำนวน):Q')
+        st.altair_chart((bars + total).properties(title='จำนวนชุดเอกสารต่อเดือน แยกตามผลตรวจ', height=320)
+                        .configure_view(stroke=None).configure_title(fontSize=16, anchor='start'), width='stretch')
+
+    # ---- rules that fail most, and accountant workload
+    left, right = st.columns(2)
+    hits = {}
+    for r in d.result:
+        for c in (r or {}).get('checks', []):
+            if c['status'] in ('FAIL', 'WARN'):
+                key = f"{c['id']} {c.get('name', '')}"
+                hits[key] = hits.get(key, 0) + 1
+    if hits:
+        left.altair_chart(_hbar(pd.DataFrame({'กฎ': list(hits), 'จำนวน': list(hits.values())}), 'กฎ', 'จำนวน',
+                                'กฎที่เอกสารติดบ่อย (ชุด)', color='#B85A1B'), width='stretch')
+    else:
+        left.info('ยังไม่มีเอกสารที่ติดกฎ')
+    rev = d[d.reviewed_by.notna()].reviewed_by.map(store2.user_name).value_counts()
+    if not rev.empty:
+        right.altair_chart(_hbar(pd.DataFrame({'ผู้ตรวจ': rev.index, 'จำนวน': rev.values}), 'ผู้ตรวจ', 'จำนวน',
+                                 'จำนวนชุดที่บัญชีแต่ละคนตัดสิน', color='#2E7D5B'), width='stretch')
+    else:
+        right.info('ยังไม่มีเคสที่บัญชีตัดสิน')
+
+    # ---- memo budget used
+    st.subheader('ยอดขายสะสมเทียบมูลค่าที่ memo อนุมัติ')
     memo_rows = []
     for key, g in done.groupby('memo_key'):
         approved_total = None
         for r in g.read:
-            m = (r or {}).get('docs', {}).get('memo') or []
-            approved_total = approved_total or next((x.get('approved_total_thb') for x in m if x.get('approved_total_thb')), None)
-        sold = g.subtotal.fillna(0).sum()
-        memo_rows.append({'Memo': g.memo_no.dropna().iloc[0] if g.memo_no.notna().any() else key, 'จำนวนรอบ': len(g),
-                          'มูลค่าที่ memo อนุมัติ': money(approved_total), 'ขายแล้ว (ก่อน VAT)': money(sold),
-                          'คงเหลือ': money(approved_total - sold) if approved_total else '-',
+            mm = (r or {}).get('docs', {}).get('memo') or []
+            approved_total = approved_total or next((x.get('approved_total_thb') for x in mm if x.get('approved_total_thb')), None)
+        sold = float(g.subtotal.fillna(0).sum())
+        memo_rows.append({'Memo': g.memo_no.dropna().iloc[0] if g.memo_no.notna().any() else key, 'รอบ': len(g),
+                          'อนุมัติ': approved_total, 'ขายแล้ว': sold,
+                          'ใช้ไป %': round(100 * sold / approved_total, 1) if approved_total else None,
                           'รอบล่าสุด': thai_time(g.created_at.max())})
-    st.dataframe(pd.DataFrame(memo_rows), hide_index=True, width='stretch')
+    if memo_rows:
+        mdf = pd.DataFrame(memo_rows)
+        cdf = mdf.dropna(subset=['ใช้ไป %'])
+        if not cdf.empty:
+            cdf = cdf.assign(ป้าย=cdf['ใช้ไป %'].map(lambda v: f'{v:.0f}%'), เต็ม=100)
+            top = max(100.0, float(cdf['ใช้ไป %'].max()))
+            base = alt.Chart(cdf).encode(y=alt.Y('Memo:N', sort='-x', title=None, scale=alt.Scale(paddingInner=0.35),
+                                                 axis=alt.Axis(labelLimit=260, ticks=False, domain=False)))
+            track = base.mark_bar(color='#E6E1D6').encode(
+                x=alt.X('เต็ม:Q', title='% ของมูลค่าที่ memo อนุมัติ', scale=alt.Scale(domain=[0, top * 1.12])))
+            used = base.mark_bar().encode(
+                x='ใช้ไป %:Q',
+                color=alt.condition(alt.datum['ใช้ไป %'] > 100, alt.value('#B8423A'), alt.value('#3B5B92')),
+                tooltip=['Memo', 'รอบ', alt.Tooltip('อนุมัติ:Q', format=',.2f'), alt.Tooltip('ขายแล้ว:Q', format=',.2f')])
+            label = base.mark_text(align='left', dx=6, fontSize=13, fontWeight='bold').encode(x='ใช้ไป %:Q', text='ป้าย:N')
+            st.altair_chart((track + used + label).properties(height=alt.Step(40)).configure_view(stroke=None),
+                            width='stretch')
+        st.dataframe(mdf.assign(อนุมัติ=mdf['อนุมัติ'].map(money), ขายแล้ว=mdf['ขายแล้ว'].map(money),
+                                คงเหลือ=[money(a - s) if a else '-' for a, s in zip(mdf['อนุมัติ'], mdf['ขายแล้ว'])]),
+                     hide_index=True, width='stretch')
+    else:
+        st.info('ยังไม่มีรอบที่บัญชีอนุมัติ')
 
-    st.subheader('สรุปรายเดือน')
-    month = df.groupby('month').agg(
-        เคสทั้งหมด=('case_id', 'count'),
-        AI_ผ่าน=('ai_decision', lambda s: (s == 'PASS').sum()),
-        AI_มีเงื่อนไข=('ai_decision', lambda s: (s == 'CONDITIONAL').sum()),
-        AI_ไม่ผ่าน=('ai_decision', lambda s: (s == 'REJECT').sum()),
-        บัญชีอนุมัติ=('status', lambda s: s.isin(['APPROVED', 'EMAILED']).sum()),
-        ส่งเมลแล้ว=('status', lambda s: (s == 'EMAILED').sum()),
-        ค่า_AI_บาท=('ai_cost_thb', 'sum'), เวลาAIเฉลี่ย_วินาที=('ai_seconds', 'mean')).reset_index()
-    st.dataframe(month.round(2), hide_index=True, width='stretch')
-    st.bar_chart(month.set_index('month')[['AI_ผ่าน', 'AI_มีเงื่อนไข', 'AI_ไม่ผ่าน']], stack=True)
-
-    st.subheader('กฎที่พบปัญหาบ่อย')
-    hits = {}
-    for r in df.result:
-        for c in (r or {}).get('checks', []):
-            if c['status'] in ('FAIL', 'WARN'):
-                hits[f"{c['id']} {c.get('name', '')}"] = hits.get(f"{c['id']} {c.get('name', '')}", 0) + 1
-    if hits:
-        st.bar_chart(pd.Series(hits, name='จำนวนเคส').sort_values(ascending=False))
-    st.download_button('ดาวน์โหลดรายการเคส (CSV)',
-                       df.drop(columns=['result_json', 'read_json', 'invoice_json', 'result', 'read', 'invoice',
-                                        'email_body']).to_csv(index=False).encode('utf-8-sig'),
-                       'cases.csv', 'text/csv')
+    with st.expander('ตารางสรุปรายเดือน และดาวน์โหลดข้อมูล'):
+        month = df.groupby('month').agg(
+            เคสทั้งหมด=('case_id', 'count'),
+            AI_ผ่าน=('ai_decision', lambda s: (s == 'PASS').sum()),
+            AI_มีเงื่อนไข=('ai_decision', lambda s: (s == 'CONDITIONAL').sum()),
+            AI_ไม่ผ่าน=('ai_decision', lambda s: (s == 'REJECT').sum()),
+            บัญชีอนุมัติ=('status', lambda s: s.isin(['APPROVED', 'EMAILED']).sum()),
+            ส่งเมลแล้ว=('status', lambda s: (s == 'EMAILED').sum()),
+            ค่า_AI_บาท=('ai_cost_thb', 'sum'), เวลาAIเฉลี่ย_วินาที=('ai_seconds', 'mean')).reset_index()
+        st.dataframe(month.round(2), hide_index=True, width='stretch')
+        st.download_button('ดาวน์โหลดรายการเคส (CSV)',
+                           df.drop(columns=['result_json', 'read_json', 'invoice_json', 'result', 'read', 'invoice',
+                                            'email_body']).to_csv(index=False).encode('utf-8-sig'),
+                           'cases.csv', 'text/csv')
 
 
 # ====================================================================== admin
 def page_admin(u):
     st.header('ผู้ใช้และ log')
+    me = u['employee_id']
     us = store2.users()
-    st.dataframe(pd.DataFrame(us), hide_index=True, width='stretch')
-    with st.form('admin_user'):
+    show_off = st.toggle('แสดงพนักงานที่ปิดสิทธิ์แล้ว (ลาออก)', value=False)
+    st.dataframe(pd.DataFrame([{
+        'รหัส': x['employee_id'], 'ชื่อ': x['name'], 'แผนก': x['department'], 'บทบาท': ROLE_TH.get(x['role'], x['role']),
+        'อีเมล': x['email'], 'สถานะ': '🟢 ใช้งาน' if x['active'] else '⚪ ปิดสิทธิ์', 'ยังไม่ตั้งรหัสใหม่': '✔' if x['must_change'] else ''}
+        for x in us if x['active'] or show_off]), hide_index=True, width='stretch')
+
+    t_add, t_edit = st.tabs(['➕ เพิ่มพนักงานใหม่', '✏️ แก้ไข / ปิดสิทธิ์พนักงาน'])
+    with t_add, st.form('add_user', clear_on_submit=True):
         a, b = st.columns(2)
-        who = a.selectbox('ผู้ใช้', [x['employee_id'] for x in us])
-        role = b.selectbox('บทบาท', list(ROLE_TH), format_func=ROLE_TH.get)
-        c1, c2 = st.columns(2)
+        eid = a.text_input('รหัสพนักงาน', placeholder='เช่น E2010')
+        name = b.text_input('ชื่อ-นามสกุล')
+        dept = a.text_input('แผนก')
+        email = b.text_input('อีเมล')
+        role = a.selectbox('บทบาท', list(ROLE_TH), format_func=ROLE_TH.get)
+        if st.form_submit_button('เพิ่มพนักงาน', type='primary'):
+            if not eid.strip() or not name.strip():
+                st.error('ต้องใส่รหัสพนักงานและชื่อ')
+            elif not store2.add_user(eid, name, dept, role, email):
+                st.error(f'มีรหัส {eid.strip().upper()} อยู่แล้ว (ถ้าเป็นคนเดิมกลับมาทำงาน ให้เปิดสิทธิ์ในแท็บแก้ไข)')
+            else:
+                store2.log('', me, 'add_user', f'{eid.strip().upper()} {name.strip()} ({role})')
+                st.success(f'เพิ่ม {eid.strip().upper()} แล้ว รหัสผ่านแรกคือ {store2.DEFAULT_PASSWORD} '
+                           '(ระบบบังคับให้ตั้งใหม่ตอน login ครั้งแรก)')
+    with t_edit, st.form('admin_user'):
+        a, b = st.columns(2)
+        who = a.selectbox('พนักงาน', [x['employee_id'] for x in us],
+                          format_func=lambda k: next(f"{k} {x['name']}" + ('' if x['active'] else ' (ปิดสิทธิ์)')
+                                                     for x in us if x['employee_id'] == k))
+        role = b.selectbox('บทบาทใหม่', list(ROLE_TH), format_func=ROLE_TH.get)
+        c1, c2, c3, c4 = st.columns(4)
         if c1.form_submit_button('เปลี่ยนบทบาท'):
             store2.set_role(who, role)
-            store2.log('', u['employee_id'], 'set_role', f'{who}->{role}')
+            store2.log('', me, 'set_role', f'{who}->{role}')
             st.rerun()
         if c2.form_submit_button('รีเซ็ตรหัสผ่านเป็น 12345'):
             store2.set_password(who, store2.DEFAULT_PASSWORD, must_change=True)
-            store2.log('', u['employee_id'], 'reset_password', who)
+            store2.log('', me, 'reset_password', who)
             st.success(f'รีเซ็ตรหัสผ่าน {who} แล้ว (ต้องตั้งใหม่ตอน login)')
+        if c3.form_submit_button('⚪ ปิดสิทธิ์ (ลาออก)'):
+            if who == me:
+                st.error('ปิดสิทธิ์ตัวเองไม่ได้')
+            else:
+                store2.set_active(who, False)
+                mine = store2.cases("assigned_to=? AND status IN ('QUEUE','ERROR')", (who,))
+                for c in mine:                                    # their unfinished work goes back to the queue
+                    store2.release(c['case_id'], me)
+                store2.log('', me, 'deactivate_user', f'{who} (คืนงาน {len(mine)} เคสเข้าคิว)')
+                st.rerun()
+        if c4.form_submit_button('🟢 เปิดสิทธิ์อีกครั้ง'):
+            store2.set_active(who, True)
+            store2.log('', me, 'activate_user', who)
+            st.rerun()
+        st.caption('พนักงานที่ลาออกจะถูกปิดสิทธิ์ ไม่ลบทิ้ง เพื่อให้ประวัติเคสและ log ยังแสดงชื่อผู้ทำได้ครบ')
     st.subheader('log ทั้งระบบ (500 รายการล่าสุด)')
     st.dataframe(pd.DataFrame([{'เวลา': thai_time(a['time_utc']), 'เคส': a['case_id'], 'ผู้ทำ': a['user_id'],
                                 'การกระทำ': a['action'], 'รายละเอียด': a['detail']} for a in store2.audit()]),
@@ -492,11 +684,14 @@ def main():
     if not u:
         login_screen()
         return
+    if not store2.is_active(u['employee_id']):          # deactivated while logged in
+        st.session_state.clear()
+        st.rerun()
     if u['must_change']:
         change_password_screen(u, forced=True)
         return
     pages = {'requester': {'ส่งเอกสารใหม่': page_submit, 'เคสของฉัน': page_my_cases},
-             'accountant': {'คิวตรวจ': page_queue, 'เคสทั้งหมด': page_all_cases, 'รายงาน': page_report,
+             'accountant': {'คิวตรวจ': page_queue, 'เคสทั้งหมด': page_all_cases, 'แดชบอร์ด': page_report,
                             'ส่งเอกสารใหม่': page_submit, 'เคสของฉัน': page_my_cases}}
     pages['admin'] = {**pages['accountant'], 'ผู้ใช้และ log': page_admin}
     with st.sidebar:

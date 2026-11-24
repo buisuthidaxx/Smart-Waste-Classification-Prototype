@@ -38,7 +38,8 @@ CREATE TABLE IF NOT EXISTS cases (
   final_decision TEXT,      -- PASS | CONDITIONAL | RETURNED (accountant)
   final_reason TEXT, reviewed_by TEXT, reviewed_at TEXT,
   invoice_json TEXT, email_subject TEXT, email_body TEXT,
-  email_sent_by TEXT, email_sent_at TEXT, drive_url TEXT);
+  email_sent_by TEXT, email_sent_at TEXT, drive_url TEXT,
+  assigned_to TEXT, assigned_at TEXT);   -- accountant who took the case from the queue
 CREATE TABLE IF NOT EXISTS audit (
   time_utc TEXT, case_id TEXT, user_id TEXT, action TEXT, detail TEXT);
 """
@@ -79,6 +80,10 @@ def init():
         drive_store.restore_db(DB)
     with conn() as c:
         c.executescript(SCHEMA)
+        have = {r[1] for r in c.execute('PRAGMA table_info(cases)')}
+        for col in ('assigned_to', 'assigned_at'):                    # databases made before these columns
+            if col not in have:
+                c.execute(f'ALTER TABLE cases ADD COLUMN {col} TEXT')
         if c.execute('SELECT COUNT(*) FROM users').fetchone()[0] == 0:
             for r in _employee_rows():
                 salt = os.urandom(16).hex()
@@ -147,6 +152,33 @@ def users():
 def set_role(employee_id, role):
     with conn() as c:
         c.execute('UPDATE users SET role=? WHERE employee_id=?', (role, employee_id))
+    backup_soon()
+
+
+def add_user(employee_id, name, department, role, email):
+    """New employee with the default password (must change it at first login). Returns False if the id exists."""
+    eid = employee_id.strip().upper()
+    salt = os.urandom(16).hex()
+    with conn() as c:
+        if c.execute('SELECT 1 FROM users WHERE employee_id=?', (eid,)).fetchone():
+            return False
+        c.execute('INSERT INTO users VALUES (?,?,?,?,?,?,?,1,1)',
+                  (eid, name.strip(), department.strip(), role, email.strip(), salt, _hash(DEFAULT_PASSWORD, salt)))
+    backup_soon()
+    return True
+
+
+def set_active(employee_id, active):
+    """Leavers are deactivated, not deleted: their cases and log lines keep pointing at a real name."""
+    with conn() as c:
+        c.execute('UPDATE users SET active=? WHERE employee_id=?', (int(active), employee_id))
+    backup_soon()
+
+
+def is_active(employee_id):
+    with conn() as c:
+        r = c.execute('SELECT active FROM users WHERE employee_id=?', (employee_id,)).fetchone()
+    return bool(r and r['active'])
 
 
 def user_name(employee_id):
@@ -178,6 +210,23 @@ def update(case_id, **fields):
     with conn() as c:
         c.execute(f'UPDATE cases SET {sets} WHERE case_id=?', (*fields.values(), case_id))
     backup_soon()
+
+
+def claim(case_id, user_id, take_over=False):
+    """Accountant takes a queued case. Without take_over it only succeeds if nobody has it yet (two people
+    pressing at the same moment cannot both get it)."""
+    with conn() as c:
+        cur = c.execute('UPDATE cases SET assigned_to=?, assigned_at=? WHERE case_id=?'
+                        + ('' if take_over else ' AND assigned_to IS NULL'), (user_id, now(), case_id))
+        ok = cur.rowcount == 1
+    if ok:
+        log(case_id, user_id, 'take_over' if take_over else 'claim')
+    return ok
+
+
+def release(case_id, user_id):
+    update(case_id, assigned_to=None, assigned_at=None)
+    log(case_id, user_id, 'release')
 
 
 def get(case_id):
