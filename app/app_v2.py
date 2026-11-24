@@ -146,22 +146,109 @@ def case_table(rows, extra=()):
 
 
 # ====================================================================== requester
+# The document checklist shown to requesters: (type, name, required, what to include, file-name keywords).
+# Ticks from file names are only a guide; the real check is the AI reading every page after sending (rule C1).
+CHECKLIST = [
+    ('invoice_request', 'แบบฟอร์มขอออกใบแจ้งหนี้', True, 'ฟอร์ม Share Service Center ที่กรอกครบ',
+     ['แบบฟอร์ม', 'แจ้งหนี้', 'invoice', 'ขอออก']),
+    ('memo', 'Memo ขออนุมัติขาย', True, 'ฉบับที่มีลายเซ็นและวันที่อนุมัติ', ['memo', 'เมโม', 'ขออนุมัติ']),
+    ('payment_voucher', 'ใบจ่ายเงิน (หรือใบรับสินค้า)', True, 'ที่ผู้ซื้อออกให้', ['จ่ายเงิน', 'voucher', 'รับสินค้า', 'goods']),
+    ('transfer_slip', 'หลักฐานการโอนเงิน / สลิป', True, 'ครบทุกใบ ถ้าโอนหลายครั้ง', ['สลิป', 'slip', 'โอน', 'transfer', 'advice']),
+    ('weight_report', 'ใบชั่งน้ำหนัก', True, 'ครบทุกเที่ยวรถ', ['ชั่ง', 'weight', 'ตาชั่ง']),
+    ('gate_pass', 'ใบขออนุญาตนำของออก', True, 'มีลายเซ็นผู้อนุมัตินำออก', ['นำของออก', 'นำออก', 'gate']),
+    ('ko2', 'ใบ กอ.2', True, 'เอกสารกำกับการขนส่ง', ['กอ2', 'ko2', 'manifest']),
+    ('sale_photo', 'ภาพการขาย', True, 'ภาพวัสดุ การขนย้าย หรือการชั่ง', ['ภาพ', 'รูป', 'photo', 'pic', 'img']),
+    ('contract', 'สัญญาซื้อขาย', False, 'ถ้ามี', ['สัญญา', 'contract']),
+]
+REQUIRED_TYPES = [t for t, _, req, _, _ in CHECKLIST if req]
+
+
+def _norm(s):
+    import re
+    return re.sub(r'[\s_\-.()]', '', s.lower())
+
+
+def guess_from_names(names):
+    """{doc type: [file names]} guessed from file names. An image with no keyword is taken as a sale photo."""
+    hit = {}
+    for n in names:
+        key = _norm(n)
+        types = [t for t, _, _, _, kws in CHECKLIST if any(_norm(k) in key for k in kws)]
+        if not types and Path(n).suffix.lower() in ('.jpg', '.jpeg', '.png'):
+            types = ['sale_photo']
+        for t in types:
+            hit.setdefault(t, []).append(n)
+    return hit
+
+
+def ai_checklist(cs):
+    """Checklist from what the AI actually read: which file and page holds each required document."""
+    import process
+    if not cs.get('read'):
+        return
+    found = {}
+    for t, f, pg in process.documents_found(cs['read']):
+        found.setdefault(t, []).append(f"{f} หน้า {', '.join(map(str, pg))}")
+    rows = []
+    for t, name, req, _, _ in CHECKLIST:
+        where = found.get(t)
+        if where:
+            mark = '✅ พบ'
+        elif t == 'payment_voucher' and found.get('goods_receipt'):
+            where, mark = found['goods_receipt'], '⚠️ พบใบรับสินค้าแทน'
+        else:
+            mark = '❌ ไม่พบ' if req else '➖ ไม่มี (ไม่บังคับ)'
+        rows.append({'เอกสาร': name + ('' if req else ' (ถ้ามี)'), 'ผลที่ AI อ่านได้': mark,
+                     'อยู่ที่': ' · '.join(where or [])})
+    st.markdown('**เช็คลิสต์เอกสาร (จาก AI อ่านทุกหน้า)**')
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width='stretch',
+                 column_config={'อยู่ที่': st.column_config.TextColumn(width='large')})
+
+
 def page_submit(u):
     st.header('ส่งเอกสารขอออกใบแจ้งหนี้')
     st.caption('อัปโหลดเอกสารทั้งชุด (PDF หรือรูปถ่าย) จะรวมหลายเอกสารในไฟล์เดียว หรือแยกไฟล์ก็ได้ ตั้งชื่อไฟล์แบบไหนก็ได้')
-    with st.expander('เอกสารที่ต้องมี'):
-        st.markdown('- Memo ขออนุมัติขาย (ที่อนุมัติแล้ว)\n- ภาพการขาย\n- ใบขออนุญาตนำของออก\n- ใบ กอ.2\n'
-                    '- ใบชั่งน้ำหนัก\n- ใบจ่ายเงิน (หรือใบรับสินค้า)\n- หลักฐานการโอนเงิน/สลิป\n'
-                    '- แบบฟอร์มขอออกใบแจ้งหนี้\n- สัญญาซื้อขาย (ถ้ามี)')
-    with st.form('submit', clear_on_submit=True):
-        memo_hint = st.text_input('เลขที่ memo (ถ้าทราบ)', placeholder='เช่น ABC-001/69')
-        note = st.text_input('หมายเหตุถึงบัญชี (ถ้ามี)', placeholder='เช่น รอบที่ 2 ของ memo นี้')
-        files = st.file_uploader('ไฟล์เอกสาร', type=ALLOWED_EXT, accept_multiple_files=True)
-        go = st.form_submit_button('ส่งให้ระบบตรวจ', type='primary')
+    n = st.session_state.setdefault('upload_round', 0)      # a new round clears the form after sending
+    a, b = st.columns(2)
+    memo_hint = a.text_input('เลขที่ memo (ถ้าทราบ)', placeholder='เช่น ABC-001/69', key=f'memo_{n}')
+    note = b.text_input('หมายเหตุถึงบัญชี (ถ้ามี)', placeholder='เช่น รอบที่ 2 ของ memo นี้', key=f'note_{n}')
+    files = st.file_uploader('ไฟล์เอกสาร', type=ALLOWED_EXT, accept_multiple_files=True, key=f'files_{n}')
+
+    # ---- checklist: ticks itself from file names; the requester ticks what is inside a combined file
+    guess = guess_from_names([f.name for f in files or []])
+    st.markdown('#### เช็คลิสต์เอกสาร')
+    st.caption('ระบบติ๊กให้เองจากชื่อไฟล์ ถ้าเอกสารรวมอยู่ในไฟล์อื่น (เช่น ไฟล์ทั้งชุด) ให้ติ๊กเอง '
+               '· หลังกดส่ง AI จะอ่านทุกหน้าและยืนยันอีกครั้งว่ามีจริง')
+    ready = []
+    all_in = bool(files) and st.toggle('เอกสารทุกอย่างรวมอยู่ในไฟล์ที่อัปโหลดแล้ว (ติ๊กทั้งหมด)', key=f'allin_{n}',
+                                       help='ใช้เมื่อสแกนทั้งชุดเป็นไฟล์เดียว ชื่อไฟล์จึงบอกไม่ได้ว่ามีอะไรบ้าง')
+    cols = st.columns(2)
+    for i, (t, name, req, hint, _) in enumerate(CHECKLIST):
+        box = cols[i % 2]
+        label = f"{name} {'*' if req else '(ถ้ามี)'}"
+        if t in guess:
+            box.checkbox(label, value=True, disabled=True, key=f'ck_{n}_{t}_auto',
+                         help='ติ๊กอัตโนมัติจากชื่อไฟล์')
+            box.caption(f"&nbsp;&nbsp;&nbsp;&nbsp;📎 {', '.join(guess[t])}")
+            ready.append(t)
+        elif all_in:
+            box.checkbox(label, value=True, disabled=True, key=f'ck_{n}_{t}_all')
+            box.caption(f'&nbsp;&nbsp;&nbsp;&nbsp;{hint}')
+            ready.append(t)
+        else:
+            if box.checkbox(label, key=f'ck_{n}_{t}_manual', help='ติ๊กถ้าเอกสารนี้รวมอยู่ในไฟล์อื่นที่อัปโหลดแล้ว'):
+                ready.append(t)
+            box.caption(f'&nbsp;&nbsp;&nbsp;&nbsp;{hint}')
+    have = sum(t in ready for t in REQUIRED_TYPES)
+    st.progress(have / len(REQUIRED_TYPES), text=f'เอกสารบังคับ {have}/{len(REQUIRED_TYPES)} รายการ (* = บังคับ)')
+    missing = [name for t, name, req, _, _ in CHECKLIST if req and t not in ready]
+    force = True
+    if files and missing:
+        st.warning('ยังขาด: ' + ', '.join(missing) + ' → ถ้าส่งไปแล้ว AI ไม่พบ ระบบจะตีกลับ (กฎ C1)')
+        force = st.checkbox('ส่งต่อได้เลย (มีครบแล้ว แค่ชื่อไฟล์ไม่ตรง หรือจะให้บัญชีพิจารณา)', key=f'force_{n}')
+
+    go = st.button('ส่งให้ระบบตรวจ', type='primary', disabled=not files or not force)
     if not go:
-        return
-    if not files:
-        st.error('ยังไม่ได้เลือกไฟล์')
         return
     case_id = store2.new_case_id()
     folder = store2.UPLOADS / case_id
@@ -169,6 +256,7 @@ def page_submit(u):
     for f in files:
         (folder / Path(f.name).name).write_bytes(f.getbuffer())
     store2.create_case(case_id, u['employee_id'], memo_hint, note)
+    st.session_state.upload_round = n + 1                  # next visit starts with an empty form
     import process
     with st.spinner('AI กำลังอ่านทุกหน้าและตรวจตามกฎ C1-C12 (ประมาณ 10-60 วินาที)...'):
         try:
@@ -179,7 +267,11 @@ def page_submit(u):
     msg = settings.ROUTING[res['decision']][1]
     (st.error if res['decision'] == 'REJECT' else st.success)(f'เคส {case_id}: {AI_TH[res["decision"]]} → {msg}')
     st.session_state.open_case = case_id
-    show_result(store2.get(case_id), show_pages=False)
+    cs = store2.get(case_id)
+    ai_checklist(cs)
+    show_result(cs, show_pages=False)
+    if st.button('ส่งเอกสารชุดใหม่'):
+        st.rerun()
 
 
 def page_my_cases(u):
@@ -195,6 +287,7 @@ def page_my_cases(u):
     st.subheader(f"{cid} — {STATUS_TH.get(cs['status'])}")
     if cs['final_reason'] and cs['final_decision'] == 'RETURNED':
         st.error(f"บัญชีตีกลับ: {cs['final_reason']} (โดย {store2.user_name(cs['reviewed_by'])})")
+    ai_checklist(cs)
     show_result(cs, show_pages=False)
     if cs['status'] == 'RETURNED' and settings.REQUESTER_CAN_FORCE_CONDITIONAL and not cs['final_decision']:
         st.markdown('**ถ้าคิดว่าระบบอ่านผิด** ส่งให้บัญชีพิจารณาได้ (ต้องให้เหตุผล) หรือแก้เอกสารแล้วส่งเคสใหม่')
