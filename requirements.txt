@@ -3,3 +3,9 @@ rapidfuzz==3.14.6
 pandas==3.1.1
 openpyxl==3.1.5
 streamlit==1.67.0
+anthropic==2.12.0
+google-api-python-client==2.202.0
+google-auth==2.63.0
+google-auth-oauthlib==1.5.0
+pillow==13.0.0
+pypdfium2==5.15.2

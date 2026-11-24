@@ -1,6 +1,11 @@
 # เอกสารประกอบการเรียน (ลิขสิทธิ์ของผู้สอน) ไม่นำขึ้น GitHub
 study sheet/
 
+# เอกสารจริงของบริษัท และผลที่อ่านได้จากเอกสารจริง ห้ามขึ้น GitHub
+data_raw/
+outputs/model_compare/
+.env
+
 # ฐานข้อมูลของแต่ละเครื่อง
 data/
 *.db
@@ -15,3 +20,19 @@ __pycache__/
 .claude/
 .vscode/
 .streamlit/secrets.toml
+
+# local tools (OCR language data)
+tools/
+
+# mock data: real university emails + cases built from real company documents
+mock/
+
+# Google login files (OAuth client + saved token)
+secrets/
+outputs/cache/
+outputs/eval_cases/
+outputs/email_preview/
+
+# scripts that build cases / labels from the real company documents
+src/mock/
+src/compare/draft_labels.py
