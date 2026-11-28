@@ -66,10 +66,18 @@ def _env_str(name, default=''):
 
 
 # ---------------------------------------------------------------- invoice (seller details kept in .env / Secrets)
-INVOICE_SELLER_NAME = _env_str('INVOICE_SELLER_NAME')         # legal name printed on the invoice
-INVOICE_SELLER_ADDRESS = _env_str('INVOICE_SELLER_ADDRESS')
-INVOICE_SELLER_TAX_ID = _env_str('INVOICE_SELLER_TAX_ID')
+# Defaults = the fictitious demo company of this course project; the admin page or .env can replace them.
+INVOICE_SELLER_NAME = _env_str('INVOICE_SELLER_NAME', 'บริษัท เดโม่660 จำกัด')
+INVOICE_SELLER_ADDRESS = _env_str('INVOICE_SELLER_ADDRESS', '555 ถ.ทองหล่อ เขตลอสแองเจอลิส กรุงเทพมหานคร 16984')
+INVOICE_SELLER_TAX_ID = _env_str('INVOICE_SELLER_TAX_ID', '123456789555')
 INVOICE_SELLER_BRANCH = _env_str('INVOICE_SELLER_BRANCH', 'สำนักงานใหญ่')
 INVOICE_PREFIX = _env_str('INVOICE_PREFIX', 'INV')            # number = PREFIX-YYMM-0001, running per month
 INVOICE_PAYMENT_TERMS = _env_str('INVOICE_PAYMENT_TERMS', 'ชำระแล้วโดยการโอนเงิน')
 VAT_RATE = 0.07
+
+# ---------------------------------------------------------------- notice to accounting (decided 2026-11-28)
+# When a request reaches the accounting queue, one e-mail goes to every active accountant / admin (To: all of
+# them) saying a request is waiting. It carries case facts only, never documents, and never goes outside the
+# staff list. Admin can switch it off on the users page.
+NOTIFY_ACCOUNTING = True
+APP_URL = _env_str('APP_URL', 'https://smart-waste-classification-prototype-jxdoshhs3bakdzn5bvpecx.streamlit.app/')

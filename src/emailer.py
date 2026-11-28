@@ -202,6 +202,48 @@ def send(c: CaseSummary, d: Draft, sent_by: str, user_role: str, confirmed: bool
     _log(c.case_id, 'sent', sent_by, f'to={",".join(d.to)} files={len(d.attachments)}')
 
 
+def send_notice(to: list, subject: str, text: str, html_body: str, case_id: str = ''):
+    """Internal notice to staff (no attachments). Used for "a request is waiting"; not for invoices."""
+    user, pwd = os.environ.get('SMTP_USER'), (os.environ.get('SMTP_APP_PASSWORD') or '').replace(' ', '')
+    if not user or not pwd:
+        raise SendRefused('ยังไม่ได้ตั้งบัญชีส่งเมล (SMTP_USER / SMTP_APP_PASSWORD)')
+    if not to:
+        raise SendRefused('ไม่มีอีเมลฝ่ายบัญชีในระบบ')
+    msg = EmailMessage()
+    msg['Subject'], msg['To'] = subject, ', '.join(to)
+    msg['From'] = f"{os.environ.get('SMTP_FROM_NAME', 'ระบบตรวจเอกสารขายเศษซาก')} <{user}>"
+    msg.set_content(text)
+    msg.add_alternative(html_body, subtype='html')
+    with smtplib.SMTP_SSL('smtp.gmail.com', 465, context=ssl.create_default_context()) as s:
+        s.login(user, pwd)
+        s.send_message(msg)
+    _log(case_id, 'notice_sent', 'system', f'to={",".join(to)}')
+
+
+def build_notice(case_id, requester, memo_no, decision_th, total, note, appeal, app_url):
+    """One e-mail to all of accounting: a request is waiting in the queue."""
+    subject = f'[แจ้งเตือน] มีคำขอออกใบแจ้งหนี้ใหม่ {case_id} รอตรวจ' + (' (ผู้ขอโต้แย้งผล)' if appeal else '')
+    rows = [('เลขเคส', case_id), ('ผู้ขอ', requester), ('เลขที่ memo', memo_no or '-'),
+            ('ผลตรวจเบื้องต้น (AI + กฎ)', decision_th), ('ยอดรวม', f'{_money(total)} บาท' if total else '-')]
+    if note:
+        rows.append(('หมายเหตุจากผู้ขอ', note))
+    if appeal:
+        rows.append(('เหตุผลที่ผู้ขอโต้แย้ง', appeal))
+    lines = ['เรียน ฝ่ายบัญชีทุกท่าน', '',
+             'มีคำขอออกใบแจ้งหนี้เข้ามาในระบบตรวจเอกสารขายเศษซาก รายละเอียดดังนี้', '']
+    lines += [f'{k}: {v}' for k, v in rows]
+    lines += ['', f'โปรดเข้าระบบเพื่อรับงานและตรวจสอบ: {app_url}', '(เมนู "คิวตรวจ" → เลือกเคส → กด "รับงาน")', '',
+              'อีเมลนี้ส่งอัตโนมัติจากระบบ ไม่ต้องตอบกลับ']
+    e = html.escape
+    html_body = ('<p>เรียน ฝ่ายบัญชีทุกท่าน</p><p>มีคำขอออกใบแจ้งหนี้เข้ามาในระบบตรวจเอกสารขายเศษซาก รายละเอียดดังนี้</p>'
+                 '<table border="1" cellpadding="6" style="border-collapse:collapse">'
+                 + ''.join(f'<tr><td><b>{e(k)}</b></td><td>{e(str(v))}</td></tr>' for k, v in rows) + '</table>'
+                 f'<p>โปรดเข้าระบบเพื่อรับงานและตรวจสอบ: <a href="{e(app_url)}">{e(app_url)}</a><br>'
+                 '(เมนู "คิวตรวจ" → เลือกเคส → กด "รับงาน")</p>'
+                 '<p style="color:#888">อีเมลนี้ส่งอัตโนมัติจากระบบ ไม่ต้องตอบกลับ</p>')
+    return subject, '\n'.join(lines), html_body
+
+
 def save_eml(d: Draft, path: Path):
     """Write the draft as an .eml file (opens in Outlook/Thunderbird) for previewing. Sends nothing."""
     msg = EmailMessage()

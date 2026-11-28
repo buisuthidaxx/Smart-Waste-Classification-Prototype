@@ -68,7 +68,17 @@ def _money(v):
     return f'{float(v or 0):,.2f}'
 
 
-def make_pdf(inv: dict, invoice_no: str, invoice_date: date, copy_label='ต้นฉบับ (Original)') -> bytes:
+SELLER_KEYS = ['seller_name', 'seller_address', 'seller_tax_id', 'seller_branch', 'seller_phone', 'payment_terms']
+
+
+def seller_from_settings():
+    """Seller details from .env / Secrets (the app passes the values saved on the admin page instead)."""
+    return {'seller_name': settings.INVOICE_SELLER_NAME, 'seller_address': settings.INVOICE_SELLER_ADDRESS,
+            'seller_tax_id': settings.INVOICE_SELLER_TAX_ID, 'seller_branch': settings.INVOICE_SELLER_BRANCH,
+            'seller_phone': '', 'payment_terms': settings.INVOICE_PAYMENT_TERMS}
+
+
+def make_pdf(inv: dict, invoice_no: str, invoice_date: date, copy_label='ต้นฉบับ (Original)', seller=None) -> bytes:
     """inv = the accountant-edited draft: customer_name, customer_tax_id, customer_address, customer_branch,
     items, quantity, unit, subtotal, vat, total, memo_no, payment_ref, sale_date."""
     pdf = FPDF(format='A4')
@@ -86,13 +96,15 @@ def make_pdf(inv: dict, invoice_no: str, invoice_date: date, copy_label='ต้�
 
     # ---- header: seller (left) and document title / number (right)
     t(20, 'B'); pdf.set_text_color(*dark)
-    pdf.cell(W * 0.6, 9, settings.INVOICE_SELLER_NAME or '[ตั้งค่า INVOICE_SELLER_NAME]')
+    sel = seller or seller_from_settings()
+    pdf.cell(W * 0.6, 9, sel.get('seller_name') or '[ใส่ชื่อบริษัทผู้ขาย]')
     t(14); pdf.cell(W * 0.4, 9, copy_label, align='R', new_x='LMARGIN', new_y='NEXT')
     pdf.set_text_color(40, 40, 40); t(14)
     y0 = pdf.get_y()
-    pdf.multi_cell(W * 0.6, 6.5, (settings.INVOICE_SELLER_ADDRESS or '[ตั้งค่า INVOICE_SELLER_ADDRESS]') + '\n'
-                   f'เลขประจำตัวผู้เสียภาษี {settings.INVOICE_SELLER_TAX_ID or "[ตั้งค่า INVOICE_SELLER_TAX_ID]"}'
-                   f'  ({settings.INVOICE_SELLER_BRANCH})', new_x='LMARGIN', new_y='NEXT')
+    pdf.multi_cell(W * 0.6, 6.5, (sel.get('seller_address') or '[ใส่ที่อยู่บริษัทผู้ขาย]') + '\n'
+                   f'เลขประจำตัวผู้เสียภาษี {sel.get("seller_tax_id") or "[ใส่เลขผู้เสียภาษี]"}'
+                   f'  ({sel.get("seller_branch") or "สำนักงานใหญ่"})'
+                   + (f'\nโทร {sel["seller_phone"]}' if sel.get('seller_phone') else ''), new_x='LMARGIN', new_y='NEXT')
     y_left = pdf.get_y()
     pdf.set_xy(pdf.l_margin + W * 0.6, y0)
     t(22, 'B'); pdf.set_text_color(*dark)
@@ -161,7 +173,7 @@ def make_pdf(inv: dict, invoice_no: str, invoice_date: date, copy_label='ต้�
     pdf.set_xy(pdf.l_margin, y)
     pdf.set_fill_color(246, 243, 236); t(14, 'B')
     pdf.multi_cell(W * 0.55, 8, f'({baht_text(total)})', fill=True, new_x='LMARGIN', new_y='NEXT')
-    t(13); pdf.multi_cell(W * 0.55, 6.5, f'การชำระเงิน: {settings.INVOICE_PAYMENT_TERMS}', new_x='LMARGIN', new_y='NEXT')
+    t(13); pdf.multi_cell(W * 0.55, 6.5, f"การชำระเงิน: {sel.get('payment_terms') or settings.INVOICE_PAYMENT_TERMS}", new_x='LMARGIN', new_y='NEXT')
     pdf.set_y(max(y_tot, pdf.get_y()) + 18)
 
     # ---- signatures

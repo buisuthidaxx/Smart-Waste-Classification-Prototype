@@ -52,6 +52,7 @@ def prefill_invoice(read, res):
     """Draft of the invoice data; accounting edits it before anything is sent."""
     d = read['docs']
     inv = (d.get('invoice_request') or [{}])[0]
+    pv = (d.get('payment_voucher') or d.get('goods_receipt') or [{}])[0]     # the buyer's own letterhead
     memo = (d.get('memo') or [{}])[0]
     slips = d.get('transfer_slip', [])
     weights = {(w.get('vehicle_plate'), w.get('net_weight_kg')): w.get('net_weight_kg') or 0
@@ -60,7 +61,9 @@ def prefill_invoice(read, res):
         'memo_no': memo.get('memo_no') or inv.get('memo_ref') or '',
         'sale_date': inv.get('request_date') or '',
         'customer_name': inv.get('customer_name') or '',
-        'customer_tax_id': inv.get('customer_tax_id') or '',
+        'customer_tax_id': inv.get('customer_tax_id') or pv.get('issuer_tax_id') or '',
+        'customer_address': inv.get('customer_address') or pv.get('issuer_address') or '',
+        'customer_branch': 'สำนักงานใหญ่',
         'items': inv.get('items') or memo.get('items') or '',
         'quantity': inv.get('total_quantity') or 0.0,
         'unit': inv.get('quantity_unit') or '',

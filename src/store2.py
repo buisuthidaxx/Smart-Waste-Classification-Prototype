@@ -43,7 +43,22 @@ CREATE TABLE IF NOT EXISTS cases (
   invoice_no TEXT, invoice_date TEXT);   -- set once when the invoice PDF is first issued, never reused
 CREATE TABLE IF NOT EXISTS audit (
   time_utc TEXT, case_id TEXT, user_id TEXT, action TEXT, detail TEXT);
+CREATE TABLE IF NOT EXISTS app_settings (key TEXT PRIMARY KEY, value TEXT);   -- e.g. seller details for invoices
 """
+
+
+def get_setting(key, default=''):
+    with conn() as c:
+        r = c.execute('SELECT value FROM app_settings WHERE key=?', (key,)).fetchone()
+    return r['value'] if r and r['value'] is not None else default
+
+
+def set_settings(values: dict, user_id):
+    with conn() as c:
+        for k, v in values.items():
+            c.execute('INSERT INTO app_settings VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value',
+                      (k, (v or '').strip()))
+    log('', user_id, 'settings_changed', ', '.join(values))
 
 
 def now():

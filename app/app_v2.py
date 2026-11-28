@@ -227,6 +227,30 @@ def count_pages(files):
     return total, bad
 
 
+def notify_accounting(case_id, appeal=''):
+    """One e-mail to every active accountant / admin: a request is waiting. Runs in the background so the
+    requester does not wait; the result goes to the case log."""
+    if not settings.NOTIFY_ACCOUNTING or store2.get_setting('notify_accounting', '1') != '1':
+        return
+    import threading
+
+    def job():
+        try:
+            cs = store2.get(case_id)
+            to = sorted({x['email'].strip() for x in store2.users()
+                         if x['active'] and x['role'] in ('accountant', 'admin') and (x['email'] or '').strip()})
+            decision = AI_TH.get(cs['ai_decision'], 'ระบบอ่านเอกสารไม่สำเร็จ ต้องตรวจเอง')
+            subject, text, body = emailer.build_notice(case_id, store2.user_name(cs['requester_id']),
+                                                       cs['memo_no'] or cs['memo_hint'], decision, cs['total'],
+                                                       cs['note'], appeal, settings.APP_URL)
+            emailer.send_notice(to, subject, text, body, case_id)
+            store2.log(case_id, 'system', 'notify_accounting', f'{len(to)} คน')
+        except Exception as e:
+            store2.log(case_id, 'system', 'notify_failed', str(e)[:300])
+
+    threading.Thread(target=job, daemon=True).start()
+
+
 def page_submit(u):
     st.header('ส่งเอกสารขอออกใบแจ้งหนี้')
     st.caption('อัปโหลดเอกสารทั้งชุด (PDF หรือรูปถ่าย) จะรวมหลายเอกสารในไฟล์เดียว หรือแยกไฟล์ก็ได้ ตั้งชื่อไฟล์แบบไหนก็ได้')
@@ -305,8 +329,11 @@ def page_submit(u):
         try:
             res = process.run(case_id)
         except Exception as e:
+            notify_accounting(case_id)
             st.error(f'ระบบอ่านเอกสารไม่สำเร็จ ({e}) เคส {case_id} ถูกบันทึกไว้ให้บัญชีดูแล้ว')
             return
+    if settings.ROUTING[res['decision']][0] == 'accounting_queue':
+        notify_accounting(case_id)
     msg = settings.ROUTING[res['decision']][1]
     (st.error if res['decision'] == 'REJECT' else st.success)(f'เคส {case_id}: {AI_TH[res["decision"]]} → {msg}')
     st.session_state.open_case = case_id
@@ -342,6 +369,7 @@ def page_my_cases(u):
                 else:
                     store2.update(cid, status='QUEUE', requester_appeal=why.strip())
                     store2.log(cid, u['employee_id'], 'appeal', why.strip())
+                    notify_accounting(cid, appeal=why.strip())
                     st.success('ส่งเข้าคิวบัญชีแล้ว')
                     st.rerun()
     show_audit(cid)
@@ -530,6 +558,22 @@ def save_to_drive(cid, memo_no, u):
 INVOICE_DIR = ROOT / 'data' / 'invoices'
 
 
+SELLER_FIELDS = [('seller_name', 'ชื่อบริษัทผู้ขาย (ตามจดทะเบียน)', 'เช่น บริษัท ... จำกัด'),
+                 ('seller_address', 'ที่อยู่', 'เลขที่ ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์'),
+                 ('seller_tax_id', 'เลขประจำตัวผู้เสียภาษี (13 หลัก)', ''),
+                 ('seller_branch', 'สาขา', 'สำนักงานใหญ่'),
+                 ('seller_phone', 'เบอร์โทร (ถ้ามี)', ''),
+                 ('payment_terms', 'เงื่อนไขการชำระเงิน', 'ชำระแล้วโดยการโอนเงิน'),
+                 ('invoice_prefix', 'ตัวนำหน้าเลขที่ใบแจ้งหนี้', 'INV')]
+
+
+def seller():
+    """Seller details for the invoice: what the admin saved in the app, else .env / Secrets."""
+    import invoice_pdf
+    base = dict(invoice_pdf.seller_from_settings(), invoice_prefix=settings.INVOICE_PREFIX)
+    return {k: store2.get_setting(k) or base.get(k, '') for k, _, _ in SELLER_FIELDS}
+
+
 def invoice_file(cs):
     """Build the invoice PDF from the accountant's draft (same number every time) and return its path."""
     import invoice_pdf
@@ -537,19 +581,18 @@ def invoice_file(cs):
     inv = dict(cs['invoice'] or {}, case_id=cs['case_id'])
     INVOICE_DIR.mkdir(parents=True, exist_ok=True)
     p = INVOICE_DIR / f"{cs['invoice_no']}.pdf"
-    p.write_bytes(invoice_pdf.make_pdf(inv, cs['invoice_no'], date.fromisoformat(cs['invoice_date'])))
+    p.write_bytes(invoice_pdf.make_pdf(inv, cs['invoice_no'], date.fromisoformat(cs['invoice_date']), seller=seller()))
     return p
 
 
 def invoice_section(u, cs):
     """Issue the invoice number and show the PDF. Returns True once the case has an invoice (e-mail may follow)."""
     st.markdown('### 🧾 ใบแจ้งหนี้ / ใบกำกับภาษี')
-    missing = [k for k, v in [('INVOICE_SELLER_NAME', settings.INVOICE_SELLER_NAME),
-                              ('INVOICE_SELLER_ADDRESS', settings.INVOICE_SELLER_ADDRESS),
-                              ('INVOICE_SELLER_TAX_ID', settings.INVOICE_SELLER_TAX_ID)] if not v]
+    sel = seller()
+    missing = [label for k, label, _ in SELLER_FIELDS[:3] if not sel.get(k)]
     if missing:
-        st.warning('ยังไม่ได้ตั้งข้อมูลบริษัทผู้ขายสำหรับพิมพ์บนใบกำกับภาษี: ' + ', '.join(missing)
-                   + ' (ใส่ใน .env และ Secrets ของแอป) ตอนนี้ใบจะแสดงช่องว่างให้เห็น')
+        st.warning('ยังไม่ได้ใส่ข้อมูลบริษัทผู้ขาย (ส่วนหัวของใบ): ' + ', '.join(missing)
+                   + ' → ผู้ดูแลระบบใส่ได้ที่เมนู "ผู้ใช้และ log" หัวข้อ "ข้อมูลบริษัทผู้ขาย"')
     inv = cs['invoice'] or {}
     gaps = [n for k, n in [('customer_name', 'ชื่อลูกค้า'), ('customer_tax_id', 'เลขผู้เสียภาษีลูกค้า'),
                            ('customer_address', 'ที่อยู่ลูกค้า')] if not inv.get(k)]
@@ -558,7 +601,7 @@ def invoice_section(u, cs):
             st.info('ร่างใบแจ้งหนี้ยังไม่มี: ' + ', '.join(gaps) + ' (ใบกำกับภาษีเต็มรูปต้องมีข้อมูลนี้)')
         st.caption('กดปุ่มแล้วระบบจะให้เลขที่ใบแจ้งหนี้ถัดไปทันที เลขที่นี้ใช้กับเคสนี้ตลอด ไม่ข้ามและไม่ซ้ำ')
         if st.button('🧾 ออกใบแจ้งหนี้ (ให้เลขที่)', type='primary', key=f"inv_{cs['case_id']}"):
-            store2.issue_invoice_no(cs['case_id'], u['employee_id'], settings.INVOICE_PREFIX)
+            store2.issue_invoice_no(cs['case_id'], u['employee_id'], sel.get('invoice_prefix') or 'INV')
             st.rerun()
         return False
     p = invoice_file(cs)
@@ -827,9 +870,37 @@ def page_report(u):
 
 
 # ====================================================================== admin
+def seller_form(u):
+    """Admin enters the company details printed at the top of every invoice (saved in the database)."""
+    cur = seller()
+    with st.expander('🏢 ข้อมูลบริษัทผู้ขาย (พิมพ์ที่หัวใบแจ้งหนี้ / ใบกำกับภาษี)', expanded=not cur.get('seller_name')):
+        with st.form('seller'):
+            vals = {}
+            for k, label, hint in SELLER_FIELDS:
+                if k == 'seller_address':
+                    vals[k] = st.text_area(label, cur.get(k, ''), placeholder=hint, height=80)
+                else:
+                    vals[k] = st.text_input(label, cur.get(k, ''), placeholder=hint)
+            if st.form_submit_button('บันทึกข้อมูลบริษัท', type='primary'):
+                tax = vals['seller_tax_id'].replace('-', '').replace(' ', '')
+                if tax and (not tax.isdigit() or len(tax) != 13):
+                    st.error('เลขประจำตัวผู้เสียภาษีต้องเป็นตัวเลข 13 หลัก')
+                else:
+                    store2.set_settings(dict(vals, seller_tax_id=tax), u['employee_id'])
+                    st.success('บันทึกแล้ว ใบแจ้งหนี้ที่สร้างหลังจากนี้จะใช้ข้อมูลนี้')
+        st.caption('ใบที่ออกเลขที่ไปแล้วจะถูกสร้าง PDF ใหม่ด้วยข้อมูลล่าสุดเมื่อเปิดดู/ส่งเมล (เลขที่เดิม)')
+
+
 def page_admin(u):
     st.header('ผู้ใช้และ log')
     me = u['employee_id']
+    seller_form(u)
+    on = store2.get_setting('notify_accounting', '1') == '1'
+    new = st.toggle('📧 ส่งอีเมลแจ้งฝ่ายบัญชีทุกคนเมื่อมีคำขอเข้าคิว', value=on,
+                    help='ส่ง 1 ฉบับถึงบัญชีและผู้ดูแลระบบทุกคนที่ใช้งานอยู่และมีอีเมล')
+    if new != on:
+        store2.set_settings({'notify_accounting': '1' if new else '0'}, me)
+        st.rerun()
     us = store2.users()
     show_off = st.toggle('แสดงพนักงานที่ปิดสิทธิ์แล้ว (ลาออก)', value=False)
     st.dataframe(pd.DataFrame([{
