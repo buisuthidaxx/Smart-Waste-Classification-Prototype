@@ -61,6 +61,9 @@ class CaseSummary:
     documents: list = field(default_factory=list)   # [(doc_type, file_name, [page numbers])]
     attachments: list = field(default_factory=list) # [Path]
     warnings: list = field(default_factory=list)    # e.g. "found an already-issued tax invoice"
+    invoice_no: str = ''                            # set when the invoice PDF has been issued
+    invoice_pdf: Path | None = None                 # attached first; the e-mail is the invoice
+    customer_address: str = ''
 
 
 @dataclass
@@ -89,8 +92,11 @@ def _money(v):
 def build_draft(c: CaseSummary) -> Draft:
     """Prepare the e-mail for the accountant to read and edit. Sends nothing."""
     status_th = STATUS_TH.get(c.status, c.status)
-    subject = f'[{status_th}] {c.memo_no} {c.round_label} ออก invoice ได้'
-    rows = [
+    if c.invoice_no:
+        subject = f'ใบแจ้งหนี้/ใบกำกับภาษี เลขที่ {c.invoice_no} - {c.vendor_name} ({c.memo_no} {c.round_label})'
+    else:
+        subject = f'[{status_th}] {c.memo_no} {c.round_label} ออก invoice ได้'
+    rows = ([('เลขที่ใบแจ้งหนี้', c.invoice_no), ('จำนวนเงินรวมทั้งสิ้น', _money(c.total) + ' บาท')] if c.invoice_no else []) + [
         ('Memo', c.memo_no), ('รอบ', c.round_label), ('วันที่ขาย', c.sale_date), ('รายการ', c.items),
         ('คลัง', c.warehouse), ('น้ำหนัก (kg)', f'{c.weight_kg:,.0f}'), ('ยอดก่อน VAT', _money(c.subtotal)),
         ('VAT', _money(c.vat)), ('ยอดรวม', _money(c.total)), ('คู่ค้า', c.vendor_name),
@@ -108,6 +114,9 @@ def build_draft(c: CaseSummary) -> Draft:
 
     # attachments: keep under the size limit, list the rest instead of attaching
     keep, skipped, size = [], [], 0.0
+    if c.invoice_pdf:                                   # the invoice always goes first and is never dropped
+        keep.append(Path(c.invoice_pdf))
+        size += Path(c.invoice_pdf).stat().st_size / 1e6
     for p in c.attachments:
         mb = Path(p).stat().st_size / 1e6
         if size + mb <= MAX_ATTACH_MB:
@@ -116,14 +125,18 @@ def build_draft(c: CaseSummary) -> Draft:
         else:
             skipped.append(Path(p).name)
 
-    text = '\n'.join([subject, ''] + [f'{k}\t{v}' for k, v in rows] + ['', 'เอกสารในรอบนี้:'] +
+    intro = ([f'เรียน {c.vendor_name}' if c.vendor_name else 'เรียน ผู้เกี่ยวข้อง', '',
+              f'ขอส่งใบแจ้งหนี้/ใบกำกับภาษี เลขที่ {c.invoice_no} ตามไฟล์ PDF ที่แนบมา รายละเอียดดังนี้', '']
+             if c.invoice_no else [subject, ''])
+    text = '\n'.join(intro + [f'{k}\t{v}' for k, v in rows] + ['', 'เอกสารในรอบนี้:'] +
                      [f'- {d}' for d in doc_lines] +
                      ([''] + [f'⚠️ {w}' for w in c.warnings] if c.warnings else []) +
                      ([''] + ['ไฟล์ที่ไม่ได้แนบเพราะเกินขนาด: ' + ', '.join(skipped)] if skipped else []) +
                      ['', 'ส่งโดยฝ่ายบัญชีผ่านระบบตรวจเอกสารขายเศษซาก'])
     e = html.escape
     html_body = (
-        f'<p><b>{e(subject)}</b></p><table border="1" cellpadding="4" style="border-collapse:collapse">'
+        ''.join(f'<p>{e(x)}</p>' for x in intro if x)
+        + '<table border="1" cellpadding="4" style="border-collapse:collapse">'
         + ''.join(f'<tr><td><b>{e(k)}</b></td><td>{e(str(v))}</td></tr>' for k, v in rows) + '</table>'
         + '<p><b>เอกสารในรอบนี้:</b></p><ul>' + ''.join(f'<li>{e(d)}</li>' for d in doc_lines) + '</ul>'
         + (''.join(f'<p style="color:#b45309">⚠️ {e(w)}</p>' for w in c.warnings))

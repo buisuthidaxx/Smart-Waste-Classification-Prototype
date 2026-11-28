@@ -39,7 +39,8 @@ CREATE TABLE IF NOT EXISTS cases (
   final_reason TEXT, reviewed_by TEXT, reviewed_at TEXT,
   invoice_json TEXT, email_subject TEXT, email_body TEXT,
   email_sent_by TEXT, email_sent_at TEXT, drive_url TEXT,
-  assigned_to TEXT, assigned_at TEXT);   -- accountant who took the case from the queue
+  assigned_to TEXT, assigned_at TEXT,    -- accountant who took the case from the queue
+  invoice_no TEXT, invoice_date TEXT);   -- set once when the invoice PDF is first issued, never reused
 CREATE TABLE IF NOT EXISTS audit (
   time_utc TEXT, case_id TEXT, user_id TEXT, action TEXT, detail TEXT);
 """
@@ -77,11 +78,16 @@ def init():
         return
     if CLOUD_BACKUP and not DB.exists():
         import drive_store
-        drive_store.restore_db(DB)
+        try:
+            drive_store.restore_db(DB)
+        except Exception as e:      # never start with an empty database: its backup would overwrite the real one
+            raise RuntimeError('ดึงฐานข้อมูลจาก Google Drive ไม่ได้ ส่วนใหญ่เพราะการ login Google หมดอายุ (ทุก 7 วัน) '
+                               'ให้ login Google ใหม่บนเครื่อง แล้วอัปเดต GOOGLE_TOKEN_JSON ใน Secrets ของแอป '
+                               f'แล้ว Reboot app | รายละเอียด: {type(e).__name__}: {e}') from e
     with conn() as c:
         c.executescript(SCHEMA)
         have = {r[1] for r in c.execute('PRAGMA table_info(cases)')}
-        for col in ('assigned_to', 'assigned_at'):                    # databases made before these columns
+        for col in ('assigned_to', 'assigned_at', 'invoice_no', 'invoice_date'):                    # databases made before these columns
             if col not in have:
                 c.execute(f'ALTER TABLE cases ADD COLUMN {col} TEXT')
         if c.execute('SELECT COUNT(*) FROM users').fetchone()[0] == 0:
@@ -222,6 +228,24 @@ def claim(case_id, user_id, take_over=False):
     if ok:
         log(case_id, user_id, 'take_over' if take_over else 'claim')
     return ok
+
+
+def issue_invoice_no(case_id, user_id, prefix):
+    """Give the case its invoice number (PREFIX-YYMM-0001, running per month in Thai time) the first time only.
+    Returns (number, date ISO). Asking again returns the same number, so a re-print never skips or doubles."""
+    from zoneinfo import ZoneInfo
+    with conn() as c:
+        c.execute('BEGIN IMMEDIATE')                                  # two accountants cannot take the same number
+        row = c.execute('SELECT invoice_no, invoice_date FROM cases WHERE case_id=?', (case_id,)).fetchone()
+        if row and row['invoice_no']:
+            return row['invoice_no'], row['invoice_date']
+        today = datetime.now(ZoneInfo('Asia/Bangkok')).date()
+        head = f'{prefix}-{today:%y%m}-'
+        last = c.execute('SELECT MAX(invoice_no) FROM cases WHERE invoice_no LIKE ?', (head + '%',)).fetchone()[0]
+        no = head + f'{int(last.rsplit("-", 1)[1]) + 1 if last else 1:04d}'
+        c.execute('UPDATE cases SET invoice_no=?, invoice_date=? WHERE case_id=?', (no, today.isoformat(), case_id))
+    log(case_id, user_id, 'invoice_issued', no)
+    return no, today.isoformat()
 
 
 def release(case_id, user_id):

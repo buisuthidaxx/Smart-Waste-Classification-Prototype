@@ -31,7 +31,11 @@ CHECK_ICON = {'PASS': '✅', 'WARN': '⚠️', 'FAIL': '❌', 'SKIP': '➖'}
 ALLOWED_EXT = ['pdf', 'jpg', 'jpeg', 'png']
 
 st.set_page_config(page_title='ตรวจเอกสารขายเศษซาก', page_icon='📄', layout='wide')
-store2.init()
+try:
+    store2.init()
+except RuntimeError as e:
+    st.error(f'⚠️ ระบบยังเปิดไม่ได้: {e}')
+    st.stop()
 
 
 def thai_time(iso):
@@ -430,6 +434,9 @@ def review_case(u, cs):
             inv['sale_date'] = b.text_input('วันที่ขอ/วันที่ขาย', inv.get('sale_date', ''))
             inv['customer_name'] = a.text_input('ชื่อลูกค้า', inv.get('customer_name', ''))
             inv['customer_tax_id'] = b.text_input('เลขผู้เสียภาษีลูกค้า', inv.get('customer_tax_id', ''))
+            inv['customer_address'] = a.text_area('ที่อยู่ลูกค้า (พิมพ์บนใบกำกับภาษี)', inv.get('customer_address', ''),
+                                                  height=70)
+            inv['customer_branch'] = b.text_input('สาขาของลูกค้า', inv.get('customer_branch') or 'สำนักงานใหญ่')
             inv['items'] = st.text_area('รายการ', inv.get('items', ''), height=70)
             a, b, c = st.columns(3)
             inv['quantity'] = a.number_input('ปริมาณ', value=float(inv.get('quantity') or 0))
@@ -475,7 +482,11 @@ def review_case(u, cs):
         elif st.button('อัปโหลดเข้า Google Drive อีกครั้ง'):
             save_to_drive(cid, inv.get('memo_no'), u)
             st.rerun()
-        email_section(u, cs)
+        if invoice_section(u, cs):
+            email_section(u, store2.get(cid))
+    elif cs['status'] == 'EMAILED' and cs.get('invoice_no'):
+        st.success(f"📧 ส่งเมลแล้วโดย {store2.user_name(cs['email_sent_by'])} เมื่อ {thai_time(cs['email_sent_at'])}")
+        invoice_section(u, cs)
     show_audit(cid)
 
 
@@ -516,6 +527,50 @@ def save_to_drive(cid, memo_no, u):
     threading.Thread(target=job, daemon=True).start()
 
 
+INVOICE_DIR = ROOT / 'data' / 'invoices'
+
+
+def invoice_file(cs):
+    """Build the invoice PDF from the accountant's draft (same number every time) and return its path."""
+    import invoice_pdf
+    from datetime import date
+    inv = dict(cs['invoice'] or {}, case_id=cs['case_id'])
+    INVOICE_DIR.mkdir(parents=True, exist_ok=True)
+    p = INVOICE_DIR / f"{cs['invoice_no']}.pdf"
+    p.write_bytes(invoice_pdf.make_pdf(inv, cs['invoice_no'], date.fromisoformat(cs['invoice_date'])))
+    return p
+
+
+def invoice_section(u, cs):
+    """Issue the invoice number and show the PDF. Returns True once the case has an invoice (e-mail may follow)."""
+    st.markdown('### 🧾 ใบแจ้งหนี้ / ใบกำกับภาษี')
+    missing = [k for k, v in [('INVOICE_SELLER_NAME', settings.INVOICE_SELLER_NAME),
+                              ('INVOICE_SELLER_ADDRESS', settings.INVOICE_SELLER_ADDRESS),
+                              ('INVOICE_SELLER_TAX_ID', settings.INVOICE_SELLER_TAX_ID)] if not v]
+    if missing:
+        st.warning('ยังไม่ได้ตั้งข้อมูลบริษัทผู้ขายสำหรับพิมพ์บนใบกำกับภาษี: ' + ', '.join(missing)
+                   + ' (ใส่ใน .env และ Secrets ของแอป) ตอนนี้ใบจะแสดงช่องว่างให้เห็น')
+    inv = cs['invoice'] or {}
+    gaps = [n for k, n in [('customer_name', 'ชื่อลูกค้า'), ('customer_tax_id', 'เลขผู้เสียภาษีลูกค้า'),
+                           ('customer_address', 'ที่อยู่ลูกค้า')] if not inv.get(k)]
+    if not cs['invoice_no']:
+        if gaps:
+            st.info('ร่างใบแจ้งหนี้ยังไม่มี: ' + ', '.join(gaps) + ' (ใบกำกับภาษีเต็มรูปต้องมีข้อมูลนี้)')
+        st.caption('กดปุ่มแล้วระบบจะให้เลขที่ใบแจ้งหนี้ถัดไปทันที เลขที่นี้ใช้กับเคสนี้ตลอด ไม่ข้ามและไม่ซ้ำ')
+        if st.button('🧾 ออกใบแจ้งหนี้ (ให้เลขที่)', type='primary', key=f"inv_{cs['case_id']}"):
+            store2.issue_invoice_no(cs['case_id'], u['employee_id'], settings.INVOICE_PREFIX)
+            st.rerun()
+        return False
+    p = invoice_file(cs)
+    a, b = st.columns([3, 1])
+    a.success(f"เลขที่ {cs['invoice_no']} · วันที่ {cs['invoice_date']} · ยอดรวม {money(inv.get('total'))} บาท")
+    b.download_button('⬇️ ดาวน์โหลด PDF', p.read_bytes(), p.name, 'application/pdf', key=f"dl_{cs['case_id']}")
+    with st.expander('ดูตัวอย่างใบแจ้งหนี้'):
+        import pypdfium2 as pdfium
+        st.image(pdfium.PdfDocument(str(p))[0].render(scale=1.4).to_pil(), width=650)
+    return True
+
+
 def summary_for_email(cs):
     import process
     inv = cs['invoice'] or {}
@@ -531,12 +586,16 @@ def summary_for_email(cs):
         condition_reason=cs['final_reason'] or '', approved_by=store2.user_name(cs['reviewed_by']),
         approved_at=datetime.fromisoformat(cs['reviewed_at']) if cs['reviewed_at'] else None,
         documents=process.documents_found(cs['read']) if cs['read'] else [],
-        attachments=store2.case_files(cs['case_id']),
-        warnings=(cs['result'] or {}).get('alerts', []))
+        attachments=store2.case_files(cs['case_id']) if st.session_state.get(f"withdocs_{cs['case_id']}") else [],
+        warnings=(cs['result'] or {}).get('alerts', []),
+        invoice_no=cs.get('invoice_no') or '', customer_address=inv.get('customer_address', ''),
+        invoice_pdf=invoice_file(cs) if cs.get('invoice_no') else None)
 
 
 def email_section(u, cs):
-    st.markdown('### ร่างอีเมลถึงฝ่ายลูกหนี้ (ยังไม่ส่ง จนกว่าจะกดปุ่ม)')
+    st.markdown('### 📧 ร่างอีเมลส่งใบแจ้งหนี้ (ยังไม่ส่ง จนกว่าจะกดปุ่ม)')
+    st.checkbox('แนบเอกสารประกอบของเคสด้วย (memo, สลิป, ใบชั่ง ฯลฯ)', key=f"withdocs_{cs['case_id']}",
+                help='ปกติแนบเฉพาะไฟล์ใบแจ้งหนี้ PDF')
     c = summary_for_email(cs)
     d = emailer.build_draft(c)
     key = cs['case_id']

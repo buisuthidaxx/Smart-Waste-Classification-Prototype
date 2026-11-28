@@ -52,3 +52,24 @@ EMAIL_INCLUDE_PAGE_NUMBERS = True          # list "file + page" for every docume
 
 # Our own company names (the seller). They appear on contracts / vouchers but are never the buyer.
 SELLER_NAMES = _env_list('SELLER_NAMES')  # our company names, kept in .env (not on GitHub)
+
+
+def _env_str(name, default=''):
+    """One text value from the environment or .env (the comma rule of _env_list does not apply)."""
+    val = os.environ.get(name)
+    env = Path(__file__).resolve().parents[1] / '.env'
+    if val is None and env.exists():
+        for line in env.read_text(encoding='utf-8').splitlines():
+            if line.strip().startswith(name + '='):
+                val = line.split('=', 1)[1].strip().strip('"')
+    return val or default
+
+
+# ---------------------------------------------------------------- invoice (seller details kept in .env / Secrets)
+INVOICE_SELLER_NAME = _env_str('INVOICE_SELLER_NAME')         # legal name printed on the invoice
+INVOICE_SELLER_ADDRESS = _env_str('INVOICE_SELLER_ADDRESS')
+INVOICE_SELLER_TAX_ID = _env_str('INVOICE_SELLER_TAX_ID')
+INVOICE_SELLER_BRANCH = _env_str('INVOICE_SELLER_BRANCH', 'สำนักงานใหญ่')
+INVOICE_PREFIX = _env_str('INVOICE_PREFIX', 'INV')            # number = PREFIX-YYMM-0001, running per month
+INVOICE_PAYMENT_TERMS = _env_str('INVOICE_PAYMENT_TERMS', 'ชำระแล้วโดยการโอนเงิน')
+VAT_RATE = 0.07
