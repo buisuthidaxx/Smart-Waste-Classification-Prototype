@@ -762,12 +762,22 @@ def page_report(u):
             mm = (r or {}).get('docs', {}).get('memo') or []
             approved_total = approved_total or next((x.get('approved_total_thb') for x in mm if x.get('approved_total_thb')), None)
         sold = float(g.subtotal.fillna(0).sum())
-        memo_rows.append({'Memo': g.memo_no.dropna().iloc[0] if g.memo_no.notna().any() else key, 'รอบ': len(g),
+        memo_rows.append({'_key': key, 'Memo': g.memo_no.dropna().iloc[0] if g.memo_no.notna().any() else key, 'รอบ': len(g),
                           'อนุมัติ': approved_total, 'ขายแล้ว': sold,
                           'ใช้ไป %': round(100 * sold / approved_total, 1) if approved_total else None,
                           'รอบล่าสุด': thai_time(g.created_at.max())})
     if memo_rows:
-        mdf = pd.DataFrame(memo_rows)
+        mdf = pd.DataFrame(memo_rows).sort_values('Memo')
+        a, b = st.columns([3, 1])
+        picked = a.multiselect('กรองเลข memo (ไม่เลือก = แสดงทั้งหมด)', mdf['Memo'].tolist(),
+                               placeholder='พิมพ์หรือเลือกเลข memo')
+        only_over = b.toggle('เฉพาะที่เกิน 100%', help='memo ที่ขายสะสมเกินมูลค่าที่อนุมัติ')
+        if picked:
+            mdf = mdf[mdf['Memo'].isin(picked)]
+        if only_over:
+            mdf = mdf[mdf['ใช้ไป %'].fillna(0) > 100]
+        if mdf.empty:
+            st.info('ไม่มี memo ตามตัวกรองนี้')
         cdf = mdf.dropna(subset=['ใช้ไป %'])
         if not cdf.empty:
             cdf = cdf.assign(ป้าย=cdf['ใช้ไป %'].map(lambda v: f'{v:.0f}%'), เต็ม=100)
@@ -783,9 +793,20 @@ def page_report(u):
             label = base.mark_text(align='left', dx=6, fontSize=13, fontWeight='bold').encode(x='ใช้ไป %:Q', text='ป้าย:N')
             st.altair_chart((track + used + label).properties(height=alt.Step(40)).configure_view(stroke=None),
                             width='stretch')
-        st.dataframe(mdf.assign(อนุมัติ=mdf['อนุมัติ'].map(money), ขายแล้ว=mdf['ขายแล้ว'].map(money),
-                                คงเหลือ=[money(a - s) if a else '-' for a, s in zip(mdf['อนุมัติ'], mdf['ขายแล้ว'])]),
-                     hide_index=True, width='stretch')
+        if not mdf.empty:
+            st.dataframe(mdf.drop(columns='_key').assign(
+                อนุมัติ=mdf['อนุมัติ'].map(money), ขายแล้ว=mdf['ขายแล้ว'].map(money),
+                คงเหลือ=[money(a - s) if a else '-' for a, s in zip(mdf['อนุมัติ'], mdf['ขายแล้ว'])]),
+                hide_index=True, width='stretch')
+        if picked and not mdf.empty:                       # the rounds behind the chosen memos
+            rounds = done[done.memo_key.isin(mdf['_key'])].sort_values('created_at')
+            st.markdown('**รอบการขายของ memo ที่เลือก**')
+            st.dataframe(pd.DataFrame([{
+                'Memo': r.memo_no, 'เคส': r.case_id, 'ส่งเมื่อ': thai_time(r.created_at),
+                'ผู้ขอ': store2.user_name(r.requester_id), 'ยอดก่อน VAT': money(r.subtotal), 'ยอดรวม': money(r.total),
+                'สถานะ': STATUS_TH.get(r.status, r.status),
+                'เลขที่ใบแจ้งหนี้': (r.invoice_no if isinstance(r.invoice_no, str) else '') or '-'}
+                for r in rounds.itertuples()]), hide_index=True, width='stretch')
     else:
         st.info('ยังไม่มีรอบที่บัญชีอนุมัติ')
 
